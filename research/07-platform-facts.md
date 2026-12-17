@@ -22,6 +22,8 @@ From Atlassian's developer documentation and the Forge CLI 16.2.0, read or run o
 - The user's own Jira permissions apply.
 - Tool inputs can be text, whole numbers, numbers or true/false. No lists or objects.
 - Tools stop after 55 seconds.
+- **Seen live on December 17:** from the development environment, tool names end in `_development`, for example `file-plan_development`. Not yet checked in production.
+- **One switch for all tools:** Connected apps > airspace > Details > Tools > Enable tools. While it is off, the site list on the sign-in page is empty.
 - **Not in the docs:** the CLI rejects tool descriptions over 255 characters.
 - **`app.rovo` is required from January 5, 2027.** CLI 16.2.0 accepted it on December 17 after the app was registered, in lint and in deploy. It had rejected it earlier that day, before registration.
 
