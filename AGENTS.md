@@ -5,7 +5,7 @@ Read this first. It applies to Claude Code (Junaid) and Codex (Dhruv).
 ## The project in five lines
 
 - **Airspace** is an Atlassian Forge app for Jira, entered in Codegeist 2026 (Software Teams; bonus: Best app with Atlassian MCP).
-- It stops parallel work from breaking shared contracts: functions, types, APIs, tables and events.
+- It stops AI agents that work at the same time from breaking each other's work. What they share is called a contract: a function, type, API, table or event.
 - An agent files a plan before coding, gets **clear / caution / hold**, agrees on the new shape, and proves at the end that the code kept it.
 - The app is in `airspace/`. Background reading is in `research/`.
 - Submission closes **Tuesday, December 22, 2026, 20:00 UTC**. We aim to submit on Monday.

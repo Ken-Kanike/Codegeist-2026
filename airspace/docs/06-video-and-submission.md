@@ -17,8 +17,8 @@ Read the [official rules](https://codegeist2026.devpost.com/rules) and the submi
 
 | Time | Picture | Words |
 |---|---|---|
-| 0:00 | Terminal: `npm run proof`, first row | "Two branches. Both pass their tests. Git merges them with no conflict. And the result is broken." |
-| 0:15 | The two files side by side, one name highlighted | "One changed a function. The other still calls the old version. They never touched the same file, so git had nothing to say." |
+| 0:00 | Terminal: `npm run proof`, first row | "Two AI agents, working at the same time. Both finish. Both pass their tests. Put their work together, and it is broken." |
+| 0:15 | The two files side by side, one name highlighted | "One agent changed a function. The other was building on the old version. Neither knew about the other, and nothing warned them." |
 | 0:35 | Logo | "This is Airspace, for Jira. It lets agents agree before they build." |
 | 0:45 | Codex files PAY-14: clear | "Codex starts a refund report. It tells Airspace which function it relies on." |
 | 1:05 | Claude Code files PAY-12: hold | "Claude Code wants to change that function. Airspace says hold, and says why." |
@@ -61,11 +61,11 @@ Use these words or weaker ones. Nothing stronger.
 
 **Name:** Airspace for Jira
 
-**Tagline:** Two branches can merge cleanly and still break each other. Airspace catches that before the code is written.
+**Tagline:** Stops AI agents that work at the same time from breaking each other's work.
 
 **Category:** Apps for Software Teams. **Bonus:** Best app with Atlassian MCP.
 
-**Inspiration.** We run several AI agents at once. Git tells us when two of them edit the same line. Nothing tells us when one changes a function that another is busy building on.
+**Inspiration.** We run several AI agents at once. Each sees only its own task. Nothing tells one agent that another is busy changing the function it depends on.
 
 **What it does.** Before coding, an agent files a plan in Airspace: what it will change and what it relies on. Airspace answers clear, caution or hold. On a hold, the agents agree on the new shape, a person accepts it in Jira, and both keep working. Before merging, Airspace compares the real code with the agreement.
 

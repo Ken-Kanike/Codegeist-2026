@@ -2,13 +2,13 @@
 
 ## One sentence
 
-Airspace lets people and AI agents agree on the functions, APIs and tables they share before they build, so work done in parallel still fits together.
+Stops AI agents that work at the same time from breaking each other's work. Agents say what they will change and depend on before they start, and Airspace warns them, gets them to agree, and checks the result.
 
 ## The problem
 
-Git finds one kind of collision: two branches editing the same lines. It misses the other kind, where one branch changes something the other relies on. Nothing overlaps, the merge is clean, and the result is broken.
+Teams run several AI agents at once. Each sees only its own task, and none attends the stand-up. So they collide: they build the same thing twice, change the same function or table, or change something another agent depends on.
 
-AI agents raise the risk. Several run at once, each sees only its own task, and none attends the stand-up.
+The last kind is the most harmful. The agents touch different files, so nothing warns anyone, git included. Both finish, and the combined result is broken.
 
 Evidence is in [research/05](../../research/05-evidence-agent-collisions.md). Rivals are in [research/06](../../research/06-rivals-and-angle.md).
 
@@ -59,7 +59,7 @@ In this order. Stop when time runs out.
 
 ## Not building
 
-Marketplace listing, code hosting, automatic merging, AI-made verdicts, Teamwork Graph, workflow blocking, Confluence.
+Agents that edit the same Jira work item or Confluence page, Marketplace listing, code hosting, automatic merging, AI-made verdicts, Teamwork Graph, workflow blocking, Confluence.
 Reasons: each costs time or adds setup for judges without making the demo stronger.
 
 ## What success looks like

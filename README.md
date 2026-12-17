@@ -2,7 +2,7 @@
 
 Team: Junaid and Dhruv. Closes **Tuesday, December 22, 2026, 20:00 UTC**. We submit on Monday.
 
-**Airspace** lets people and AI agents agree on the functions, APIs and tables they share before they build, so work done in parallel still fits together.
+**Airspace** stops AI agents that work at the same time from breaking each other's work. This is problem statement 1, AI agent collisions.
 
 ## Where to start
 

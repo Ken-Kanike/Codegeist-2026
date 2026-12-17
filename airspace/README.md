@@ -1,15 +1,25 @@
 # Airspace for Jira
 
-**Two branches can merge cleanly and still break each other. Airspace catches that before the code is written.**
+**Stops AI agents that work at the same time from breaking each other's work.**
 
-An Atlassian Forge app for teams whose people and AI agents work in parallel. Built for Codegeist 2026.
+Before an AI agent starts a Jira work item, it tells Airspace what it will change and what it depends on. Airspace checks that against every other agent at work and answers: clear, caution or hold. If two agents clash, they agree on a way forward and both keep working.
+
+An Atlassian Forge app for Jira. Works with Claude Code, Codex, Cursor, Rovo and any other tool that speaks MCP, and with people too. Built for Codegeist 2026.
 
 ## The problem
 
-PAY-12 changes `calculateRefund` to take an options object. PAY-14 writes a new report that calls the old version.
-They edit different files. Both pass their tests. Git merges them without a conflict. The merged code is broken.
+Teams now run several AI agents at once. Each agent sees only its own task, so they collide in four ways:
 
-Run it yourself, with real git merges and no AI:
+| Collision | Airspace says |
+|---|---|
+| Both agents build the same new thing | Hold |
+| Both agents change the same function, API or table | Hold |
+| One agent changes something the other depends on, in a different file | Hold |
+| Both agents edit the same file | Caution |
+
+The third is the worst, because nothing else warns you. One agent changes `calculateRefund`. Another is writing a report that calls the old version. Both finish, both pass their own tests, git merges them without a conflict, and the result is broken.
+
+This small demo shows it with real git merges. It uses git only to prove the damage. Airspace itself acts earlier, before the agents write code:
 
 ```
 npm install
@@ -40,6 +50,7 @@ Both branches in this demo are written by hand. It shows how the failure happens
 
 ## What it does not do
 
+- It covers agents that work on code. It does not yet cover agents that edit the same Jira work item or Confluence page.
 - It cannot see an agent that never files a plan.
 - The scanner reads TypeScript and JavaScript. APIs, tables and events are declared by hand.
 - The landing check trusts the scan the agent sends. It guides honest agents; it is not a security control.
