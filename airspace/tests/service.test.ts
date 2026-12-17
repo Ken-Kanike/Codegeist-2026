@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest';
+import { vi } from 'vitest';
+vi.mock('@forge/api', () => ({ default: {}, route: String.raw }));
+import { emptyBoard } from '../src/core/engine';
+import { Board } from '../src/core/types';
+import { redact } from '../src/jira';
+import { SAMPLE_REPO, withSamplePlans } from '../src/sample';
+import { JiraPort, createService } from '../src/service';
+import type { BoardStore } from '../src/store';
+
+const CALC = 'code:src/calc.ts#refund';
+const repo = 'acme/payments';
+
+function setup(options: { hidden?: string[]; canEdit?: boolean } = {}) {
+  const boards = new Map<string, Board>();
+  let time = 1000;
+  const store: BoardStore = {
+    read: async (r) => boards.get(r) ?? emptyBoard(r),
+    list: async () => [...boards.keys()],
+    update: async (r, change) => {
+      const { board, result } = change(boards.get(r) ?? emptyBoard(r));
+      boards.set(r, JSON.parse(JSON.stringify(board)));
+      return result;
+    },
+  };
+  const jira: JiraPort = {
+    getSummary: async (key) => `Summary of ${key}`,
+    canEdit: async () => options.canEdit ?? true,
+    hiddenKeys: async () => new Set(options.hidden ?? []),
+    redact,
+  };
+  return { boards, service: createService(store, jira, () => time++) };
+}
+
+describe('service', () => {
+  it('runs the whole demo story', async () => {
+    const { service } = setup();
+    await service.filePlan({ repo, workItem: 'PAY-14', reliesOn: CALC }, 'dhruv');
+    const held = await service.filePlan({ repo, workItem: 'PAY-12', changes: `${CALC} | signature | refund(a) ==> refund(o)` }, 'junaid');
+    expect(held.verdict).toBe('hold');
+    const { agreement } = await service.proposeAgreement({ repo, workItem: 'PAY-12', contract: CALC, shape: 'refund(o)' }, 'junaid');
+    await service.decide({ repo, id: agreement.id, accept: true }, 'lead');
+    expect((await service.checkPlan({ repo, workItem: 'PAY-12' })).verdict).toBe('clear');
+    expect((await service.finishPlan({ repo, workItem: 'PAY-12', actualChanges: `${CALC} | signature | refund(o)` }, 'junaid')).landed).toBe(true);
+    expect((await service.finishPlan({ repo, workItem: 'PAY-14', scanned: true }, 'dhruv')).landed).toBe(true);
+  });
+
+  it('never reveals a work item the caller cannot see', async () => {
+    const { service } = setup({ hidden: ['SEC-1'] });
+    await service.filePlan({ repo, workItem: 'SEC-1', reliesOn: CALC }, 'a');
+    const reply = await service.filePlan({ repo, workItem: 'PAY-12', changes: `${CALC} | remove` }, 'b');
+    expect(reply.verdict).toBe('hold');
+    expect(JSON.stringify(reply)).not.toContain('SEC-1');
+    const list = await service.listPlans({ repo });
+    expect(list.hiddenPlans).toBe(1);
+    expect(JSON.stringify(list)).not.toContain('SEC-1');
+  });
+
+  it('needs edit permission to decide', async () => {
+    const { service } = setup({ canEdit: false });
+    await service.filePlan({ repo, workItem: 'PAY-14', reliesOn: CALC }, 'a');
+    await service.filePlan({ repo, workItem: 'PAY-12', changes: `${CALC} | remove` }, 'a');
+    const { agreement } = await service.proposeAgreement({ repo, workItem: 'PAY-12', contract: CALC, shape: 'x()' }, 'a');
+    await expect(service.decide({ repo, id: agreement.id, accept: true }, 'a')).rejects.toThrow(/permission/);
+  });
+
+  it('rejects an empty plan', async () => {
+    await expect(setup().service.filePlan({ repo, workItem: 'PAY-1' }, 'a')).rejects.toThrow(/empty plan/);
+  });
+
+  it('loads sample data that shows a hold', async () => {
+    const { service, boards } = setup();
+    boards.set(SAMPLE_REPO, withSamplePlans(emptyBoard(SAMPLE_REPO), 'me', 1000));
+    const { plans } = await service.listPlans({ repo: SAMPLE_REPO });
+    expect(plans.map((p) => [p.workItem, p.verdict])).toEqual([['SAMPLE-14', 'caution'], ['SAMPLE-12', 'hold']]);
+  });
+});
