@@ -12,7 +12,7 @@ Work through this page from top to bottom. Sections 1 to 6 take about an hour, m
 - [ ] Set up Codex (section 5)
 - [ ] Connect Codex to Airspace (section 6)
 - [ ] Page tasks 1, 2 and 3 (section 8 and the [frontend guide](airspace/docs/04-frontend-guide.md))
-- [ ] The two checks with Junaid (section 7). Message him when you are ready
+- [ ] The two checks and the full story with Junaid (section 7). Message him when you are ready
 - [ ] Page tasks 4 to 7, the panel, the logo
 - [ ] Rehearse the [video script](airspace/docs/06-video-and-submission.md)
 - [ ] Follow the [judge instructions](airspace/docs/07-judge-instructions.md) on your site (Sunday)
@@ -138,7 +138,7 @@ If Codex says it must change another file, do not allow it. Copy its reason and 
 
 ## 6. Connect Codex to Airspace
 
-The video shows Codex and Claude Code working together, so this must work before Sunday. On December 17 nobody had tried it with Codex yet. Tell Junaid how it goes.
+The video shows Codex and Claude Code working together, so this must work before Sunday. **Codex is your part:** Junaid does not have it, so you are the first to try this. Do it early and tell him how it goes.
 
 1. **Turn the tools on.** Open https://admin.atlassian.com, then **Apps > Sites > (your site) > Connected apps > airspace**. At the bottom of **Details**, under **Tools**, click **Enable tools**. Leave everything else as it is.
 2. **Add the server:**
@@ -176,7 +176,18 @@ Do these with Junaid, on **his** site. They prove that Airspace knows who is who
 
 3. Open the Airspace page on his site and choose `test/two-users`. The hidden key must not appear there either.
 4. Send Junaid the results. **If the hidden key appears anywhere, tell him at once.** That is fixed before anything else.
-5. Connect Codex to your own site again: log out and in as in step 1, and choose your site.
+
+### The full story, together
+
+Do this straight after the two checks, while Codex is still connected to Junaid's site. It is the rehearsal for the video.
+
+1. **You:** ask Codex: "Use Airspace file-plan for PLAT-2 in the repository test/story, relying on code:src/refunds/calc.ts#calculateRefund." Expect **clear**.
+2. **Junaid:** asks Claude Code to file a plan for PLAT-1 in `test/story` that changes `calculateRefund`. Expect **hold**, naming PLAT-2.
+3. **Junaid:** asks Claude Code to propose the new shape. Either of you presses **Accept** on the Airspace page.
+4. **You:** ask Codex: "Use Airspace check-plan for PLAT-2 in the repository test/story." Expect **clear**, with the agreed shape.
+5. Take a screenshot of each step. Write down anything that was confusing.
+
+Afterwards, connect Codex to your own site again: run `codex mcp logout airspace`, then `codex mcp login airspace`, and choose your site.
 
 ## 8. How to work
 
@@ -229,7 +240,7 @@ Jira already prints the title "Airspace" above the page, so do not add a second 
 
 If Friday gets tight, do the setup and section 7 first. The logo can wait until Saturday.
 
-**What Junaid does meanwhile:** tests Codex on his side, runs the agent trial, fixes what it finds, and makes the production release on Sunday.
+**What Junaid does meanwhile:** reviews your pull requests, tests the landing check, runs the Claude Code side of the agent trial, fixes what it finds, and makes the production release on Sunday. You run the Codex side.
 
 ## 11. If you are stuck
 

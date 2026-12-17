@@ -6,15 +6,20 @@ Closes Tuesday, December 22, 2026, 20:00 UTC. Build Friday to Sunday, submit Mon
 
 **Done:** setup, live checks 1, 2, 3, 4, 6 and 9, two fixes (no account ids in replies, an honest message when a plan lands without a scan), the text for the "Connect your agent" tab, and a draft of the judge instructions. The development version on Junaid's site has both fixes.
 
-**Dhruv:** invited. His steps are in [DHRUV.md](../../DHRUV.md).
+**Dhruv:** invited. His steps are in [DHRUV.md](../../DHRUV.md). **Everything with Codex is his part.** Junaid uses Claude Code only.
 
-**Junaid starts here next time:**
+**Next session, in this order:**
 
-1. In Jira, open Platform Development > Airspace, choose `trial/payments` and press **Accept**. Plans expire after 8 hours. If the card is gone, skip this.
-2. Connect Codex: `codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1`, then sign in and choose `one-atlas-fiju`.
-3. Run the full story once with Codex and Claude Code, then the real agent trial (task 12).
-4. Decide how to share the code (task 18). Outside users also need the scanner, which exists only in this private repository. Without it, landing checks stay "not verified".
-5. With Dhruv: live checks 5 and 8 ([steps](../../DHRUV.md#7-two-checks-that-need-you-as-the-second-person)).
+| # | Who | Do | Needs Dhruv |
+|---|---|---|---|
+| 1 | Claude | Run `git pull`. Read Dhruv's messages and pull requests. Review each one: only his paths, and `npm run verify` passes. Junaid merges | His pull requests |
+| 2 | Junaid | Optional: in Jira, open Platform Development > Airspace, choose `trial/payments`, press **Accept**. Plans expire after 8 hours, so the card may be gone | No |
+| 3 | Claude | Test the landing check with a real scan on the live site, using Claude Code | No |
+| 4 | Claude and Junaid | Prepare live checks 5 and 8: a plan for `PLAT-1`, and a work item in a space that Dhruv cannot open | No |
+| 5 | Junaid and Dhruv | Run live checks 5 and 8 ([steps](../../DHRUV.md#7-two-checks-that-need-you-as-the-second-person)) | Yes |
+| 6 | Junaid and Dhruv | Run the full story once, Claude Code against Codex ([steps](../../DHRUV.md#the-full-story-together)) | Yes |
+| 7 | Both | Real agent trial (task 12): Claude Code on Junaid's side, Codex on Dhruv's | Yes |
+| 8 | Junaid | Decide how to share the code (task 18). Outside users also need the scanner, which exists only in this private repository. Without it, landing checks stay "not verified" | No |
 
 **Not proven yet:** Codex and Cursor connections, two different users, hidden work items, tool names in production, the landing check with a real scan on a live site.
 
