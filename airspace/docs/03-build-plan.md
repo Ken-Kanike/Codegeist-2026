@@ -1,0 +1,97 @@
+# Build plan
+
+Closes Tuesday, December 22, 2026, 20:00 UTC. Build Friday to Sunday, submit Monday, keep Tuesday spare.
+
+## Friday, December 18: prove it works live
+
+The biggest unknown is the live platform, so it comes first. **No new features until checks 1 to 5 pass.**
+
+### Junaid
+
+| # | Task | Done when |
+|---|---|---|
+| 1 | Atlassian account, Forge CLI, `forge login`, `forge site provision` ([steps](../../research/04-setup-guide.md)) | Site opens |
+| 2 | `forge register airspace`, then commit the new app id in `manifest.yml` | `forge lint` runs |
+| 3 | `forge deploy`, `forge install --demo-site` | Airspace appears in a Jira space |
+| 4 | Add Dhruv in the developer console, role **Developer** | He can deploy |
+| 5 | Run the live checks below and note each result here | All have a result |
+
+### Live checks
+
+| # | Check | If it fails |
+|---|---|---|
+| 1 | `forge lint` passes after login | Fix what it names |
+| 2 | Load sample data, accept, both clear | `forge logs` |
+| 3 | The Rovo agent answers about `sample/payments` | Check the repository name is in the question, then the agent prompt |
+| 4 | Claude Code connects to `https://mcp.atlassian.com/forge/<appId>` and `file-plan` works | Tools must be switched on first: Atlassian Administration > Apps > Sites > (site) > Connected apps |
+| 5 | Two different users get two different owners. The account id must arrive through MCP | Look at the real shape of `context` and fix `accountOf` in `src/index.ts` |
+| 6 | Uncomment `app.rovo` in the manifest and lint again. Docs require it from January 5, 2027, but CLI 16.2.0 rejected it on December 17 | Leave it commented. Update the CLI and retry on Monday. Ask in the developer community |
+| 7 | File two clashing plans at the same moment from two terminals | Check the error Forge returns and adjust the retry in `src/store.ts` |
+| 8 | A user without access to a work item never sees its key | Fix before anything else |
+| 9 | The panel shows on a work item | Look at the context in `panel.tsx` |
+
+### Dhruv
+
+[DHRUV.md](../../DHRUV.md) sections 1 to 5, page tasks 1 to 3, logo.
+
+## Saturday, December 19: make it good
+
+| # | Who | Task | Done when |
+|---|---|---|---|
+| 6 | Junaid | Fix everything Friday found, each with a test | Checks pass again |
+| 7 | Junaid | Use Airspace on this repository while both work | Real problems noted and fixed |
+| 8 | Junaid | Final text for the "Connect your agent" tab | Dhruv has it |
+| 9 | Junaid | Tune the tool descriptions, skill and agent prompt using real runs | Agents call `file-plan` without being told, in most tries |
+| 10 | Dhruv | Page tasks 4 to 7, then the panel | Merged |
+| 11 | Dhruv | Video script rehearsed once, problems noted | Notes shared |
+
+## Sunday, December 20: prove it and record
+
+| # | Who | Task | Done when |
+|---|---|---|---|
+| 12 | Junaid | Real agent trial, as in [testing](05-testing.md) | `docs/trial-results.md` lists every run |
+| 13 | Junaid | Deploy to production, set distribution to **Sharing** | Link copied |
+| 14 | Junaid | Testing instructions for judges: one path without AI tools, one with | Written |
+| 15 | Dhruv | Install from the link on his own site and follow those instructions | No help needed |
+| 16 | Both | Record. Claude Code on Junaid's side, Codex on Dhruv's | Raw footage saved twice |
+| 17 | Both | **Freeze the code at the end of the day** | Only bug fixes after this |
+
+## Monday, December 21: submit
+
+| # | Who | Task |
+|---|---|---|
+| 18 | Junaid | Decide how judges see the code. `research/` has frank notes about rivals, and git history keeps them even after deletion. Simplest: publish a new public repository with only the contents of `airspace/` |
+| 19 | Dhruv | Upload the video as public. Fill in Devpost |
+| 20 | Both | Go through the final checks in [video and submission](06-video-and-submission.md). **Submit** |
+| 21 | Junaid | Post a build write-up in the Atlassian developer community. Retry live check 6 |
+
+## If time runs short, drop in this order
+
+1. Python in the scanner and the CI check (extras, not started)
+2. The panel's extra polish
+3. Automatic refresh
+4. The full trial. Then show one real run and call it one run
+
+Never drop: the live checks, sample data, accept and reject, the landing check, testing on a clean site.
+
+## Risks
+
+| Risk | Sign | Answer |
+|---|---|---|
+| MCP sign-in fails from outside tools | Check 4 fails | Show Rovo and the Jira page. Report the bug publicly with steps |
+| Agents name the same thing differently | Two plans that should clash do not | Skill says to use the scanner. Same name in another file already gives a caution |
+| Agents ignore the tool | No plan filed | Project instruction file tells them to. Say openly that we guide, not force |
+| A rival adds the same idea | Their repository changes | Our lead is the agreement, the landing check and reproducible proof |
+| Forge site not available | `forge site provision` finds none | Retry later, or use a free developer site |
+
+## AI and cost
+
+The app needs **no AI key and costs nothing** at our scale.
+
+| Need | We use |
+|---|---|
+| Verdicts | Our own rules |
+| Explaining in Jira | Rovo, included in the test site |
+| Coding agents in the demo | Claude Code (Junaid) and Codex (Dhruv), already paid for |
+| Forge LLMs | Not used. No free amount, and no hackathon credits |
+| Groq or Gemini free keys | Not needed. Spare option for extra trial runs on your own machine, never inside the app |
