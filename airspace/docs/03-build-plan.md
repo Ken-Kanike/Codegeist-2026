@@ -40,8 +40,8 @@ The biggest unknown is the live platform, so it comes first. **No new features u
 |---|---|---|---|
 | 6 | Junaid | Fix everything Friday found, each with a test | Checks pass again |
 | 7 | Junaid | Use Airspace on this repository while both work | Real problems noted and fixed |
-| 8 | Junaid | Final text for the "Connect your agent" tab | Dhruv has it |
-| 9 | Junaid | Tune the tool descriptions, skill and agent prompt using real runs | Agents call `file-plan` without being told, in most tries |
+| 8 | Junaid | Final text for the "Connect your agent" tab | Written Dec 17, in the [frontend guide](04-frontend-guide.md). Codex and Cursor still to test |
+| 9 | Junaid | Tune the tool descriptions, skill and agent prompt using real runs | Agents call `file-plan` without being told, in most tries. First try on Dec 17 worked: Claude Code with the skill filed a plan, stopped on hold and proposed an agreement |
 | 10 | Dhruv | Page tasks 4 to 7, then the panel | Merged |
 | 11 | Dhruv | Video script rehearsed once, problems noted | Notes shared |
 
@@ -51,7 +51,7 @@ The biggest unknown is the live platform, so it comes first. **No new features u
 |---|---|---|---|
 | 12 | Junaid | Real agent trial, as in [testing](05-testing.md) | `docs/trial-results.md` lists every run |
 | 13 | Junaid | Deploy to production, set distribution to **Sharing** | Link copied |
-| 14 | Junaid | Testing instructions for judges: one path without AI tools, one with | Written |
+| 14 | Junaid | Testing instructions for judges: one path without AI tools, one with | [Draft](07-judge-instructions.md) written Dec 17. Install link missing |
 | 15 | Dhruv | Install from the link on his own site and follow those instructions | No help needed |
 | 16 | Both | Record. Claude Code on Junaid's side, Codex on Dhruv's | Raw footage saved twice |
 | 17 | Both | **Freeze the code at the end of the day** | Only bug fixes after this |

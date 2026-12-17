@@ -17,7 +17,7 @@ You own `src/frontend/`. The starter screens already load real data and the butt
 | `listRepos` | nothing | `string[]` |
 | `getBoard` | `{ repo }` | `BoardView` |
 | `getPlan` | `{ repo, workItem }` | `PlanView`, or an error when there is no plan |
-| `decideAgreement` | `{ repo, id, accept }` | The agreement. Then call `getBoard` again |
+| `decideAgreement` | `{ repo, id, accept }` | The agreement, without who decided it. Then call `getBoard` again |
 | `loadSample` | nothing | `BoardView` for `sample/payments` |
 
 Types are in `src/frontend/shared.ts` and `src/core/types.ts`. Need a field that is missing? Ask Junaid. Do not work it out on the screen.
@@ -64,8 +64,46 @@ Airspace                                            [ repository v ]
 3. **Readable names.** Show `calculateRefund` in bold with `src/refunds/calc.ts` smaller beneath, not `code:src/refunds/calc.ts#calculateRefund`. Put the helper in `shared.ts`. It must also handle `api:`, `table:` and `event:`.
 4. **Reasons in the table.** Under any plan on hold or caution, show the brief of its worst finding. Link the work item key to `/browse/KEY`, except for `SAMPLE-` keys. Sort hold first, then caution, clear, landed.
 5. **Empty, sample and error states.** Empty screen: one sentence on what Airspace does, the **Load sample data** button, and a link to the second tab. Mark sample data clearly with "Sample data". After accepting an agreement, show a short success message.
-6. **Connect your agent tab.** Three steps with `CodeBlock` snippets for Claude Code, Codex and Cursor. Junaid gives you the final text once the live test passes.
+6. **Connect your agent tab.** Three steps with `CodeBlock` snippets for Claude Code, Codex and Cursor. The text is in [Text for the "Connect your agent" tab](#text-for-the-connect-your-agent-tab).
 7. **Refresh.** A Refresh button, plus automatic reload every 15 seconds while the page is open. Stop on unmount, and skip a reload while a button is working.
+
+### Text for the "Connect your agent" tab
+
+Use this text as it is. Put each snippet in its own `CodeBlock`.
+
+**Step 1. Switch the tools on (once, by a site admin)**
+
+In Atlassian Administration, open Apps > Sites > your site > Connected apps > airspace. Under Details > Tools, choose Enable tools.
+
+**Step 2. Connect your coding agent**
+
+Claude Code. Run this, then type `/mcp` in Claude Code, choose airspace and sign in:
+
+```
+claude mcp add --transport http airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
+```
+
+Codex. Run this, then sign in when the browser opens:
+
+```
+codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
+```
+
+Cursor. Add this to `.cursor/mcp.json`:
+
+```
+{ "mcpServers": { "airspace": { "url": "https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1" } } }
+```
+
+**Step 3. Tell your agent when to use it**
+
+Add this to `CLAUDE.md` or `AGENTS.md` in your repository:
+
+```
+Before you edit code for a Jira work item, file a plan with the Airspace file-plan tool: the files, the functions, APIs or tables you will change, and the ones you rely on. On hold, do not touch that code. Use propose-agreement and ask a person to accept it in Jira. Before merging, call finish-plan.
+```
+
+State on December 17: the Claude Code command works on a live site, and one run with the step 3 text filed a plan without being told. Codex and Cursor are not tested yet. If one fails, we leave it out of the tab.
 
 ## Screen 2: the work item panel (`panel.tsx`)
 
