@@ -1,0 +1,4 @@
+# Read by Codex only after you mark this folder as trusted.
+# Gives Codex Atlassian's official Forge documentation, so it does not guess at APIs.
+[mcp_servers.forge]
+url = "https://mcp.atlassian.com/v1/forge/mcp"
