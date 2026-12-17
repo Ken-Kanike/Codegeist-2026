@@ -80,6 +80,14 @@ describe('service', () => {
     await expect(service.decide({ repo, id: agreement.id, accept: true }, 'a')).rejects.toThrow(/permission/);
   });
 
+  it('says so when a plan lands without a scan', async () => {
+    const { service } = setup();
+    await service.filePlan({ repo, workItem: 'PAY-1', changes: `${CALC} | signature | refund(a) ==> refund(o)` }, 'a');
+    const report = await service.finishPlan({ repo, workItem: 'PAY-1' }, 'a');
+    expect(report).toMatchObject({ landed: true, verified: false });
+    expect(report.nextStep).toMatch(/not verified/);
+  });
+
   it('rejects an empty plan', async () => {
     await expect(setup().service.filePlan({ repo, workItem: 'PAY-1' }, 'a')).rejects.toThrow(/empty plan/);
   });

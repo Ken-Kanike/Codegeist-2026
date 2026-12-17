@@ -119,9 +119,11 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
         );
         return { board: finished.board, result: finished };
       });
-      const next = report.landed
-        ? 'Landed. Other plans can now see what really changed.'
-        : 'Not landed. Fix every blocking item, then call finish-plan again.';
+      const next = !report.landed
+        ? 'Not landed. Fix every blocking item, then call finish-plan again.'
+        : report.verified
+          ? 'Landed. Other plans can now see what really changed.'
+          : 'Landed, but not verified: no scan of the real code was sent, so Airspace only knows what was planned. Tell the user.';
       return jira.redact({ ...report, nextStep: next }, await jira.hiddenKeys(board));
     },
 
