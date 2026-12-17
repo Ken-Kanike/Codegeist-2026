@@ -32,11 +32,13 @@ Devpost shows more than 11,000 registered participants. These are the entries an
 | Contradicting Confluence pages | [WikiFix](https://marketplace.atlassian.com/apps/2836392116/wikifix-knowledge-base-cleanup-for-confluence), [Evergreen](https://marketplace.atlassian.com/apps/1195326431/evergreen-ai-content-audit-for-confluence) and others | Avoid |
 | Broken customer promises | [Kept](https://github.com/saisharandomakonda/kept) | One strong rival |
 | Precedent for service desk approvals | None found | Open |
-| Collisions between parallel agents | None found on Forge. [AgentSCM](https://www.everydev.ai/tools/agentscm) does it outside Jira. [Context Preflight](https://github.com/bkuertuel/context-preflight) checks if one work item is safe to start, not overlaps between agents | Open |
+| Collisions between parallel agents | **[Chantiers en collision](https://github.com/Tradoooo/chantiers-en-collision)** does it on Forge (found later, see [rivals](06-rivals-and-angle.md)). [AgentSCM](https://www.everydev.ai/tools/agentscm) does it outside Jira. [Context Preflight](https://github.com/bkuertuel/context-preflight) checks if one work item is safe to start, not overlaps between agents | File overlap is taken. Broken contracts are open |
 
 **Lesson:** most entrants read "ship with confidence" literally and built a gate or a drift checker. Judges will see many of those. We should not submit another.
 
 ## Plan
+
+> Replaced by the [build plan](../airspace/docs/03-build-plan.md). Kept for reference.
 
 | Date | You | Teammate |
 |---|---|---|
