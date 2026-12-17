@@ -1,6 +1,8 @@
 # Setup guide
 
-Checked on your machine on December 17, 2026: Node.js v22.23.5 and npm 10.9.9 are installed and meet the requirement (Node 20 or later). Git is installed. **The Forge CLI is not installed yet.**
+Checked on your machine on December 17, 2026: Node.js v22.23.5 and npm 10.9.9 are installed and meet the requirement (Node 20 or later). Git and Forge CLI 16.2.0 are installed.
+
+**State on December 17, 2026:** Junaid's steps 1 to 5 are done. Airspace is registered, deployed to development and installed on his test site.
 
 ## Steps
 
@@ -45,13 +47,20 @@ The app already exists in `airspace/`, so there is no need for `forge create` or
 cd airspace
 npm install
 npm run verify
+forge developer-spaces create Airspace
 forge register airspace
 forge lint
 forge deploy
 forge install --demo-site
 ```
 
-`forge register` writes a real app id into `manifest.yml`. Commit that change so that Dhruv gets it. The id is not a secret.
+Junaid has run all of these once. **Do not run `forge register` again:** it creates a new app and disconnects this one from its storage and installs. Dhruv must not run it either.
+
+Every app must belong to a Developer Space. The person who creates the space is its billing admin and pays for usage above the free amount.
+
+`forge register` writes a real app id into `manifest.yml`. The id is not a secret. It also re-wraps long lines and deletes comments, so keep only the id change.
+
+If `forge deploy` stops with `Request timed out`, run it again. That worked on December 17.
 
 Then test from both sides:
 
@@ -79,5 +88,4 @@ Work through the [live checks](../airspace/docs/03-build-plan.md) next.
 - Deploy to the production environment.
 - In the developer console, set Distribution to "Sharing" and copy the installation link.
 - Install from that link on a different site, as a judge would.
-- Retry the `app.rovo` metadata in the manifest. It becomes mandatory for deployments on January 5, 2027, but CLI 16.2.0 rejects it.
 - Copy the App ID from the developer console for the submission form.

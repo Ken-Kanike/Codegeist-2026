@@ -10,9 +10,9 @@ The biggest unknown is the live platform, so it comes first. **No new features u
 
 | # | Task | Done when |
 |---|---|---|
-| 1 | Atlassian account, Forge CLI, `forge login`, `forge site provision` ([steps](../../research/04-setup-guide.md)) | Site opens |
-| 2 | `forge register airspace`, then commit the new app id in `manifest.yml` | `forge lint` runs |
-| 3 | `forge deploy`, `forge install --demo-site` | Airspace appears in a Jira space |
+| 1 | Atlassian account, Forge CLI, `forge login`, `forge site provision` ([steps](../../research/04-setup-guide.md)) | Done Dec 17 |
+| 2 | `forge register airspace`, then commit the new app id in `manifest.yml` | Done Dec 17 |
+| 3 | `forge deploy`, `forge install --demo-site` | Installed Dec 17 (development). Still to confirm: it appears in a Jira space |
 | 4 | Add Dhruv in the developer console, role **Developer** | He can deploy |
 | 5 | Run the live checks below and note each result here | All have a result |
 
@@ -20,12 +20,12 @@ The biggest unknown is the live platform, so it comes first. **No new features u
 
 | # | Check | If it fails |
 |---|---|---|
-| 1 | `forge lint` passes after login | Fix what it names |
+| 1 | `forge lint` passes after login. **Passed Dec 17, no issues** | Fix what it names |
 | 2 | Load sample data, accept, both clear | `forge logs` |
 | 3 | The Rovo agent answers about `sample/payments` | Check the repository name is in the question, then the agent prompt |
 | 4 | Claude Code connects to `https://mcp.atlassian.com/forge/<appId>` and `file-plan` works | Tools must be switched on first: Atlassian Administration > Apps > Sites > (site) > Connected apps |
 | 5 | Two different users get two different owners. The account id must arrive through MCP | Look at the real shape of `context` and fix `accountOf` in `src/index.ts` |
-| 6 | Uncomment `app.rovo` in the manifest and lint again. Docs require it from January 5, 2027, but CLI 16.2.0 rejected it on December 17 | Leave it commented. Update the CLI and retry on Monday. Ask in the developer community |
+| 6 | `app.rovo` in the manifest, required from January 5, 2027. **Passed Dec 17: lint and deploy accept it once the app is registered** | Nothing left to do |
 | 7 | File two clashing plans at the same moment from two terminals | Check the error Forge returns and adjust the retry in `src/store.ts` |
 | 8 | A user without access to a work item never sees its key | Fix before anything else |
 | 9 | The panel shows on a work item | Look at the context in `panel.tsx` |
@@ -63,7 +63,7 @@ The biggest unknown is the live platform, so it comes first. **No new features u
 | 18 | Junaid | Decide how judges see the code. `research/` has frank notes about rivals, and git history keeps them even after deletion. Simplest: publish a new public repository with only the contents of `airspace/` |
 | 19 | Dhruv | Upload the video as public. Fill in Devpost |
 | 20 | Both | Go through the final checks in [video and submission](06-video-and-submission.md). **Submit** |
-| 21 | Junaid | Post a build write-up in the Atlassian developer community. Retry live check 6 |
+| 21 | Junaid | Post a build write-up in the Atlassian developer community. |
 
 ## If time runs short, drop in this order
 

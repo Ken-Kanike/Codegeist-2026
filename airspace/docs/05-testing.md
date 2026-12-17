@@ -15,7 +15,9 @@
 
 Also checked on December 17, outside `verify`: the manifest passes the Forge CLI 16.2.0 schema, and Forge's own bundler builds the backend and both screens.
 
-**Not tested yet:** anything on a live Atlassian site. That is the first job on Friday.
+On December 17 the app was also deployed to development and installed on a live site.
+
+**Not tested yet:** using it on the live site. That is the first job on Friday.
 
 ## By hand, on a live site
 
