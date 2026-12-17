@@ -3,6 +3,23 @@
 You own the screens, then the video and the submission. Junaid owns the engine, the MCP tools and the Forge setup.
 Work through this page from top to bottom. Sections 1 to 6 take about an hour, mostly waiting.
 
+## Your checklist
+
+- [ ] Accept the three invitations (section 1)
+- [ ] Get the code and run the checks (section 2)
+- [ ] Get your own test site (section 3)
+- [ ] Put Airspace on your site (section 4)
+- [ ] Set up Codex (section 5)
+- [ ] Connect Codex to Airspace (section 6)
+- [ ] Page tasks 1, 2 and 3 (section 8 and the [frontend guide](airspace/docs/04-frontend-guide.md))
+- [ ] The two checks with Junaid (section 7). Message him when you are ready
+- [ ] Page tasks 4 to 7, the panel, the logo
+- [ ] Rehearse the [video script](airspace/docs/06-video-and-submission.md)
+- [ ] Follow the [judge instructions](airspace/docs/07-judge-instructions.md) on your site (Sunday)
+- [ ] Record, upload, fill in Devpost, submit
+
+You do not have to wait for Junaid for anything except section 7 and the Sunday install link.
+
 ## Where we are (evening of December 17)
 
 The app runs on Junaid's live Jira site. These work there:
@@ -11,22 +28,26 @@ The app runs on Junaid's live Jira site. These work there:
 - The panel on a work item.
 - The Rovo agent: it explains why a work item is on hold.
 - Claude Code: it files and reads plans through the MCP tools.
+- A real agent test: Claude Code got a normal coding task, filed a plan without being told, stopped on hold and proposed an agreement.
 - Two agents filing clashing plans within a second of each other: the second went on hold in 4 of 4 tries.
 
 Still open: two checks that need a second person (you, section 7), the finished screens (you), the agent trial, the video.
 
-## Three things you must not do
+## Four things you must not do
 
 1. **Never run `forge register` or `forge create`.** The app is already registered. Registering again makes a different app.
 2. **Never deploy without `-e dhruv`.** Without it, you replace the version on Junaid's site.
-3. **Never paste a token or password** into Codex, chat or a file.
+3. **Never push to `main`.** Work on your own branch and open a pull request. Junaid merges it.
+4. **Never paste a token or password** into Codex, chat or a file.
+
+You change only these: `airspace/src/frontend/`, `airspace/static/`, `airspace/media/` and `airspace/docs/06-video-and-submission.md`. Everything else belongs to Junaid, who is changing it at the same time. Codex gets the same rules from [AGENTS.md](AGENTS.md).
 
 ## 1. What you need first
 
-Send Junaid your GitHub username and the email address of your Atlassian account. He then gives you three things. Each should arrive as an email:
+Junaid has sent you three invitations. Each should arrive as an email. Look in spam too. If one is missing, tell him which.
 
 - [ ] Access to the GitHub repository. Accept it.
-- [ ] Contributor on the app, with the **Developer** role.
+- [ ] Contributor on the app, with the **Developer** role. Afterwards you should see **airspace** in the [developer console](https://developer.atlassian.com/console/myapps/).
 - [ ] An invitation to his test site, `one-atlas-fiju.atlassian.net`. You need it for section 7 only.
 
 On your computer:
@@ -50,13 +71,15 @@ npm install
 npm run verify
 ```
 
+Already cloned it? Run `git switch main` and `git pull` first, because a lot changed on December 17.
+
 `npm install` can take 10 minutes. `npm run verify` must end with **Proof holds.** If it does not, send Junaid the last 20 lines.
 
 ## 3. Get your own Atlassian test site
 
 > **Windows:** run every `forge` command in PowerShell, never in Git Bash. In Git Bash, Forge CLI 16.2.0 runs the wrong `whoami` during its security check, and then deletes your saved login.
 
-1. Create a free account at https://id.atlassian.com.
+1. Create a free account at https://id.atlassian.com/signup, if you have not done so.
 2. Install the Forge command line tool: `npm install -g @forge/cli@latest`
 3. Create an API token at https://id.atlassian.com/manage-profile/security/api-tokens. It works like a password.
 4. Run `forge login` in a normal terminal and paste the token there.
@@ -99,15 +122,23 @@ Your environment is separate from Junaid's, so you cannot break his as long as y
 
 Paste this as your first message:
 
-> Read AGENTS.md, DHRUV.md and airspace/docs/04-frontend-guide.md. I am Dhruv. Summarise what I own, what I must not touch, and the first task. Do not write code yet.
+> Read AGENTS.md, DHRUV.md and airspace/docs/04-frontend-guide.md. I am Dhruv, so the section "If your user is Dhruv" applies to you. Tell me which paths you may change, which commands you must never run, which branch we are on, and what the first task is. Do not write code yet.
+
+Check the answer. It must name the four paths above, and say that you need a `dhruv/` branch. If it does not, ask it to read `AGENTS.md` again.
 
 Then give it one task at a time:
 
-> Do task 1 from airspace/docs/04-frontend-guide.md. Check every UI Kit component and prop with the forge MCP server first. Run npm run verify when done and tell me how to see the result on my site.
+> Do task 1 from airspace/docs/04-frontend-guide.md on a new branch called dhruv/summary-row. Check every UI Kit component and prop with the forge MCP server first. Change only the paths I own. Run npm run verify when done and tell me how to see the result on my site.
+
+Before you commit, paste this:
+
+> Follow "Before every commit" in AGENTS.md. Show me the list of changed files and confirm that each one is in my paths.
+
+If Codex says it must change another file, do not allow it. Copy its reason and send it to Junaid.
 
 ## 6. Connect Codex to Airspace
 
-The video shows Codex and Claude Code working together, so this must work before Sunday. Nobody has tried it with Codex yet. Tell Junaid how it goes.
+The video shows Codex and Claude Code working together, so this must work before Sunday. On December 17 nobody had tried it with Codex yet. Tell Junaid how it goes.
 
 1. **Turn the tools on.** Open https://admin.atlassian.com, then **Apps > Sites > (your site) > Connected apps > airspace**. At the bottom of **Details**, under **Tools**, click **Enable tools**. Leave everything else as it is.
 2. **Add the server:**
@@ -155,12 +186,16 @@ git pull
 git switch -c dhruv/page-layout
    ... do one task ...
 npm run verify
+git status --short              only files in your paths
 git add <the files you changed>
 git commit -m "feat: add summary cards to the page"
 git push -u origin dhruv/page-layout
 ```
 
-Open a pull request on GitHub and tell Junaid. One task, one pull request, with a screenshot.
+Open a pull request at https://github.com/Ken-Kanike/Codegeist-2026/pulls and tell Junaid. One task, one pull request, with a screenshot. Do not merge it yourself.
+
+Next task: start again from `git switch main` and `git pull`. If git reports a conflict, do not let Codex guess. Send Junaid a screenshot.
+
 
 - See changes on your site: `forge deploy -e dhruv`, then reload Jira.
 - If you pulled a change to `manifest.yml`: also run `forge install -e dhruv --upgrade`.
@@ -187,14 +222,14 @@ Jira already prints the title "Airspace" above the page, so do not add a second 
 | When | What | Guide |
 |---|---|---|
 | Fri Dec 18 | Sections 1 to 7 above. Page tasks 1 to 3. Logo. Read the official rules and the submission form | [Frontend guide](airspace/docs/04-frontend-guide.md) |
-| Sat Dec 19 | Page tasks 4 to 7, then the panel. Rehearse the video script once and note problems | [Frontend guide](airspace/docs/04-frontend-guide.md) |
-| Sun Dec 20 | Test the install link as a judge would. Record the demo with Junaid. Screenshots. Edit | [Video and submission](airspace/docs/06-video-and-submission.md) |
+| Sat Dec 19 | Page tasks 4 to 7, then the panel. Rehearse the video script once and note problems. The text for task 6 is ready in the guide | [Frontend guide](airspace/docs/04-frontend-guide.md) |
+| Sun Dec 20 | Follow the judge instructions with the real install link. Record the demo with Junaid. Screenshots. Edit | [Judge instructions](airspace/docs/07-judge-instructions.md), [video and submission](airspace/docs/06-video-and-submission.md) |
 | Mon Dec 21 | Upload the video. Fill in Devpost with Junaid. **Submit** | [Video and submission](airspace/docs/06-video-and-submission.md) |
 | Tue Dec 22 | Spare day only. Closes at 20:00 UTC | |
 
 If Friday gets tight, do the setup and section 7 first. The logo can wait until Saturday.
 
-**What Junaid does meanwhile:** fixes what the live checks find, writes the text for the "Connect your agent" tab (page task 6), runs the agent trial, and makes the production release on Sunday.
+**What Junaid does meanwhile:** tests Codex on his side, runs the agent trial, fixes what it finds, and makes the production release on Sunday.
 
 ## 11. If you are stuck
 
@@ -212,3 +247,24 @@ If Friday gets tight, do the setup and section 7 first. The logo can wait until 
 | Codex wants to edit `src/core` or `manifest.yml` | Say no. Message Junaid |
 
 Stuck for more than 30 minutes? Message Junaid with what you ran and what it said.
+
+At the end of each day, send Junaid three lines: what is done, what is open, what blocks you.
+
+## 12. All links
+
+| What | Link |
+|---|---|
+| Code | https://github.com/Ken-Kanike/Codegeist-2026 |
+| Your pull requests | https://github.com/Ken-Kanike/Codegeist-2026/pulls |
+| Create an Atlassian account | https://id.atlassian.com/signup |
+| Create an API token | https://id.atlassian.com/manage-profile/security/api-tokens |
+| The app in the developer console | https://developer.atlassian.com/console/myapps/ |
+| Settings of your test site | https://admin.atlassian.com |
+| Junaid's test site (section 7 only) | https://one-atlas-fiju.atlassian.net |
+| UI Kit components | https://developer.atlassian.com/platform/forge/ui-kit/components/ |
+| Contest rules | https://codegeist2026.devpost.com/rules |
+| Your screens, task by task | [Frontend guide](airspace/docs/04-frontend-guide.md) |
+| Video, claims we may use, Devpost text | [Video and submission](airspace/docs/06-video-and-submission.md) |
+| What judges will follow | [Judge instructions](airspace/docs/07-judge-instructions.md) |
+| What the product does | [Product spec](airspace/docs/01-product-spec.md) |
+| Rules for both AIs | [AGENTS.md](AGENTS.md) |
