@@ -1,28 +1,31 @@
-# Codegeist 2026 workspace
+# Codegeist 2026: Airspace for Jira
 
-Team of 2. Deadline: **Tuesday, December 22, 2026, 12:00 pm Pacific (3:00 pm Eastern, 20:00 UTC)**. Research done December 17, 2026.
+Team: Junaid and Dhruv. Closes **Tuesday, December 22, 2026, 20:00 UTC**. We submit on Monday.
 
-## Read in this order
+**Airspace** lets people and AI agents agree on the functions, APIs and tables they share before they build, so work done in parallel still fits together.
 
-1. [Problem statements](research/03-problem-statements.md): the three options and the recommendation. Pick one here.
-   - [Evidence for option 1](research/05-evidence-agent-collisions.md): the study, Atlassian's own words, and real cases.
-2. [Hackathon strategy](research/02-hackathon-strategy.md): rule traps, what competitors are building, the day plan, who does what.
-3. [Atlassian primer](research/01-atlassian-primer.md): what the company sells and the vocabulary you need.
-4. [Setup guide](research/04-setup-guide.md): connect your machine to Atlassian. Do this right after picking.
+## Where to start
 
-## The three options
+| You are | Read |
+|---|---|
+| Dhruv | [DHRUV.md](DHRUV.md) |
+| Junaid | [Setup guide](research/04-setup-guide.md), then the [build plan](airspace/docs/03-build-plan.md) |
+| Curious about the product | [airspace/README.md](airspace/README.md) |
+| An AI agent | [AGENTS.md](AGENTS.md) |
 
-| | Problem | Category | Verdict |
-|---|---|---|---|
-| 1 | AI agents working in parallel collide, because nobody can see what each one is about to change | Software Teams | **Recommended** |
-| 2 | Approvers decide blind, without seeing how similar requests were decided | Business Teams | Good backup, weaker evidence |
-| 3 | Promises made to customers break silently when engineering dates move | Business Teams | Strongest evidence, but a competitor already built it |
+## Folders
+
+| Folder | What is in it |
+|---|---|
+| `airspace/` | The app, its tests, the demo and all build documents |
+| `research/` | Background: [Atlassian](research/01-atlassian-primer.md), [strategy](research/02-hackathon-strategy.md), [problem statements](research/03-problem-statements.md), [setup](research/04-setup-guide.md), [evidence](research/05-evidence-agent-collisions.md), [rivals](research/06-rivals-and-angle.md), [platform facts](research/07-platform-facts.md) |
 
 ## Status
 
-- [x] Research
-- [ ] Problem statement chosen
-- [ ] Atlassian account, Forge CLI and development site working
-- [ ] Project folder created
-- [ ] Build
+- [x] Research, problem and name chosen
+- [x] Rules engine, scanner, storage, service: built and tested
+- [x] MCP tools, Rovo agent, skill, starter screens: written, pass offline checks
+- [ ] Running on a live Atlassian site
+- [ ] Finished screens
+- [ ] Real agent trial
 - [ ] Video and submission
