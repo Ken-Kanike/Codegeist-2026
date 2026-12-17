@@ -22,13 +22,13 @@ The biggest unknown is the live platform, so it comes first. **No new features u
 |---|---|---|
 | 1 | `forge lint` passes after login. **Passed Dec 17, no issues** | Fix what it names |
 | 2 | Load sample data, accept, both clear. **Passed Dec 17** | `forge logs` |
-| 3 | The Rovo agent answers about `sample/payments` | Check the repository name is in the question, then the agent prompt |
+| 3 | The Rovo agent answers about `sample/payments`. **Passed Dec 17** | Check the repository name is in the question, then the agent prompt |
 | 4 | Claude Code connects to `https://mcp.atlassian.com/forge/<appId>` and `file-plan` works. **Passed Dec 17:** `list-plans`, `file-plan` and `check-plan` all answered | Tools must be switched on first: Atlassian Administration > Apps > Sites > (site) > Connected apps |
 | 5 | Two different users get two different owners. The account id must arrive through MCP. **Half done Dec 17:** an id arrives, still to test with a second user | Look at the real shape of `context` and fix `accountOf` in `src/index.ts` |
 | 6 | `app.rovo` in the manifest, required from January 5, 2027. **Passed Dec 17: lint and deploy accept it once the app is registered** | Nothing left to do |
-| 7 | File two clashing plans at the same moment from two terminals | Check the error Forge returns and adjust the retry in `src/store.ts` |
+| 7 | File two clashing plans at the same moment from two terminals. **Dec 17:** 4 of 4 tries correct, with plans filed 0.2 to 0.8 seconds apart. One plan went on hold each time and none was lost. We could not see whether the retry ran | Check the error Forge returns and adjust the retry in `src/store.ts` |
 | 8 | A user without access to a work item never sees its key | Fix before anything else |
-| 9 | The panel shows on a work item | Look at the context in `panel.tsx` |
+| 9 | The panel shows on a work item. **Passed Dec 17** | Look at the context in `panel.tsx` |
 
 ### Dhruv
 
