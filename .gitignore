@@ -1,0 +1,7 @@
+# Secrets and personal data never go into git.
+.env*
+*.pem
+*.key
+
+node_modules/
+.DS_Store
