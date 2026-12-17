@@ -1,0 +1,30 @@
+{
+  "name": "airspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Airspace for Jira: AI agents agree on shared contracts before they build.",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": { "node": ">=22.18" },
+  "bin": { "airspace": "cli/airspace.mjs" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run.mjs",
+    "proof": "node demo/proof.mjs",
+    "verify": "npm run typecheck && npm test && npm run proof"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
