@@ -157,7 +157,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] An agent given a normal coding task files a plan without being told, stops on hold and proposes an agreement (one try)
 - [x] Two sessions file clashing plans within a second, and exactly one goes on hold (4 of 4 tries)
 - [x] Junaid approves a folder outside this repository for the runs: `Desktop/airspace-crew-runs`
-- [ ] `airspace/demo/crew.mjs`: the start step works. The finish step is not tested, and the file is not committed yet
+- [ ] `airspace/demo/crew.mjs`: the start step works. The finish step is not tested yet
 - [ ] One full run with Airspace: plan, hold, accept, build, landing check, merge, tests
 - [x] One full run without Airspace, same tasks: both passed alone, git merged cleanly, the merged tests failed
 - [ ] At least 5 runs of each kind, all recorded in `airspace/docs/trial-results.md`. Without Airspace: 5 of 5 broke after a clean merge. With Airspace: 3 started, none finished
