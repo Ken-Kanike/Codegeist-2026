@@ -16,8 +16,12 @@ type Input = Record<string, unknown>;
 export interface PlanReply extends Assessment {
   workItem: string;
   nextStep: string;
-  agreements: Agreement[];
+  agreements: PublicAgreement[];
 }
+
+/** What callers get. Who decided is stored, but account ids never leave the backend. */
+export type PublicAgreement = Omit<Agreement, 'decidedBy'>;
+const publicAgreement = ({ decidedBy: _, ...rest }: Agreement): PublicAgreement => rest;
 
 /** One implementation behind the MCP tools, the Rovo agent and the Jira screens. */
 export function createService(store: BoardStore, jira: JiraPort, clock: () => number = Date.now) {
@@ -29,7 +33,7 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
         workItem: plan.workItem,
         ...assessment,
         nextStep: nextStep(assessment),
-        agreements: board.agreements.filter((a) => touched.has(a.contract)),
+        agreements: board.agreements.filter((a) => touched.has(a.contract)).map(publicAgreement),
       },
       await jira.hiddenKeys(board),
     );
@@ -73,7 +77,7 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
       const plans = board.plans
         .filter((p) => !hidden.has(p.workItem))
         .map((p) => ({ ...p, ownerId: undefined, verdict: assess(board, p, clock()).verdict }));
-      return jira.redact({ repo: board.repo, plans, hiddenPlans: hidden.size, agreements: board.agreements }, hidden);
+      return jira.redact({ repo: board.repo, plans, hiddenPlans: hidden.size, agreements: board.agreements.map(publicAgreement) }, hidden);
     },
 
     async proposeAgreement(input: Input, accountId: string) {
@@ -96,7 +100,7 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
       });
       return jira.redact(
         {
-          agreement,
+          agreement: publicAgreement(agreement),
           nextStep: 'A person must accept this in Jira, on the Airspace page. Then call check-plan again. Until then, work on parts that do not touch this contract.',
         },
         await jira.hiddenKeys(board),
@@ -122,7 +126,7 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
     },
 
     /** Only the Jira screens call this. It is deliberately not an MCP tool. */
-    async decide(input: Input, accountId: string): Promise<Agreement> {
+    async decide(input: Input, accountId: string): Promise<PublicAgreement> {
       const repo = normalizeRepo(input.repo);
       const id = cleanText(input.id, 60);
       const before = await store.read(repo);
@@ -133,7 +137,7 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
       if (!allowed) throw new AirspaceError('You need edit permission on one of the work items to decide this.');
       return store.update(repo, (current) => {
         const decided = decideAgreement(current, { id, accept: input.accept === true, decidedBy: accountId }, clock());
-        return { board: decided.board, result: decided.agreement };
+        return { board: decided.board, result: publicAgreement(decided.agreement) };
       });
     },
   };
