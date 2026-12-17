@@ -1,5 +1,7 @@
 # Build plan
 
+The goal and the status checklist are in the [master plan](../../PLAN.md). This page holds the task details.
+
 Closes Tuesday, December 22, 2026, 20:00 UTC. Build Friday to Sunday, submit Monday, keep Tuesday spare.
 
 ## Where we stopped: December 17, end of day
@@ -18,7 +20,7 @@ Closes Tuesday, December 22, 2026, 20:00 UTC. Build Friday to Sunday, submit Mon
 | 4 | Claude and Junaid | Prepare live checks 5 and 8: a plan for `PLAT-1`, and a work item in a space that Dhruv cannot open | No |
 | 5 | Junaid and Dhruv | Run live checks 5 and 8 ([steps](../../DHRUV.md#7-two-checks-that-need-you-as-the-second-person)) | Yes |
 | 6 | Junaid and Dhruv | Run the full story once, Claude Code against Codex ([steps](../../DHRUV.md#the-full-story-together)) | Yes |
-| 7 | Both | Real agent trial (task 12): Claude Code on Junaid's side, Codex on Dhruv's | Yes |
+| 7 | Both | Real agent trial (task 12), as in the [crew section](../../PLAN.md#5-the-real-multi-agent-system). Junaid starts alone with two Claude Code sessions. The run with Codex needs Dhruv | Only for Codex |
 | 8 | Junaid | Decide how to share the code (task 18). Outside users also need the scanner, which exists only in this private repository. Without it, landing checks stay "not verified" | No |
 
 **Not proven yet:** Codex and Cursor connections, two different users, hidden work items, tool names in production, the landing check with a real scan on a live site.

@@ -2,11 +2,12 @@
 
 Read this first. It applies to Claude Code (Junaid) and Codex (Dhruv).
 
-## The project in five lines
+## The project in short
 
 - **Airspace** is an Atlassian Forge app for Jira, entered in Codegeist 2026 (Software Teams; bonus: Best app with Atlassian MCP).
 - It stops AI agents that work at the same time from breaking each other's work. What they share is called a contract: a function, type, API, table or event.
 - An agent files a plan before coding, gets **clear / caution / hold**, agrees on the new shape, and proves at the end that the code kept it.
+- The goal, the agent crew and the status checklist are in `PLAN.md`. Read it before you start new work.
 - The app is in `airspace/`. Background reading is in `research/`.
 - Submission closes **Tuesday, December 22, 2026, 20:00 UTC**. We aim to submit on Monday.
 
@@ -18,7 +19,7 @@ Read this first. It applies to Claude Code (Junaid) and Codex (Dhruv).
 | `airspace/manifest.yml`, `airspace/skills/`, `airspace/cli/` | Junaid | Ask before editing |
 | `airspace/src/frontend/`, `airspace/static/`, `airspace/media/` | Dhruv | Junaid may fix bugs |
 | `airspace/docs/06-video-and-submission.md` and the Devpost text | Dhruv | Junaid reviews facts |
-| `airspace/tests/`, `airspace/demo/`, all other files in `airspace/docs/`, `research/`, `AGENTS.md`, `CLAUDE.md`, `.mcp.json`, `.codex/` | Junaid | Ask before editing |
+| `airspace/tests/`, `airspace/demo/`, all other files in `airspace/docs/`, `research/`, `PLAN.md`, `AGENTS.md`, `CLAUDE.md`, `.mcp.json`, `.codex/` | Junaid | Ask before editing |
 
 If a task needs a change in the other person's area, stop and tell your user exactly what is needed and why.
 

@@ -8,6 +8,7 @@ Team: Junaid and Dhruv. Closes **Tuesday, December 22, 2026, 20:00 UTC**. We sub
 
 | You are | Read |
 |---|---|
+| Anyone | [PLAN.md](PLAN.md): what we build, why, how, and what is done |
 | Dhruv | [DHRUV.md](DHRUV.md) |
 | Junaid | [Setup guide](research/04-setup-guide.md), then the [build plan](airspace/docs/03-build-plan.md) |
 | Curious about the product | [airspace/README.md](airspace/README.md) |
@@ -22,10 +23,4 @@ Team: Junaid and Dhruv. Closes **Tuesday, December 22, 2026, 20:00 UTC**. We sub
 
 ## Status
 
-- [x] Research, problem and name chosen
-- [x] Rules engine, scanner, storage, service: built and tested
-- [x] MCP tools, Rovo agent, skill, starter screens: written, pass offline checks
-- [x] Running on a live Atlassian site (development version)
-- [ ] Finished screens
-- [ ] Real agent trial
-- [ ] Video and submission
+See the tick marks in [PLAN.md](PLAN.md).

@@ -39,11 +39,13 @@ Run before recording and again on a fresh site before submitting.
 
 This gives the video its honest number.
 
-1. Make a fresh copy of `demo/base`. Commit it.
-2. Without Airspace: start Claude Code on PAY-12 and Codex on PAY-14 at the same time, each in its own worktree. Give them only the task text.
+Who runs what, and the checklist: [crew section of the master plan](../../PLAN.md#5-the-real-multi-agent-system).
+
+1. Make a fresh copy of `demo/base`, outside this repository. Commit it.
+2. Without Airspace: start one agent on PAY-12 and one on PAY-14 at the same time, each in its own worktree. Use two Claude Code sessions, or Claude Code and Codex. Give them only the task text.
 3. Merge. Run all tests. Write down the result.
 4. Repeat with the Airspace MCP server and the skill.
-5. Do each version at least 5 times. Record **every** run in `docs/trial-results.md`, including ones that go against us.
+5. Do each version at least 5 times. Record **every** run in `docs/trial-results.md`, with the agents used, including ones that go against us.
 
 Task text:
 
