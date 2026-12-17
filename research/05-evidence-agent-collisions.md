@@ -39,6 +39,26 @@ A *pull request* is a proposed code change waiting to be merged. A *merge confli
 - It did not measure lost time or money. We must not claim a cost figure from it.
 - It counts only text conflicts, so the authors call the rates "conservative lower bounds". Two changes can merge cleanly and still break each other.
 
+## 1b. The study behind our focus
+
+[Passes Alone, Fails Together](https://arxiv.org/abs/2609.25396), by Haocheng Xia, Eugene Wu and Yongjoo Park. September 2026.
+
+It studies the case git cannot see: two changes that each pass alone, merge cleanly, and fail together, because "one agent changes an interface or rule that another agent still relies on".
+
+| Finding | Number |
+|---|---|
+| Runs that broke after a clean merge, on tasks built around 12 real Django helpers | **105 of 108 (97%)** |
+| Of 108 runs, fixed when the agent got a short message about the other change | **89 (82%)** |
+| Runs that broke among pairs of real, already reviewed Django pull requests | **1 of 834** |
+
+**Why it supports Airspace.** The fix was a message of about 130 tokens saying what the other side changed. That is what our brief is. The authors tested messages about *finished* changes and list messages sent *during* work as an open problem. Airspace works during the work.
+
+**Limits to respect.**
+
+- The 97% comes from tasks built to fail this way. The authors say it does not show how often this happens in practice.
+- One side of each pair was a scripted change, not an agent's work.
+- The 1 in 834 result is for code that people had already reviewed. The authors suggest review may already have fixed such clashes. Do not hide this number if asked.
+
 ## 2. What Atlassian says
 
 From its guide, [Multi-agent orchestration in Jira](https://www.atlassian.com/software/jira/guides/agentic-engineering/multi-agent-orchestration-jira):
@@ -78,7 +98,8 @@ These are first-person accounts, not measured studies.
 | Separate working copies for each agent (worktrees) | Agents stop overwriting each other, but the conflict still appears at merge |
 | Git merge conflicts | Found only after both agents have finished and been paid for |
 | Jira links and owners | Depend on a person spotting the overlap first |
-| **Airspace** | Compares plans **before** work starts |
+| File overlap tools, such as [Chantiers en collision](06-rivals-and-angle.md) | A break between two different files |
+| **Airspace** | Compares what each plan changes and relies on, **before** work starts |
 
 Jira suits this because work is assigned there before any code exists, and it can hold work from people and from any vendor's agent.
 
@@ -98,4 +119,6 @@ Jira suits this because work is assigned there before any code exists, and it ca
 
 - "In a 2026 study of 2,807 repositories, one in five replayed merges between overlapping pull requests from the same AI agent conflicted. Between different agents, it was about two in five."
 - "Atlassian's own guide says agents without a coordinator start colliding. Today that coordinator is a person drawing links by hand."
-- "Git tells you about a collision after you have paid for both changes. Airspace tells you before."
+- "Git tells you when two agents edit the same line. Airspace tells you when one breaks what the other is building on."
+
+The full list of allowed claims is in [video and submission](../airspace/docs/06-video-and-submission.md).

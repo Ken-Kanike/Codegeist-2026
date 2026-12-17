@@ -44,7 +44,7 @@ Use these words or weaker ones. Nothing stronger.
 
 | Claim | Source |
 |---|---|
-| "In a 2026 study, when one agent's code used a function another had just changed, 97% of test runs broke after a clean merge. These were tasks built to test exactly this." | [Passes Alone, Fails Together](https://arxiv.org/abs/2609.25396): 105 of 108 runs |
+| "In a 2026 study, when an agent used a function that was being changed elsewhere, 97% of runs broke after a clean merge. These were tasks built to test exactly this." | [Passes Alone, Fails Together](https://arxiv.org/abs/2609.25396): 105 of 108 runs |
 | "Telling the agent about the other change fixed 82% of those runs." | Same paper: 89 of 108 runs |
 | "In a study of 2,807 repositories, about one in five replayed merges between overlapping pull requests from the same agent conflicted." | [AI Agent Pull Requests on GitHub](https://arxiv.org/abs/2607.04697) |
 | "Atlassian's own guide warns that agents without a coordinator start colliding." | [Atlassian guide](https://www.atlassian.com/software/jira/guides/agentic-engineering/multi-agent-orchestration-jira) |
