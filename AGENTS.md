@@ -18,8 +18,41 @@ Read this first. It applies to Claude Code (Junaid) and Codex (Dhruv).
 | `airspace/manifest.yml`, `airspace/skills/`, `airspace/cli/` | Junaid | Ask before editing |
 | `airspace/src/frontend/`, `airspace/static/`, `airspace/media/` | Dhruv | Junaid may fix bugs |
 | `airspace/docs/06-video-and-submission.md` and the Devpost text | Dhruv | Junaid reviews facts |
+| `airspace/tests/`, `airspace/demo/`, all other files in `airspace/docs/`, `research/`, `AGENTS.md`, `CLAUDE.md`, `.mcp.json`, `.codex/` | Junaid | Ask before editing |
 
 If a task needs a change in the other person's area, stop and tell your user exactly what is needed and why.
+
+## If your user is Dhruv
+
+Junaid is working in the same repository at the same time. These rules stop you from overwriting his work.
+
+**Before you change anything**
+
+1. Run `git status` and `git branch --show-current`. If you are on `main`, stop and create `dhruv/<topic>` from an up-to-date `main`.
+2. If there are changes you did not make, stop and ask Dhruv. Never discard, stash or overwrite them.
+
+**You may change only these paths**
+
+- `airspace/src/frontend/`
+- `airspace/static/` and `airspace/media/`
+- `airspace/docs/06-video-and-submission.md`
+
+Reading any file is fine. `src/frontend/` may import types from `src/core/types.ts`, but must not change them.
+
+**Never do these, even if it would fix the problem**
+
+- Change `manifest.yml`, `package.json`, `package-lock.json`, `src/core/`, `src/index.ts`, `src/service.ts`, `src/store.ts`, `src/jira.ts`, `src/sample.ts`, `skills/`, `cli/` or any test.
+- Run `forge register`, `forge create`, `forge uninstall`, or anything with `-e production`, `-e staging` or `-e development`.
+- Run `forge deploy`, `forge install` or `forge tunnel` without `-e dhruv`. Without it, you replace Junaid's version.
+- Commit on `main`, push to `main`, merge a pull request, rebase shared work, or run `git push --force`, `git reset --hard` or `git clean`.
+- Ask for, print or save a password or API token.
+
+**If a task needs something outside your paths**, stop. Write Dhruv a short message for Junaid: which file, what is needed, and why. Then go on with another task.
+
+**Before every commit**
+
+1. Run `npm run verify` in `airspace/`. It must end with "Proof holds."
+2. Run `git fetch origin`, then `git diff --name-only origin/main...HEAD` and `git status --short`. Every file listed must be inside your paths. If one is not, do not commit. Tell Dhruv.
 
 ## Commands
 
