@@ -1,0 +1,69 @@
+# Product spec
+
+## One sentence
+
+Airspace lets people and AI agents agree on the functions, APIs and tables they share before they build, so work done in parallel still fits together.
+
+## The problem
+
+Git finds one kind of collision: two branches editing the same lines. It misses the other kind, where one branch changes something the other relies on. Nothing overlaps, the merge is clean, and the result is broken.
+
+AI agents make this more common to risk. Several run at once, each sees only its own task, and none attends the stand-up.
+
+Evidence is in [research/05](../../research/05-evidence-agent-collisions.md). Rivals are in [research/06](../../research/06-rivals-and-angle.md).
+
+## Who it is for
+
+| Person | Wants |
+|---|---|
+| Developer running several agents | Their own agents not to break each other |
+| Tech lead | To see clashes early and decide once, quickly |
+| The AI agent | A clear answer and an exact shape to build against |
+
+Buyer: engineering or platform managers on Jira Cloud.
+
+## The story we demo
+
+1. Codex takes **PAY-14, refund report**. It files a plan: "I rely on `calculateRefund`". Verdict: **clear**.
+2. Claude Code takes **PAY-12, partial refunds**. Its plan changes `calculateRefund`. Verdict: **hold**. "PAY-14 relies on this today."
+3. Claude proposes the new signature. A yellow card appears in Jira.
+4. A person presses **Accept**. Both verdicts become **clear**, and each agent gets the agreed signature.
+5. Both finish. The landing check confirms PAY-12 delivered exactly what was agreed. PAY-14 lands after it.
+6. The merge is clean and the tests pass. The same two tasks without Airspace: clean merge, failing tests.
+
+Two different vendors' agents, coordinated through Jira, is the picture to remember.
+
+## Core features (must ship)
+
+| # | Feature | State |
+|---|---|---|
+| 1 | File a plan: files, contracts changed, contracts relied on | Built, tested |
+| 2 | Verdict with a brief for each finding | Built, tested |
+| 3 | Right of way: the earlier plan never waits, so two plans cannot block each other forever | Built, tested |
+| 4 | Agreements: propose, accept, reject, and detect a plan that departs from one | Built, tested |
+| 5 | Landing check: kept, broken, missing, undeclared, waiting | Built, tested |
+| 6 | Scanner that names contracts from real TypeScript and JavaScript | Built, tested |
+| 7 | Five MCP tools for any AI client | Wired, not yet run on a live site |
+| 8 | Rovo agent that explains conflicts, and a skill that teaches the workflow | Written, not yet run on a live site |
+| 9 | Jira page with verdicts, agreements and sample data | Starter version |
+| 10 | Panel on each work item | Starter version |
+
+## Extra features (only after the core works live)
+
+In this order. Stop when time runs out.
+
+1. **"Connect your agent" tab** on the Jira page, with copy buttons for Claude Code, Codex and Cursor.
+2. **Real agent trial**: the same two tasks with Claude Code and Codex, with and without Airspace, several runs each, results published in full.
+3. **CI check**: a GitHub Action that runs the scanner on a pull request and shows undeclared changes.
+4. **Python in the scanner.**
+
+## Not building
+
+Marketplace listing, code hosting, automatic merging, AI-made verdicts, Teamwork Graph, workflow blocking, Confluence.
+Reasons: each costs time or adds setup for judges without making the demo stronger.
+
+## What success looks like
+
+- A judge understands the problem in 30 seconds and sees a hold resolved in under 2 minutes, without any AI tool.
+- A judge with Claude Code or Codex can repeat it through MCP.
+- Every claim can be reproduced with `npm run proof` or the published trial.
