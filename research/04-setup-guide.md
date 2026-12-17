@@ -4,6 +4,8 @@ Checked on your machine on December 17, 2026: Node.js v22.23.5 and npm 10.9.9 ar
 
 ## Steps
 
+> **On Windows, run every `forge` command in PowerShell, never in Git Bash.** In Git Bash, Forge CLI 16.2.0 runs the wrong `whoami` during its security check, and then deletes your saved login. If you see `NOT_LOGGED_IN` after logging in, this is why: log in again from PowerShell.
+
 1. **Create a free Atlassian account** at https://id.atlassian.com, if you do not have one. Your teammate needs their own.
 
 2. **Install the Forge CLI.** MCP needs version 13.3.0 or higher.

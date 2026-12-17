@@ -33,6 +33,8 @@ npm run verify
 4. Run `forge login` in a normal terminal and paste the token there.
 5. Run `forge site provision`. This gives you a free site with Jira and Rovo for 90 days.
 
+> **Windows:** On Windows, run every `forge` command in PowerShell, never in Git Bash. In Git Bash, Forge CLI 16.2.0 runs the wrong `whoami` during its security check, and then deletes your saved login.
+
 ## 4. Put the app on your site
 
 Wait until Junaid says the app is registered and you are a contributor with the **Developer** role. Then, inside `airspace/`:
@@ -98,6 +100,7 @@ Open a pull request on GitHub and tell Junaid. One task, one pull request.
 
 | Problem | Try |
 |---|---|
+| `NOT_LOGGED_IN` after you logged in | A `forge` command ran in Git Bash. Run `forge login` again in PowerShell |
 | `forge` is not recognised | Close and reopen the terminal |
 | Airspace is missing from Jira | `forge install list`, then `forge install -e dhruv --demo-site` |
 | The page is blank | `forge logs -e dhruv`, then give Codex the error |

@@ -33,6 +33,8 @@ npm run proof        real git merges that show the problem and the fix
 npm run verify       all three; must pass before every commit
 ```
 
+On Windows, run every `forge` command in PowerShell, never in Git Bash. In Git Bash, Forge CLI 16.2.0 runs the wrong `whoami` during its security check, and then deletes your saved login.
+
 ## Coding rules
 
 1. **Verdicts come from rules, never from AI.** `src/core/` stays pure: no network, storage, clock or randomness.
