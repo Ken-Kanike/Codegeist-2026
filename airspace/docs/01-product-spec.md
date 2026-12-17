@@ -8,7 +8,7 @@ Airspace lets people and AI agents agree on the functions, APIs and tables they 
 
 Git finds one kind of collision: two branches editing the same lines. It misses the other kind, where one branch changes something the other relies on. Nothing overlaps, the merge is clean, and the result is broken.
 
-AI agents make this more common to risk. Several run at once, each sees only its own task, and none attends the stand-up.
+AI agents raise the risk. Several run at once, each sees only its own task, and none attends the stand-up.
 
 Evidence is in [research/05](../../research/05-evidence-agent-collisions.md). Rivals are in [research/06](../../research/06-rivals-and-angle.md).
 
