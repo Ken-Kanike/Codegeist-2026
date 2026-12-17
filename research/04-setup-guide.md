@@ -35,36 +35,47 @@ Checked on your machine on December 17, 2026: Node.js v22.23.5 and npm 10.9.9 ar
 
 7. **Invite your teammate** to the site, and add them as a contributor to the app once it exists.
 
-## First technical test
+## Put Airspace on your site
 
-Before building anything real, prove that the riskiest path works. Follow Atlassian's [hello world MCP tutorial](https://developer.atlassian.com/platform/forge/build-a-hello-world-rovo-mcp/):
+The app already exists in `airspace/`, so there is no need for `forge create` or the hello world tutorial.
 
 ```
-forge create --template blank
-forge module add
+cd airspace
+npm install
+npm run verify
+forge register airspace
+forge lint
 forge deploy
 forge install --demo-site
 ```
 
-`forge module add` is interactive: choose Rovo, then `rovo:mcp`.
+`forge register` writes a real app id into `manifest.yml`. Commit that change so that Dhruv gets it. The id is not a secret.
 
-Then test it from both sides:
+Then test from both sides:
 
-- **From Rovo Chat:** create an agent, and under Tools add our tool from Connected apps.
-- **From Claude Code:** a site admin first turns the tools on in Atlassian Administration > Apps > Sites > (site) > Connected apps. Then run:
+- **In Jira:** open a space, choose Airspace, press **Load sample data**, then **Accept**.
+- **From Claude Code:** switch the tools on first, in Atlassian Administration > Apps > Sites > (site) > Connected apps > Airspace. Then run:
 
   ```
   claude mcp add --transport http airspace https://mcp.atlassian.com/forge/<appId>
   ```
 
-  Use `/mcp` in Claude Code to finish signing in.
+  Type `/mcp` in Claude Code to finish signing in. For Codex: `codex mcp add airspace --url https://mcp.atlassian.com/forge/<appId>`.
 
-If both work, the main technical risk is gone.
+`<appId>` is the last part of `app.id` in `manifest.yml`.
+
+Work through the [live checks](../airspace/docs/03-build-plan.md) next.
+
+## Add Dhruv
+
+1. GitHub: repository > Settings > Collaborators > Add people.
+2. Forge: [developer console](https://developer.atlassian.com/console/myapps/) > Airspace > Contributors > Add contributors, role **Developer**.
+3. Send him [DHRUV.md](../DHRUV.md).
 
 ## Before sharing with judges
 
 - Deploy to the production environment.
 - In the developer console, set Distribution to "Sharing" and copy the installation link.
 - Install from that link on a different site, as a judge would.
-- Add the `app.rovo` metadata to the manifest. It becomes mandatory on January 5, 2027, the day judging starts.
+- Retry the `app.rovo` metadata in the manifest. It becomes mandatory for deployments on January 5, 2027, but CLI 16.2.0 rejects it.
 - Copy the App ID from the developer console for the submission form.
