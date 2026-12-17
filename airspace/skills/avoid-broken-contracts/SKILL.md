@@ -19,6 +19,9 @@ A **contract** is anything other code depends on:
 | Table or column | `table:refunds.amount` |
 | Event | `event:refund.created` |
 
+Tool names may appear with extra text around them, such as `file-plan_development` on a test site. They are the
+same tools. If you see no Airspace tools, tell the user and ask them to connect Airspace.
+
 ## 1. Before you edit
 
 1. Read the code you will touch. If the Airspace scanner is available, run
