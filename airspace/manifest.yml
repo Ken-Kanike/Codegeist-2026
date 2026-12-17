@@ -226,17 +226,15 @@ permissions:
     - read:jira-work
 
 app:
-  # Placeholder. `forge register airspace` replaces it with a real id.
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
   runtime:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-  # Required from January 5, 2027, but CLI 16.2.0 still rejects it. See docs/03-build-plan.md, check 6.
-  # rovo:
-  #   tag: airspace
-  #   description: Stops parallel work from breaking shared functions, APIs and tables.
-  #   keywords: [agent-coordination, contracts, conflicts]
+  rovo:
+    tag: airspace
+    description: Stops parallel work from breaking shared functions, APIs and tables.
+    keywords: [agent-coordination, contracts, conflicts]
   storage:
     entities:
       - name: board
