@@ -135,7 +135,8 @@ We start with what we already have. Facts checked on December 17, 2026.
 |---|---|---|---|
 | Claude Code sessions on Junaid's computer | Already paid for, counts toward his plan limits | **Works with Airspace today** | Most runs |
 | Codex on Dhruv's computer | Already paid for | Not connected yet | The two-vendor story in the video |
-| Gemini API, free tier | Free for some models. Google may use free-tier content to improve its products | Not tried | Worker C, first choice |
+| OpenCode with a free DeepSeek model, on Junaid's computer | Free model | Runs on demo code. Airspace sign-in not done yet | Worker C, first choice |
+| Gemini API, free tier | Free for some models. Google may use free-tier content to improve its products | Not tried | Backup for worker C |
 | Groq API | The only limits we could read are about 8,000 tokens a minute. We could not confirm the free plan's own limits | Not tried | Backup only. That is tight for an agent that reads code |
 | Gemini CLI | No free individual access since June 18, 2026. It moved to Antigravity CLI | Ruled out | Nothing |
 
@@ -155,11 +156,12 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] A Claude Code session connects to Airspace and uses the tools
 - [x] An agent given a normal coding task files a plan without being told, stops on hold and proposes an agreement (one try)
 - [x] Two sessions file clashing plans within a second, and exactly one goes on hold (4 of 4 tries)
-- [ ] Junaid approves a folder outside this repository for the runs
-- [ ] `airspace/demo/crew.mjs` starts two workers, each in its own worktree
+- [x] Junaid approves a folder outside this repository for the runs: `Desktop/airspace-crew-runs`
+- [ ] `airspace/demo/crew.mjs`: the start step works. The finish step is not tested, and the file is not committed yet
 - [ ] One full run with Airspace: plan, hold, accept, build, landing check, merge, tests
-- [ ] One full run without Airspace, same tasks
-- [ ] At least 5 runs of each kind, all recorded in `airspace/docs/trial-results.md`
+- [x] One full run without Airspace, same tasks: both passed alone, git merged cleanly, the merged tests failed
+- [ ] At least 5 runs of each kind, all recorded in `airspace/docs/trial-results.md`. Without Airspace: 5 of 5 broke after a clean merge. With Airspace: 3 started, none finished
+- [ ] Fix what these runs showed: in 2 of the 3 runs with Airspace, the first worker landed code for the old shape while the other was on hold
 
 **Level 2: two vendors (Junaid and Dhruv)**
 
@@ -170,8 +172,8 @@ We start with what we already have. Facts checked on December 17, 2026.
 
 Start only when level 2 is done. Stop if it does not work after half a day.
 
-- [ ] Junaid creates a free Gemini API key and puts it in `.env`
-- [ ] A small worker script lets the model read files, edit files, run tests and call Airspace. Its sign-in to Airspace is the unknown part
+- [ ] Junaid signs OpenCode in to Airspace in the browser
+- [ ] `crew.mjs` can start OpenCode as a worker. Only if that fails: a small worker on a free Gemini key
 - [ ] One full run with three agents
 
 ## 6. Setup checklist
@@ -276,7 +278,7 @@ Marketplace listing, code hosting, automatic merging, verdicts made by AI, block
 | No paid services | Junaid | Dec 17 | ✅ Decided |
 | Codex is Dhruv's part only | Junaid | Dec 17 | ✅ Decided |
 | Real agents, starting with our own local sessions | Junaid | Dec 17 | ✅ Decided |
-| Folder outside the repository for crew runs | Junaid | Fri | Open |
+| Folder outside the repository for crew runs | Junaid | Dec 17 | ✅ `Desktop/airspace-crew-runs` |
 | Add a third agent on a free key | Junaid | Sat | Open |
 | Production release and sharing | Junaid | Sun | Open |
 | How judges and users get the code and the scanner | Junaid | Mon | Open |
