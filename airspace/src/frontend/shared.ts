@@ -1,0 +1,30 @@
+import { invoke } from '@forge/bridge';
+import type { Agreement, Assessment, Plan, Verdict } from '../core/types';
+
+export interface BoardView {
+  repo: string;
+  plans: (Plan & { verdict: Verdict })[];
+  hiddenPlans: number;
+  agreements: Agreement[];
+}
+
+export interface PlanView extends Assessment {
+  workItem: string;
+  nextStep: string;
+  agreements: Agreement[];
+}
+
+export const LOZENGE: Record<Verdict, 'success' | 'moved' | 'removed'> = {
+  clear: 'success',
+  caution: 'moved',
+  hold: 'removed',
+};
+
+/** Calls the backend. Throws an Error with a readable message when the backend refuses. */
+export async function call<T>(name: string, payload: Record<string, unknown> = {}): Promise<T> {
+  const result: unknown = await invoke(name, payload);
+  if (typeof result === 'object' && result !== null && 'error' in result) {
+    throw new Error(String((result as { error: unknown }).error));
+  }
+  return result as T;
+}
