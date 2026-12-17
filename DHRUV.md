@@ -1,15 +1,42 @@
 # Dhruv: start here
 
 You own the screens, then the video and the submission. Junaid owns the engine, the MCP tools and the Forge setup.
-This page gets you from zero to running. It takes about an hour, mostly waiting.
+Work through this page from top to bottom. Sections 1 to 6 take about an hour, mostly waiting.
+
+## Where we are (evening of December 17)
+
+The app runs on Junaid's live Jira site. These work there:
+
+- The Airspace page: load sample data, then accept an agreement. Both plans turn clear.
+- The panel on a work item.
+- The Rovo agent: it explains why a work item is on hold.
+- Claude Code: it files and reads plans through the MCP tools.
+- Two agents filing clashing plans within a second of each other: the second went on hold in 4 of 4 tries.
+
+Still open: two checks that need a second person (you, section 7), the finished screens (you), the agent trial, the video.
+
+## Three things you must not do
+
+1. **Never run `forge register` or `forge create`.** The app is already registered. Registering again makes a different app.
+2. **Never deploy without `-e dhruv`.** Without it, you replace the version on Junaid's site.
+3. **Never paste a token or password** into Codex, chat or a file.
 
 ## 1. What you need first
 
-- Junaid has added you to the GitHub repository. Accept the email invitation.
-- [Node.js](https://nodejs.org) 22.18 or later, and [Git](https://git-scm.com). Check with `node -v` and `git --version`.
-- Codex installed and signed in with your own account. Check with `codex --version`.
-- Tell Junaid the email address you use for Atlassian, so he can add you to the app.
-- You must be old enough to enter (at least the age of majority where you live) and live in an eligible country. Check the [official rules](https://codegeist2026.devpost.com/rules) and tell Junaid today if there is any doubt.
+Send Junaid your GitHub username and the email address of your Atlassian account. He then gives you three things. Each should arrive as an email:
+
+- [ ] Access to the GitHub repository. Accept it.
+- [ ] Contributor on the app, with the **Developer** role.
+- [ ] An invitation to his test site, `one-atlas-fiju.atlassian.net`. You need it for section 7 only.
+
+On your computer:
+
+- [ ] [Node.js](https://nodejs.org) 22.18 or later, and [Git](https://git-scm.com). Check with `node -v` and `git --version`.
+- [ ] Codex, signed in with your own account. Check with `codex --version`.
+
+You must also be old enough to enter (at least the age of majority where you live) and live in an eligible country. Check the [official rules](https://codegeist2026.devpost.com/rules). Tell Junaid today if there is any doubt.
+
+You can do sections 2 and 3 before the app invitation arrives.
 
 ## 2. Get the code
 
@@ -27,28 +54,39 @@ npm run verify
 
 ## 3. Get your own Atlassian test site
 
+> **Windows:** run every `forge` command in PowerShell, never in Git Bash. In Git Bash, Forge CLI 16.2.0 runs the wrong `whoami` during its security check, and then deletes your saved login.
+
 1. Create a free account at https://id.atlassian.com.
 2. Install the Forge command line tool: `npm install -g @forge/cli@latest`
-3. Create an API token at https://id.atlassian.com/manage-profile/security/api-tokens. It works like a password. Never paste it into Codex, chat or a file.
+3. Create an API token at https://id.atlassian.com/manage-profile/security/api-tokens. It works like a password.
 4. Run `forge login` in a normal terminal and paste the token there.
-5. Run `forge site provision`. This gives you a free site with Jira and Rovo for 90 days.
+5. Run `forge site provision`. This gives you a free site with Jira and Rovo for 90 days. If it says it timed out, the work continues in the background. Run the same command again after a few minutes to get the address.
 
-> **Windows:** On Windows, run every `forge` command in PowerShell, never in Git Bash. In Git Bash, Forge CLI 16.2.0 runs the wrong `whoami` during its security check, and then deletes your saved login.
+**You will get many emails** from a name like `provision-fy26-5-bot`. They are the sample data being added to your site. You can ignore them. To hide them in Gmail, filter on that name in the subject, not on all mail from Atlassian.
 
 ## 4. Put the app on your site
 
-Wait until Junaid says the app is registered and you are a contributor with the **Developer** role. Then, inside `airspace/`:
+You need the **Developer** role first. Then, inside `airspace/`:
 
 ```
 git pull
-forge environments create        name it dhruv
+forge environments create -e dhruv
 forge deploy -e dhruv
 forge install -e dhruv --demo-site
 ```
 
-Your environment is separate from Junaid's, so you cannot break his.
+Choose **Jira** if it asks which Atlassian app. If the deploy says `Request timed out`, run it again.
 
-Open your site, open any Jira space, choose **Airspace** in its menu, and press **Load sample data**. You should see one work item on hold.
+Your environment is separate from Junaid's, so you cannot break his as long as you always use `-e dhruv`.
+
+**See it in Jira:**
+
+1. Open your site, then **Spaces**, then **Platform Development**. Any space with "software" in its type works.
+2. Look for **Airspace** in the row of tabs. If it is not there, click **More** at the end of the row.
+3. Press **Load sample data**. Expect `SAMPLE-12` on hold, `SAMPLE-14` on caution, and a yellow card.
+4. Press **Accept**. Both turn clear.
+
+**See the panel:** open a work item such as `/browse/PLAT-1` on your site. Click the hexagon icon under the title and choose **Airspace**.
 
 ## 5. Set up Codex
 
@@ -67,7 +105,49 @@ Then give it one task at a time:
 
 > Do task 1 from airspace/docs/04-frontend-guide.md. Check every UI Kit component and prop with the forge MCP server first. Run npm run verify when done and tell me how to see the result on my site.
 
-## 6. How to work
+## 6. Connect Codex to Airspace
+
+The video shows Codex and Claude Code working together, so this must work before Sunday. Nobody has tried it with Codex yet. Tell Junaid how it goes.
+
+1. **Turn the tools on.** Open https://admin.atlassian.com, then **Apps > Sites > (your site) > Connected apps > airspace**. At the bottom of **Details**, under **Tools**, click **Enable tools**. Leave everything else as it is.
+2. **Add the server:**
+
+   ```
+   codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
+   ```
+
+3. **Sign in.** If no browser page opens, run `codex mcp login airspace`. Choose **your own site**, then **Accept**. If the site list is empty, the tools are still off: go back to step 1.
+4. **Test it.** Load the sample data in Jira, start a new Codex session and ask:
+
+   > Use the Airspace list-plans tool for the repository sample/payments and show me the result.
+
+Expect `SAMPLE-12` and `SAMPLE-14`. The tool names may have an ending. On Junaid's site it is `_development`, for example `list-plans_development`. That is normal.
+
+## 7. Two checks that need you as the second person
+
+Do these with Junaid, on **his** site. They prove that Airspace knows who is who and hides what you may not see. Accept the invitation to his site first. You should be a normal user there, not an admin.
+
+**Junaid prepares:**
+
+1. Files a plan for `PLAT-1` in the repository `test/two-users`.
+2. Creates a work item in a space that you cannot open, and files a plan for it in the same repository.
+
+**You do:**
+
+1. Connect Codex to his site: run `codex mcp logout airspace`, then `codex mcp login airspace`, and choose `one-atlas-fiju`.
+2. Ask Codex each of these:
+
+| # | Ask Codex | Expect |
+|---|---|---|
+| 1 | Use Airspace file-plan for PLAT-2 in the repository test/two-users, relying on code:src/calc.ts#total | It works. The plan is yours |
+| 2 | Use Airspace file-plan for PLAT-1 in the repository test/two-users, relying on code:src/calc.ts#total | Refused, because Junaid filed that plan |
+| 3 | Use Airspace list-plans for the repository test/two-users and show me the raw result | `hiddenPlans` is 1, and the hidden work item's key appears nowhere |
+
+3. Open the Airspace page on his site and choose `test/two-users`. The hidden key must not appear there either.
+4. Send Junaid the results. **If the hidden key appears anywhere, tell him at once.** That is fixed before anything else.
+5. Connect Codex to your own site again: log out and in as in step 1, and choose your site.
+
+## 8. How to work
 
 ```
 git switch main
@@ -80,31 +160,55 @@ git commit -m "feat: add summary cards to the page"
 git push -u origin dhruv/page-layout
 ```
 
-Open a pull request on GitHub and tell Junaid. One task, one pull request.
+Open a pull request on GitHub and tell Junaid. One task, one pull request, with a screenshot.
 
 - See changes on your site: `forge deploy -e dhruv`, then reload Jira.
 - If you pulled a change to `manifest.yml`: also run `forge install -e dhruv --upgrade`.
 - Faster loop: `forge tunnel -e dhruv` shows changes without deploying. It may ask for Docker. If so, keep using deploy.
 
-## 7. Your work, in order
+## 9. What the live screens look like today
+
+The data is right and the buttons work. These are the weak spots we saw. The task numbers are in the [frontend guide](airspace/docs/04-frontend-guide.md).
+
+| What we saw | Task |
+|---|---|
+| No counts at the top | 1 |
+| The agreement card shows the new shape, but not the old one or what accepting does | 2 |
+| Names are shown raw, such as `code:src/refunds/calc.ts#calculateRefund` | 3 |
+| The table says "hold" but not why, and shows the caution row above the hold row | 4 |
+| Nothing marks the sample data as sample data. Accepting shows no success message | 5 |
+| **Load sample data** is stretched across the whole page | 5 |
+| Verdicts are in small letters: "hold" should be "Hold" | Colours table |
+
+Jira already prints the title "Airspace" above the page, so do not add a second one.
+
+## 10. Your work, in order
 
 | When | What | Guide |
 |---|---|---|
-| Fri Dec 18 | Sections 1 to 5 above. Page tasks 1 to 3. Logo | [Frontend guide](airspace/docs/04-frontend-guide.md) |
-| Sat Dec 19 | Page tasks 4 to 7. First draft of the video script | [Frontend guide](airspace/docs/04-frontend-guide.md) |
-| Sun Dec 20 | Record the demo with Junaid. Screenshots. Edit | [Video and submission](airspace/docs/06-video-and-submission.md) |
+| Fri Dec 18 | Sections 1 to 7 above. Page tasks 1 to 3. Logo. Read the official rules and the submission form | [Frontend guide](airspace/docs/04-frontend-guide.md) |
+| Sat Dec 19 | Page tasks 4 to 7, then the panel. Rehearse the video script once and note problems | [Frontend guide](airspace/docs/04-frontend-guide.md) |
+| Sun Dec 20 | Test the install link as a judge would. Record the demo with Junaid. Screenshots. Edit | [Video and submission](airspace/docs/06-video-and-submission.md) |
 | Mon Dec 21 | Upload the video. Fill in Devpost with Junaid. **Submit** | [Video and submission](airspace/docs/06-video-and-submission.md) |
 | Tue Dec 22 | Spare day only. Closes at 20:00 UTC | |
 
-## 8. If you are stuck
+If Friday gets tight, do the setup and section 7 first. The logo can wait until Saturday.
+
+**What Junaid does meanwhile:** fixes what the live checks find, writes the text for the "Connect your agent" tab (page task 6), runs the agent trial, and makes the production release on Sunday.
+
+## 11. If you are stuck
 
 | Problem | Try |
 |---|---|
 | `NOT_LOGGED_IN` after you logged in | A `forge` command ran in Git Bash. Run `forge login` again in PowerShell |
 | `forge` is not recognised | Close and reopen the terminal |
-| Airspace is missing from Jira | `forge install list`, then `forge install -e dhruv --demo-site` |
+| `Request timed out` during deploy | Run the same command again |
+| Airspace is missing from Jira | Look under **More** in the tab row. Then try `forge install list` and `forge install -e dhruv --demo-site` |
 | The page is blank | `forge logs -e dhruv`, then give Codex the error |
 | "You do not have access to this app" | Junaid has not added you as a contributor yet |
+| The site list is empty when Codex signs in | Turn the tools on: section 6, step 1 |
+| **Accept** is grey when Codex signs in | Choose a site first |
+| Rovo does not know about Airspace | Switch the chat to **Airspace Controller** with the name menu at the top of the Rovo panel |
 | Codex wants to edit `src/core` or `manifest.yml` | Say no. Message Junaid |
 
 Stuck for more than 30 minutes? Message Junaid with what you ran and what it said.

@@ -25,7 +25,7 @@ Team: Junaid and Dhruv. Closes **Tuesday, December 22, 2026, 20:00 UTC**. We sub
 - [x] Research, problem and name chosen
 - [x] Rules engine, scanner, storage, service: built and tested
 - [x] MCP tools, Rovo agent, skill, starter screens: written, pass offline checks
-- [ ] Running on a live Atlassian site
+- [x] Running on a live Atlassian site (development version)
 - [ ] Finished screens
 - [ ] Real agent trial
 - [ ] Video and submission
