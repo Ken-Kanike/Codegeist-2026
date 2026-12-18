@@ -22,7 +22,10 @@ const keyOf = (repo: string) => `board:${repo.replace(/\//g, '#')}`;
 
 export interface BoardStore {
   read(repo: string): Promise<Board>;
+  /** Repositories with live plans, latest activity first. */
   list(): Promise<string[]>;
+  /** Every stored repository, also those where everything has expired. */
+  all(): Promise<string[]>;
   update<T>(repo: string, change: (board: Board) => { board: Board; result: T }): Promise<T>;
 }
 
@@ -31,16 +34,12 @@ export const forgeStore: BoardStore = {
     return (await load(repo)).board;
   },
 
+  async all() {
+    return (await stored()).map(({ repo }) => repo);
+  },
+
   async list() {
-    const found: Stored[] = [];
-    let cursor: string | undefined;
-    for (let page = 0; page < MAX_PAGES; page++) {
-      const query = kvs.entity<Stored>(ENTITY).query().index('repo').limit(50);
-      const result = await (cursor ? query.cursor(cursor) : query).getMany();
-      found.push(...result.results.map((r) => r.value));
-      cursor = result.nextCursor;
-      if (!cursor) break;
-    }
+    const found = await stored();
     // Leave out repositories where every plan has expired. The latest activity comes first.
     return found
       .map(({ repo, doc }) => ({ repo, plans: prune(JSON.parse(doc) as Board, Date.now()).plans }))
@@ -77,6 +76,19 @@ export const forgeStore: BoardStore = {
     throw new AirspaceError('The board is busy. Try again in a few seconds.');
   },
 };
+
+async function stored(): Promise<Stored[]> {
+  const found: Stored[] = [];
+  let cursor: string | undefined;
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const query = kvs.entity<Stored>(ENTITY).query().index('repo').limit(50);
+    const result = await (cursor ? query.cursor(cursor) : query).getMany();
+    found.push(...result.results.map((r) => r.value));
+    cursor = result.nextCursor;
+    if (!cursor) break;
+  }
+  return found;
+}
 
 async function load(repo: string): Promise<{ board: Board; rev: number }> {
   const stored = await kvs.entity<Stored>(ENTITY).get(keyOf(repo));

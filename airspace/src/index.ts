@@ -1,8 +1,10 @@
+import { privacy } from '@forge/api';
 import Resolver from '@forge/resolver';
 import { AirspaceError } from './core/types';
 import { proposeAgreement, prune } from './core/engine';
 import { record } from './core/timeline';
 import * as jira from './jira';
+import { weeklyPrivacy } from './privacy';
 import { SAMPLE_REPO, withSamplePlans } from './sample';
 import { createService } from './service';
 import { forgeStore } from './store';
@@ -70,5 +72,16 @@ screen('loadSample', async (_p, who) => {
   });
   return service.board({ repo: SAMPLE_REPO });
 });
+
+// Once a week, without a user. Logs numbers only, never an account id.
+export const reportAccounts = async () => {
+  try {
+    const { reported, erased } = await weeklyPrivacy(forgeStore, (accounts) => privacy.reportPersonalData(accounts));
+    console.log(`Privacy report: ${reported} accounts reported, ${erased} erased`);
+  } catch (error) {
+    const { status, message } = error as { status?: number; message?: string };
+    console.error('Privacy report failed', status ?? message ?? 'unknown');
+  }
+};
 
 export const resolve = resolver.getDefinitions();

@@ -209,6 +209,11 @@ modules:
       title: Airspace
       icon: resource:icons;airspace.svg
 
+  scheduledTrigger:
+    - key: weekly-privacy-report
+      function: report-accounts-fn
+      interval: week
+
   function:
     - key: resolver
       handler: index.resolve
@@ -222,6 +227,9 @@ modules:
       handler: index.proposeAgreementTool
     - key: finish-plan-fn
       handler: index.finishPlan
+    - key: report-accounts-fn
+      handler: index.reportAccounts
+      timeoutSeconds: 300
 
 resources:
   - key: page

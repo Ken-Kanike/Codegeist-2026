@@ -28,6 +28,8 @@ On the developer's machine:  cli/airspace.mjs  reads code, prints contract names
 | `src/core/compat.ts` | Decides whether old calls keep working with a new shape | Pure. In doubt it says breaking |
 | `src/core/order.ts` | Safe landing order for all plans, and circular waits | Pure |
 | `src/core/timeline.ts` | Remembers the last 50 events for the page | Pure. Never influences a verdict |
+| `src/core/privacy.ts` | Finds and erases account ids on a board | Pure |
+| `src/privacy.ts` | Weekly cleanup and report of account ids to Atlassian | Sends account ids to Atlassian only |
 | `src/store.ts` | Saves the board without losing updates | Only file that touches storage |
 | `src/jira.ts` | Work item lookups, permission checks, redaction | Always runs as the user |
 | `src/service.ts` | One implementation behind all three entrances | No Forge imports, so it can be tested |
@@ -86,6 +88,8 @@ A proposal closes by itself once the change has landed, or once only one side is
 
 **Time limits.** An active plan expires 8 hours after it was last filed. Landed plans are remembered for 7 days, to warn work that was already under way.
 
+**Account ids.** We store the id of whoever filed a plan or decided an agreement, because only that person may change the plan. Once a week the app deletes expired plans, reports the remaining ids to Atlassian, and erases the ids of closed accounts. The plans themselves stay until they expire, so other work is still protected.
+
 ## Two agents at the same instant
 
 Each repository has one stored document with a revision number. A write succeeds only if the revision has not changed. If it has, we reload, judge again, and retry up to 6 times. So two agents cannot both be told "clear" for a clash. Tested with a stand-in for Forge storage, and live: two real sessions filed clashing plans within a second, and exactly one went on hold, in 4 of 4 tries.
@@ -113,4 +117,4 @@ Known limits: anyone who can use the app on a site can see repository names and 
 | Tool inputs can only be text, numbers or true/false | Lists are sent as one item per line |
 | 255 characters per tool description (enforced by the CLI, missing from the docs) | Details live in the skill |
 | Agents started by Jira automation can only call read tools | `check-plan` and `list-plans` are read tools |
-| 0.1 GB of free storage writes a month | One write per filing, no scheduled jobs |
+| 0.1 GB of free storage writes a month | One write per filing. One scheduled job, once a week |

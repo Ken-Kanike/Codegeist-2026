@@ -2,7 +2,7 @@
 
 ## Automatic
 
-`npm run verify` runs all of these. State on December 18, 2026: 148 tests pass, proof holds.
+`npm run verify` runs all of these. State on December 18, 2026: 151 tests pass, proof holds.
 
 | File | Covers |
 |---|---|
@@ -17,6 +17,7 @@
 | `tests/crew.test.ts` | The agent runner with real git. Only here a stand-in replaces the AI, so tests cost nothing |
 | `tests/service.test.ts` | The whole demo story, hidden work items, permissions |
 | `tests/store.test.ts` | Four writers at the same instant, nothing lost. The list of repositories, over several pages |
+| `tests/privacy.test.ts` | The weekly report: expired plans go, closed accounts are erased, other work stays protected |
 | `tests/page.test.ts`, `tests/panel.test.ts` | The real screens against the real backend: sample data, accept while refreshing, refresh without flicker, a failed refresh, hidden work items, withdrawing. Only Jira, storage and the browser are replaced |
 | `demo/proof.mjs` | Real git branches, merges and tests |
 

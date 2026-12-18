@@ -24,7 +24,7 @@
     <li>Repository names, file paths, and the names and signatures of functions, types, APIs, tables and events</li>
     <li>Proposed and accepted agreements, with their notes</li>
     <li>What happened and when, for the last 50 events</li>
-    <li>The Atlassian account ID of the person who filed a plan, and of the person who proposed or decided an agreement</li>
+    <li>The Atlassian account ID of the person who filed a plan, and of the person who accepted or rejected an agreement</li>
   </ul>
   <p>Account IDs are used to check who may change a plan. They are not shown in any reply. The app does not store names, email addresses or source code files.</p>
 
@@ -33,7 +33,8 @@
 
   <h2>How long it is kept</h2>
   <ul>
-    <li>An active plan stops counting 8 hours after it was last filed, and a landed plan after 7 days. Old plans are removed when the record for that repository is next saved.</li>
+    <li>An active plan stops counting 8 hours after it was last filed, and a landed plan after 7 days. Old plans are deleted when the record for that repository is next saved, and at the latest by a weekly cleanup.</li>
+    <li>Once a week the app reports the account IDs it holds to Atlassian, as Atlassian requires. If an account has been closed, the app erases its ID.</li>
     <li>When an admin uninstalls the app, Atlassian keeps the data for 28 days and then deletes it.</li>
   </ul>
 

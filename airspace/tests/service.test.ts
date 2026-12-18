@@ -17,6 +17,7 @@ function setup(options: { hidden?: string[]; canEdit?: boolean } = {}) {
   const store: BoardStore = {
     read: async (r) => boards.get(r) ?? emptyBoard(r),
     list: async () => [...boards.keys()],
+    all: async () => [...boards.keys()],
     update: async (r, change) => {
       const { board, result } = change(boards.get(r) ?? emptyBoard(r));
       boards.set(r, JSON.parse(JSON.stringify(board)));
