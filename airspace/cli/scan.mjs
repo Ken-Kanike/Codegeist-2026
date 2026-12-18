@@ -1,8 +1,9 @@
 import path from 'node:path';
 import ts from 'typescript';
+import { exportsOfPython, importsOfPython } from './python.mjs';
 
 /**
- * Reads TypeScript and JavaScript source and names its contracts.
+ * Reads TypeScript, JavaScript and Python source and names its contracts.
  * Only names and signatures leave this file. Source code never does.
  */
 
@@ -10,12 +11,14 @@ const EXTENSIONS = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs'
 const MAX_SHAPE = 500;
 const printer = ts.createPrinter({ removeComments: true });
 
-export const isSource = (file) => EXTENSIONS.some((e) => file.endsWith(e)) && !file.endsWith('.d.ts');
+const isPython = (file) => file.endsWith('.py');
+export const isSource = (file) => isPython(file) || (EXTENSIONS.some((e) => file.endsWith(e)) && !file.endsWith('.d.ts'));
 
 const parse = (file, text) => ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
 
 /** Returns a Map of exported name to its shape, for example "total(a: number): number". */
 export function exportsOf(file, text) {
+  if (isPython(file)) return shorten(exportsOfPython(text));
   const source = parse(file, text);
   const found = new Map();
   const locals = new Map();
@@ -75,29 +78,74 @@ export function exportsOf(file, text) {
   }
   const result = new Map();
   for (const [name, shape] of found) {
-    const text = typeof shape === 'string' ? shape : (locals.get(shape.local) ?? `${name}: re-exported`);
-    result.set(name, text.length > MAX_SHAPE ? `${text.slice(0, MAX_SHAPE - 3)}...` : text);
+    result.set(name, typeof shape === 'string' ? shape : (locals.get(shape.local) ?? `${name}: re-exported`));
   }
-  return result;
+  return shorten(result);
 }
 
-/** Lists contracts in OTHER files of this repository that this file imports. */
-export function reliesOnOf(file, text, fileExists) {
-  const ids = new Set();
+const shorten = (shapes) =>
+  new Map([...shapes].map(([name, s]) => [name, s.length > MAX_SHAPE ? `${s.slice(0, MAX_SHAPE - 3)}...` : s]));
+
+/**
+ * Lists contracts in OTHER files of this repository that this file imports.
+ * With `read`, a name that is only passed on by an index file is followed to the file that defines it.
+ */
+export function reliesOnOf(file, text, fileExists, read) {
+  const ids = importsOf(file, text, fileExists).map(({ target, name }) => {
+    const origin = read ? follow(target, name, fileExists, read) : { target, name };
+    return `code:${origin.target}#${origin.name}`;
+  });
+  return [...new Set(ids)].filter((id) => !id.startsWith(`code:${file}#`)).sort();
+}
+
+function follow(target, name, fileExists, read, seen = new Set()) {
+  if (name === '*' || name === 'default' || seen.has(target)) return { target, name };
+  seen.add(target);
+  const text = read(target);
+  const passed = importsOf(target, text, fileExists).filter((i) => (isPython(target) ? !i.star : i.exported));
+  const direct = passed.find((i) => i.as === name && i.name !== '*');
+  if (direct) return follow(direct.target, direct.name, fileExists, read, seen);
+  if (exportsOf(target, text).has(name)) return { target, name };
+  // "export * from" and "from x import *" do not say which names they pass on, so look inside.
+  for (const i of importsOf(target, text, fileExists).filter((x) => x.star)) {
+    const origin = follow(i.target, name, fileExists, read, seen);
+    if (exportsOf(origin.target, read(origin.target)).has(origin.name)) return origin;
+  }
+  return { target, name };
+}
+
+/** Imports of a name that the other file does not have. */
+export function brokenImports(file, text, fileExists, read) {
+  const has = (target, name, seen = new Set()) => {
+    if (name === '*' || seen.has(target)) return name === '*';
+    seen.add(target);
+    const inner = read(target);
+    return exportsOf(target, inner).has(name) || importsOf(target, inner, fileExists).some((i) => i.as === name || (i.star && has(i.target, name, seen)));
+  };
+  return importsOf(file, text, fileExists)
+    .filter(({ target, name }) => !has(target, name))
+    .map(({ target, name }) => `${file}: imports "${name}" from ${target}, which does not have it`);
+}
+
+/** Imports as { target, name, as, exported, star }. `name` is "*" for a whole module. */
+function importsOf(file, text, fileExists) {
+  if (isPython(file)) return importsOfPython(file, text, fileExists);
+  const found = [];
   for (const node of parse(file, text).statements) {
     if (!(ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) || !node.moduleSpecifier) continue;
     const target = resolveImport(file, node.moduleSpecifier.text, fileExists);
     if (!target) continue;
-    const clause = ts.isImportDeclaration(node) ? node.importClause : undefined;
-    const bindings = ts.isImportDeclaration(node) ? clause?.namedBindings : node.exportClause;
-    if (clause?.name) ids.add(`code:${target}#default`);
+    const exported = ts.isExportDeclaration(node);
+    const clause = exported ? undefined : node.importClause;
+    const bindings = exported ? node.exportClause : clause?.namedBindings;
+    if (clause?.name) found.push({ target, name: 'default', as: clause.name.text, exported });
     if (bindings && (ts.isNamedImports(bindings) || ts.isNamedExports(bindings))) {
-      for (const e of bindings.elements) ids.add(`code:${target}#${(e.propertyName ?? e.name).text}`);
-    } else if (bindings || ts.isExportDeclaration(node)) {
-      ids.add(`code:${target}#*`);
+      for (const e of bindings.elements) found.push({ target, name: (e.propertyName ?? e.name).text, as: e.name.text, exported });
+    } else if (bindings || exported) {
+      found.push({ target, name: '*', exported, star: exported && !bindings });
     }
   }
-  return [...ids].sort();
+  return found;
 }
 
 function resolveImport(file, specifier, fileExists) {
@@ -105,7 +153,7 @@ function resolveImport(file, specifier, fileExists) {
   const base = path.posix.join(path.posix.dirname(file), specifier);
   const stem = base.replace(/\.(js|jsx|mjs|cjs)$/, '');
   const candidates = [base, ...EXTENSIONS.map((e) => stem + e), ...EXTENSIONS.map((e) => `${base}/index${e}`)];
-  return candidates.find((c) => isSource(c) && fileExists(c));
+  return candidates.find((c) => isSource(c) && !isPython(c) && fileExists(c));
 }
 
 /** Compares exports before and after. Returns lines in the format file-plan and finish-plan accept. */

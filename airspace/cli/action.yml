@@ -1,0 +1,19 @@
+name: Airspace contract check
+description: Shows which code still relies on what a pull request changes. Fails when a file imports a name that is gone.
+inputs:
+  base:
+    description: The branch to compare with. Default is the target of the pull request.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        # Passed as variables, never placed in the script, so a branch name cannot become a command.
+        INPUT_BASE: ${{ inputs.base }}
+        TARGET: ${{ github.base_ref }}
+        SCANNER: ${{ github.action_path }}
+      run: |
+        npm install --prefix "$SCANNER" --omit=dev --ignore-scripts --no-audit --no-fund --silent
+        node "$SCANNER/airspace.mjs" check --base "origin/${INPUT_BASE:-${TARGET:-main}}"

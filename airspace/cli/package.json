@@ -1,0 +1,11 @@
+{
+  "name": "airspace-scanner",
+  "version": "0.1.0",
+  "description": "Names the functions, types and classes a branch changes and relies on, and rehearses merges. Runs on your machine.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "bin": { "airspace": "airspace.mjs" },
+  "files": ["*.mjs", "action.yml", "README.md", "LICENSE"],
+  "dependencies": { "typescript": "5.9.3" }
+}
