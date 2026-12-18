@@ -43,10 +43,10 @@ Rules: never stage a result, say when it is a replay, show no email address, tok
 | What | Link |
 |---|---|
 | Code | https://github.com/Ken-Kanike/Airspace |
-| Website | https://ken-kanike.github.io/Airspace/ (works once Pages is switched on) |
+| Website | https://ken-kanike.github.io/Airspace/ |
 | Testing instructions | https://github.com/Ken-Kanike/Airspace/blob/main/docs/07-judge-instructions.md |
 | App ID | `eb2f16bb-7b70-4ad4-8b74-440f247c69a1` |
-| Install link | Missing. Comes from the developer console after the production release |
+| Install link | Missing. Comes from the developer console once sharing is on |
 | Video | Missing. Comes from YouTube |
 
 ## Claims we may use
