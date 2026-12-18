@@ -13,6 +13,7 @@ import ForgeReconciler, {
   Stack,
   Text,
 } from '@forge/react';
+import { ContractList } from './contract-name';
 import { BoardView, LOZENGE, call } from './shared';
 
 /**
@@ -124,8 +125,8 @@ const App = () => {
                     </Lozenge>
                   ),
                 },
-                { key: 'changes', content: <Text>{p.changes.map((c) => c.contract).join(', ') || 'None'}</Text> },
-                { key: 'relies', content: <Text>{p.reliesOn.map((c) => c.contract).join(', ') || 'None'}</Text> },
+                { key: 'changes', content: <ContractList items={p.changes} /> },
+                { key: 'relies', content: <ContractList items={p.reliesOn} /> },
               ],
             }))}
           />
