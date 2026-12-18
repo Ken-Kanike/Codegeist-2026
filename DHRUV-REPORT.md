@@ -40,6 +40,13 @@ Write "ok", or what happened instead.
 | 4 | Step 5: ABC-1 has to wait | |
 | 4 | Step 6: the broken promise is refused | |
 | 4 | Steps 7 and 8: both land | |
+| 5 | Two people, hidden work item stays hidden | |
+| 5 | Codex against Claude Code | |
+| 5 | Another AI tool, which one: | |
+| 5 | Firefox or Safari | |
+| 5 | Website and README on a phone | |
+| 5 | Page with the keyboard only | |
+| 5 | Scanner on my own projects | |
 
 How long did path 1 of the judge instructions take?
 

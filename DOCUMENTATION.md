@@ -274,7 +274,7 @@ Devpost text, pictures, links and the install link for judges: [video and submis
 | development | 2.11.0 | Junaid's site |
 | dhruv | Own copy | Dhruv's site |
 
-**The install link is for judges only until the contest is over.** It is stored only in this repository. The app ID is public, and Atlassian says an app can also be installed by its ID, so the link is not a lock.
+**The install link stays private until 12 to 24 hours before we submit.** Until then, only Dhruv uses it, for his test. It is stored only in this repository. The app ID is public, and Atlassian says an app can also be installed by its ID, so the link is not a lock.
 
 **Marketplace:** not before the contest is over. Submitting the app there switches the install link off. Listing also needs a billing account and a partner agreement.
 

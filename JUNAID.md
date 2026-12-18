@@ -2,6 +2,8 @@
 
 Written on December 18, 2026. **All of this is parked.** You want to build more first. After that we come back to this page and make the video again.
 
+> **Remember:** put the install link on the website and into the public README 12 to 24 hours before we submit. That is between Sunday evening, December 20, and Monday, December 21.
+
 **Fixed date:** submissions close on Tuesday, December 22, 2026, 20:00 UTC. We submit on Monday, December 21.
 
 ## Before we submit
@@ -10,19 +12,22 @@ Written on December 18, 2026. **All of this is parked.** You want to build more 
 |---|---|---|---|
 | 1 | Build what is still missing | You choose, Claude builds | Your list |
 | 2 | Fix the account ID report, which Atlassian refuses, and release it | Claude | [Decision A](#a-permission-and-release) |
-| 3 | Test the judges' path with the install link | Dhruv on his site, or you | [Decision B](#b-who-tests-the-judges-path) |
+| 3 | Test the judges' path with the install link | Dhruv, on his site | Dhruv ([B](#b-who-tests-the-judges-path)) |
 | 4 | Release the finished app to production, and update the public repository | Claude | 1, 2 and your yes |
 | 5 | Take new pictures if the screens changed, then make the final video | Claude | 4 and [decision C](#c-voice-of-the-video) |
 | 6 | Read the contest rules once more: how long the video may be, and whether the code must be public | You | Nothing |
 | 7 | Upload the app picture | You, 1 minute | Nothing |
-| 8 | Upload the video and fill in Devpost | Dhruv and you | 5 |
-| 9 | Submit | Both | 8, on Monday |
+| 8 | Read Dhruv's report and competitor notes. Choose what to fix or build, and merge his branches | You and Claude | Dhruv |
+| 9 | Look at the closest rival once more, on Sunday | Claude | Nothing |
+| 10 | **Put the install link on the website and into the public README**, 12 to 24 hours before we submit. Decided on December 18: that late, nobody can copy the app | Claude | 3 and 4 |
+| 11 | Upload the video and fill in Devpost | Dhruv and you | 5 |
+| 12 | Submit | Both | 10 and 11, on Monday |
 
 **For task 7:** the install page shows a plain orange "A". In the [developer console](https://developer.atlassian.com/console/myapps/), open airspace > Settings, and upload [logo.png](airspace/media/logo.png) as the app picture.
 
 ## Decisions only you can make
 
-Nothing here has been done or approved yet.
+A and C are still open. Nothing of them has been done. B is decided.
 
 ### A. Permission and release
 
@@ -36,8 +41,8 @@ Nothing here has been done or approved yet.
 
 The install link refuses a site that already has any version of Airspace.
 
-- **Suggested:** Dhruv tests it on his own site. It is part 3 of [his guide](DHRUV.md), and nothing changes on yours.
-- **Or you:** Claude uninstalls the development version from `one-atlas-fiju`. This removes the test plans stored in it. Your Jira work items stay. Then you install from the link.
+- **Decided on December 18:** Dhruv tests it on his own site. The link is in part 3 of [his guide](DHRUV.md), and nothing changes on yours.
+- **Only if that fails:** Claude uninstalls the development version from `one-atlas-fiju`. This removes the test plans stored in it. Your Jira work items stay. Then you install from the link.
 
 ### C. Voice of the video
 
@@ -45,14 +50,6 @@ The install link refuses a site that already has any version of Airspace.
 
 - **If yes:** the video gets a more natural voice. Only the text in [script.json](video/script.json) is sent.
 - **If no:** the voice built into Windows stays, and nothing leaves your computer.
-
-### D. Install link on the website
-
-**Question:** should the install link be public on the website before the contest is over?
-
-- You asked for it on December 18. Earlier that day you decided that only judges get it, so that competitors cannot install the app. Claude needs one clear yes, because a link that was public once cannot be taken back.
-- **If yes:** it goes on the website and into the public README as an "Add to Jira" button.
-- **If no:** it stays with the judges, and goes on the website after the contest.
 
 ## Where things stand
 

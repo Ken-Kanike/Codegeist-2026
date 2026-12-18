@@ -14,11 +14,11 @@ Read this first. It applies to Claude Code (Junaid) and Codex (Dhruv).
 
 ## Who owns what
 
-Changed on December 18, 2026: Junaid finishes all the code, the video and the texts. Dhruv tests everything, reports what he thinks, and posts the result ([guide](DHRUV.md)).
+Changed on December 18, 2026: Junaid finishes all the code, the video and the texts. Dhruv tests everything, reports, studies the competitors, builds ideas on his own branches, and posts the result ([guide](DHRUV.md)).
 
 | Area | Owner | Others |
 |---|---|---|
-| All code, tests, docs, the manifest and releases | Junaid | Ask before editing |
+| All code, tests, docs, the manifest and releases | Junaid | Dhruv builds on `dhruv/` branches. Junaid merges |
 | `video/`, `airspace/media/`, `airspace/docs/06-video-and-submission.md` | Junaid | Dhruv posts the result on YouTube and Devpost |
 
 If a task needs a change in the other person's area, stop and tell your user exactly what is needed and why.
@@ -32,28 +32,26 @@ Junaid is working in the same repository at the same time. These rules stop you 
 1. Run `git status` and `git branch --show-current`. If you are on `main`, stop and create `dhruv/<topic>` from an up-to-date `main`.
 2. If there are changes you did not make, stop and ask Dhruv. Never discard, stash or overwrite them.
 
-**You may change only these paths**
+**Where you may work**
 
-- `DHRUV-REPORT.md`
-- `airspace/media/`
-- `airspace/docs/06-video-and-submission.md`
-
-Reading any file is fine.
+On a branch named `dhruv/<topic>` you may change code and documents, except the files in the next list. One topic per branch. Junaid reviews every pull request and does the final merge.
+Before you build something new, read `research/08-gaps-and-ideas.md`, and ask Dhruv whether Junaid knows about it.
 
 **Never do these, even if it would fix the problem**
 
-- Change anything in `src/`, `cli/`, `skills/`, `demo/`, `static/` or `tests/`, or `manifest.yml`, `package.json` and `package-lock.json`.
+- Change `manifest.yml`, `package.json`, `package-lock.json`, `.github/`, `tools/`, `AGENTS.md`, `CLAUDE.md`, `PLAN.md` or `JUNAID.md`.
+- Publish anything: no change in the public repository `Airspace`, no `tools/publish.mjs`, no tag, release, website or post.
 - Run `forge register`, `forge create`, `forge uninstall`, or anything with `-e production`, `-e staging` or `-e development`.
 - Run `forge deploy`, `forge install` or `forge tunnel` without `-e dhruv`. Without it, you replace Junaid's version.
 - Commit on `main`, push to `main`, merge a pull request, rebase shared work, or run `git push --force`, `git reset --hard` or `git clean`.
 - Ask for, print or save a password or API token.
 
-**If a task needs something outside your paths**, stop. Write Dhruv a short message for Junaid: which file, what is needed, and why. Then go on with another task.
+**If a task needs something that you may not change**, stop. Write Dhruv a short message for Junaid: which file, what is needed, and why. Then go on with another task.
 
 **Before every commit**
 
 1. Run `npm run verify` in `airspace/`. It must end with "Proof holds."
-2. Run `git fetch origin`, then `git diff --name-only origin/main...HEAD` and `git status --short`. Every file listed must be inside your paths. If one is not, do not commit. Tell Dhruv.
+2. Run `git fetch origin`, then `git diff --name-only origin/main...HEAD` and `git status --short`. No file on the list of forbidden files may be there. If one is, do not commit. Tell Dhruv.
 
 ## Commands
 

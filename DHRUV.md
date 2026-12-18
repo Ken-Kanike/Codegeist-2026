@@ -1,6 +1,8 @@
 # Dhruv: start here
 
-Welcome back. Airspace has grown a lot since you built the screens. This guide takes you through it in order: **understand it, run it, test it, then tell Junaid what you think.** At the end you post the submission.
+Welcome back. Airspace has grown a lot since you built the screens. This guide takes you through it in order: **understand it, run it, test it, then tell Junaid what you think.** After that you look at the competitors and build on it. At the end you post the submission.
+
+**The most important rule: never push to `main`, and never publish anything.** Build on your own branches. Junaid does the final merge. All [rules](#rules) are below.
 
 | Part | What | Time, about |
 |---|---|---|
@@ -10,7 +12,9 @@ Welcome back. Airspace has grown a lot since you built the screens. This guide t
 | [4](#part-4-test-it-with-codex) | Test it with Codex | 30 minutes |
 | [5](#part-5-try-to-break-it) | Try to break it | 20 minutes |
 | [6](#part-6-report-to-junaid) | Report to Junaid | 20 minutes |
-| [7](#part-7-post-the-submission) | Post the submission | Later, when Junaid says so |
+| [7](#part-7-look-at-the-competitors) | Look at the competitors | 1 hour |
+| [8](#part-8-build-on-it) | Build on it, on your own branch | As long as you like |
+| [9](#part-9-post-the-submission) | Post the submission | Later, when Junaid says so |
 
 Junaid is still building, so some things will change. Testing now still helps: the earlier we find a problem, the easier it is to fix. Part 3 is the most important, because nobody has tested the judges' install link yet.
 
@@ -105,7 +109,7 @@ forge uninstall -e dhruv
 
 Choose your own site, `one-atlas-u9t4a`, and confirm. Type this yourself, do not let Codex do it. It removes only your test plans in Airspace. Your Jira work items stay.
 
-- [ ] **Install from the link.** It is in [video and submission](airspace/docs/06-video-and-submission.md#links-for-devpost), in the row "Install link". Do not share it: it is for judges only. Take a screenshot of the install page.
+- [ ] **Install from this link: [Install Airspace on my site](https://developer.atlassian.com/console/install/eb2f16bb-7b70-4ad4-8b74-440f247c69a1?signature=AYABeHuSnjNWHaJsV%2BeTH2YfqKIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJxF7Gikt1DCl0Pa9dNch9wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMfMu6x6CYEDtkKEUgIBEIA7xneBgD61AEhUz3NfwudXgIQmL9TwtfpCroM%2Fa7TgZXn5Jcy0WUUov%2FF7dOULrV68Ftz%2FySYWvc2atsEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGrH91%2Fu%2FaoU22M8wDwNME9AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFatGPvksHCOMbFJyAgEQgDslGGBdlIC3EifmtzyB%2Fb7iutUIvZvmfT8P7k0GZpE%2F2hi%2F6Ta5VHnYOeUVSpfziyAKEH7QqA7yny6dywAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASrtXzLVDF7FSMnYT0Ix2ecAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy3NwHHarc47YUFaA8CARCAO6V7KqY9g25hFfHW%2B0JjfbMtT3MG4ukW8ks%2FrY7R%2BULFzEUYYPkwtpePzy0qN%2FUbxRDWP0KSayOMG0%2BcAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIiAhyNf6hv6atLDlOGOw1n%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJOQmfIWPF6GZc0QhdKMnVJVhPZ%2Fp4R4ucxgRT3KOmSbs6gMxhHwpWw7umDygrkC8AJckM9ubY6vJg9glYtlOIc%2FB4%3D&product=jira).** Do not share it yet. Take a screenshot of the install page.
 - [ ] **Follow [path 1 of the judge instructions](airspace/docs/07-judge-instructions.md#path-1-in-jira-only-about-2-minutes)** word for word. Use nothing you know from before. Write down every place where you had to think.
 - [ ] **Check these on the way:**
 
@@ -156,6 +160,17 @@ Spend 20 minutes trying to confuse it. Some ideas:
 
 A bug you find now is worth much more than one a judge finds.
 
+**Tests that are still open.** Nobody has done these yet. Do as many as you can:
+
+- [ ] The judges' path on a fresh site (part 3)
+- [ ] Two different people on one site, with a hidden work item ([steps](#two-checks-that-need-you-as-the-second-person), together with Junaid)
+- [ ] Codex against Claude Code ([steps](#the-full-story-together), together with Junaid)
+- [ ] Another AI tool, such as Cursor
+- [ ] The Airspace page in Firefox, and in Safari if you have a Mac
+- [ ] The website and the public README on a real phone
+- [ ] The Airspace page with the keyboard only: can you reach and press everything?
+- [ ] The scanner on a real project of yours in TypeScript, and on one in Python
+
 ## Part 6: report to Junaid
 
 Fill in [DHRUV-REPORT.md](DHRUV-REPORT.md). It asks for three things: **what you understood**, **what worked and what did not**, and **your ideas**. Honest is better than polite.
@@ -173,7 +188,38 @@ Then open the pull request that GitHub offers you. Junaid merges it.
 
 **Tell Junaid at once, without waiting for the report,** if the install link does not work, or if you ever see a work item that you should not see.
 
-## Part 7: post the submission
+## Part 7: look at the competitors
+
+About 1 hour. Open [gaps and ideas](research/08-gaps-and-ideas.md). The first points are there already. Check them and go further.
+
+- [ ] Open the demo, the video and the README of each project in the list. Try what can be tried without an account
+- [ ] Look through the [Codegeist project gallery](https://codegeist.devpost.com/project-gallery) for projects we have missed. It may stay closed until the contest ends
+- [ ] For each project, write down what it does **better** than us, and what it misses
+- [ ] Finish with the **three most important things we are missing**
+
+Use public pages only. Do not contact them, do not copy their code or texts, and do not tell anyone what we are building.
+
+Save your notes on a branch, `dhruv/competitors`, and open a pull request.
+
+## Part 8: build on it
+
+Choose from the [list of ideas](research/08-gaps-and-ideas.md#ideas-to-build-best-first), or from your own. Tell Junaid which one before you start, so you do not both build the same thing.
+
+```
+git switch main
+git pull
+git switch -c dhruv/browser-demo
+```
+
+Work in small commits. Push the branch whenever you stop, even if it is not finished:
+
+```
+git push -u origin dhruv/browser-demo
+```
+
+When it is ready, open a pull request and write: what it does, how you tested it, and a screenshot. Junaid merges it. It is fine if an idea does not work out. Write down why.
+
+## Part 9: post the submission
 
 **Not yet.** We are still building, and the video will be made again. Start when Junaid tells you that the video is final.
 
@@ -221,11 +267,14 @@ Afterwards, connect Codex to your own site again: run `codex mcp logout airspace
 
 ## Rules
 
-1. Work on a branch named `dhruv/<topic>` and open a pull request. Never push to `main`.
-2. You change only `DHRUV-REPORT.md`, `airspace/media/` and `airspace/docs/06-video-and-submission.md`. Found a bug elsewhere? Describe it in the report, and Junaid fixes it.
-3. Never run `forge register`, `forge create` or `forge deploy`, except with `-e dhruv` when Junaid asks for it.
-4. Never paste a password or token into Codex, chat or a file.
-5. Never share the install link or anything from this private repository.
+1. **Never push to `main`.** Work on a branch named `dhruv/<topic>`, push that branch, and open a pull request. One topic per branch.
+2. **Never merge.** Junaid reviews and does the final merge himself.
+3. **Never publish anything.** No change in the public repository `Airspace`, no `tools/publish.mjs`, no tag or release, no website, no post, no video, until Junaid says so.
+4. On your branch you may change code and documents, but **not** `airspace/manifest.yml`, `package.json`, `package-lock.json`, `.github/`, `tools/`, `AGENTS.md`, `CLAUDE.md`, `PLAN.md` or `JUNAID.md`. If you need one of them, ask Junaid.
+5. `npm run verify` must end with "Proof holds." before every commit.
+6. Never run `forge register` or `forge create`. Run `forge deploy` and `forge install` only with `-e dhruv`, and only after part 3 is finished. If Forge asks you to remove the judges' version first, ask Junaid.
+7. Never paste a password or token into Codex, chat or a file.
+8. Never share the install link or anything from this private repository.
 
 ## If you are stuck
 

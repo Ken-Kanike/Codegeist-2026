@@ -15,7 +15,9 @@ If another document disagrees with this page about the goal or the status, this 
 
 State: December 18, 2026. Finished work is in the [complete documentation](DOCUMENTATION.md).
 
-**Before we submit:** everything that waits for Junaid, with the three open decisions, is in [Junaid's pending tasks](JUNAID.md). It is parked: Junaid wants to build more first, and the video is made again after that. Dhruv tests what exists now ([guide](DHRUV.md)).
+**Before we submit:** everything that waits for Junaid, with the open decisions, is in [Junaid's pending tasks](JUNAID.md). It is parked: Junaid wants to build more first, and the video is made again after that. Dhruv tests what exists now, studies the competitors and builds [ideas](research/08-gaps-and-ideas.md) on his own branches ([guide](DHRUV.md)). Junaid does the final merges.
+
+**Remember:** the install link goes on the website and into the public README 12 to 24 hours before we submit, not earlier.
 
 **Good to have**
 
@@ -29,10 +31,9 @@ State: December 18, 2026. Finished work is in the [complete documentation](DOCUM
 
 | # | What |
 |---|---|
-| 4 | Install link on the website and in the README |
-| 5 | Marketplace listing. It needs a billing account and a partner agreement, and switches the install link off |
-| 6 | Path aliases, more languages and OpenAPI in the scanner |
-| 7 | A write-up for the Atlassian developer community |
+| 4 | Marketplace listing. It needs a billing account and a partner agreement, and switches the install link off |
+| 5 | Path aliases, more languages and OpenAPI in the scanner |
+| 6 | A write-up for the Atlassian developer community |
 
 ## 1. Our target
 
@@ -208,7 +209,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Public repository filled, tests pass there on Linux
 - [x] Website online: https://ken-kanike.github.io/Airspace/
 - [x] Production release (2.0.0) on December 18. Not installed or tested on a site yet
-- [x] Sharing is on, install link ready. For judges only until the contest is over, so it is not on the website or GitHub
+- [x] Sharing is on, install link ready. Private until 12 to 24 hours before we submit, then it goes on the website
 - [x] Weekly report and cleanup of account ids, built and tested offline
 - [ ] Weekly report seen working on a live site
 - [ ] After the contest: install link on the website and in the README
@@ -300,7 +301,7 @@ Marketplace listing before the contest ends (it switches the install link off), 
 | Folder outside the repository for crew runs | Junaid | Dec 17 | ✅ `airspace-crew-runs`, now next to this repository in `Desktop/Codegeist Main` |
 | No landing while a proposal on a relied-on contract is undecided | Junaid | Dec 18 | ✅ Built. Junaid can still reverse it |
 | Run OpenCode with its free model again | Junaid | Sat | Open |
-| Production release and sharing | Junaid | Dec 18 | ✅ Released and shared. The link is for judges only until December 22 |
+| Production release and sharing | Junaid | Dec 18 | ✅ Released and shared. The link goes public 12 to 24 hours before we submit. Until then it is for judges and Dhruv's test |
 | How judges and users get the code and the scanner | Junaid | Dec 18 | ✅ The public repository [Airspace](https://github.com/Ken-Kanike/Airspace), a copy of `airspace/` made by `tools/publish.mjs`, without our work notes |
 | No more click testing by Junaid | Junaid | Dec 18 | ✅ The two-person checks stay covered by automatic tests only, unless a second account turns up |
 
