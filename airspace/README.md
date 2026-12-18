@@ -112,4 +112,11 @@ forge install
 | [Trial results](docs/trial-results.md) | Every run with real agents, good or bad |
 | [Instructions for judges](docs/07-judge-instructions.md) | Try it in Jira, with or without an AI agent |
 
+## Owners
+
+Airspace is made and owned by:
+
+- **Junaid Shaikh** ([@Ken-Kanike](https://github.com/Ken-Kanike)): core, tools, scanner, agent runner and releases
+- **Dhruv Save** ([@DHRUV-SAVE21](https://github.com/DHRUV-SAVE21)): Jira screens, Codex connection
+
 MIT licence.

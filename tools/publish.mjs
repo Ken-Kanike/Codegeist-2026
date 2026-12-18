@@ -27,8 +27,10 @@ files.push({ name: '.gitattributes', body: Buffer.from('* text=auto eol=lf\n') }
 
 // Nothing private may leave. A hit stops everything before a single file is written.
 const secret = /dhruv|junai[^d]|[A-Za-z]:\\Users\\|[\w-]+\.atlassian\.net|-----BEGIN|ATATT3|console\/install\/|ghp_|github_pat_|sk-ant-|[\w.+-]+@(gmail|outlook|hotmail|yahoo)\./i;
+// Dhruv's name as owner is public on purpose. Anything else with his name is a work note.
+const owner = /Dhruv Save|DHRUV-SAVE21/g;
 const hits = files.filter(({ name }) => !/\.(png|woff2)$/.test(name)).flatMap(({ name, body }) =>
-  body.toString('utf8').split('\n').flatMap((text, i) => (secret.test(text) ? [`${name}:${i + 1}`] : [])));
+  body.toString('utf8').replaceAll(owner, '').split('\n').flatMap((text, i) => (secret.test(text) ? [`${name}:${i + 1}`] : [])));
 if (hits.length) stop(`These lines look private:\n  ${hits.join('\n  ')}`);
 
 const keep = new Set(files.map((f) => f.name));
