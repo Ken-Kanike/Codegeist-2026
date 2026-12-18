@@ -1,19 +1,19 @@
 # Dhruv: start here
 
-The plan changed on December 18. Junaid finishes all the code. **You make the video and the submission.**
-Your screens are merged. Thank you, they are in the app.
+The plan changed on December 18. The code, the video and all texts are prepared for you. **You post them.**
+Your screens are merged and in the app, and you are named as an owner on the [website](https://ken-kanike.github.io/Airspace/). Thank you.
 
 ## Your checklist
 
-- [ ] Final pull (below)
-- [ ] Follow the [judge instructions](airspace/docs/07-judge-instructions.md) on a clean site, with no help. Write down every place where you got stuck
-- [ ] Check the age and country rules for yourself ([rules](https://codegeist2026.devpost.com/rules))
-- [ ] Rehearse the [video script](airspace/docs/06-video-and-submission.md) once
-- [ ] Record, edit, upload the video as **public**
-- [ ] 4 to 6 screenshots and the thumbnail. The logo is in `airspace/media/`
-- [ ] Fill in Devpost with Junaid. **Submit on Monday**
+- [ ] Wait for Junaid's message that the video is final
+- [ ] Upload the video to YouTube as **Public**, with the caption file and the thumbnail
+- [ ] Fill in Devpost with Junaid, from [video and submission](airspace/docs/06-video-and-submission.md)
+- [ ] Open the video and every link in a private browser window
+- [ ] **Submit on Monday, December 21**
 
-Wait for Junaid's message that the code is frozen before you record.
+Helpful if you have 15 minutes: install Airspace from the judges' link on a site that never had it, follow the [judge instructions](airspace/docs/07-judge-instructions.md), and write down where you got stuck.
+
+The sections below are from the earlier plan. Use them if you want to run the app or connect Codex again.
 
 ## Rules
 
