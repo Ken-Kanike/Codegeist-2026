@@ -7,7 +7,7 @@
 | Demo video | Under 5 minutes, aim for 3. **Public** on YouTube, not unlisted | Mon Dec 21 |
 | Thumbnail | 1280 x 720, readable when small | Mon Dec 21 |
 | 4 to 6 screenshots | 3:2 ratio | Sun Dec 20 |
-| Logo | See the frontend guide | Fri Dec 18 |
+| Logo | Done: `media/logo.svg` and `media/logo.png` | Done |
 | Devpost text | Draft below | Sun Dec 20 |
 | Testing instructions | Junaid writes, you follow them on a clean site to prove they work | Sun Dec 20 |
 
@@ -48,7 +48,7 @@ Use these words or weaker ones. Nothing stronger.
 | "Telling the agent about the other change fixed 82% of those runs." | Same paper: 89 of 108 runs |
 | "In a study of 2,807 repositories, about one in five replayed merges between overlapping pull requests from the same agent conflicted." | [AI Agent Pull Requests on GitHub](https://arxiv.org/abs/2607.04697) |
 | "Atlassian's own guide warns that agents without a coordinator start colliding." | [Atlassian guide](https://www.atlassian.com/software/jira/guides/agentic-engineering/multi-agent-orchestration-jira) |
-| Results of our own trial, with the number of runs | `docs/trial-results.md`, once it exists |
+| Results of our own trial, with the number of runs | [Trial results](trial-results.md) |
 
 **Do not say:**
 
@@ -69,15 +69,22 @@ Use these words or weaker ones. Nothing stronger.
 
 **What it does.** Before coding, an agent files a plan in Airspace: what it will change and what it relies on. Airspace answers clear, caution or hold. On a hold, the agents agree on the new shape, a person accepts it in Jira, and both keep working. Before merging, Airspace compares the real code with the agreement.
 
-**How we built it.** Forge, with one `rovo:mcp` module exposing five tools, a Rovo agent, an open `SKILL.md`, UI Kit screens and Forge storage. Verdicts come from fixed, tested rules. No outside servers and no AI keys.
+**How we built it.** Forge, with one `rovo:mcp` module exposing five tools, a Rovo agent, an open `SKILL.md`, UI Kit screens and Forge storage. Verdicts come from fixed, tested rules that read signatures and tell a breaking change from a harmless one. Airspace also works out a safe landing order for all plans. A local scanner for TypeScript, JavaScript and Python checks the finished code, checks pull requests, and rehearses merges in a throwaway copy. No outside servers and no AI keys.
 
-**Challenges.** _Write after the build. Real ones only._
+**Challenges.** _Draft from what really happened. Update after the trial._
+
+- Our first rules held every signature change, also harmless ones such as a new optional parameter. Now Airspace reads both signatures and holds only what breaks old calls. When it cannot read one, it counts as breaking.
+- Real agents found a gap our tests had missed. In 2 of our first 3 runs with Airspace, one agent landed code for the old shape while the new shape was still waiting for a person. Now work cannot land until that is decided.
+- Two agents can file at the same instant. Each write is accepted only if nobody else wrote first. Otherwise Airspace judges again.
 
 **Accomplishments.** _Real ones only, for example the trial result._
 
-**What we learned.** _Write after the build._
+**What we learned.** _Draft. Update the numbers from the trial results._
 
-**What's next.** A pull request check, more languages in the scanner, and reading contracts from OpenAPI files.
+- Passing tests and a clean merge say little when agents work apart. In our 6 finished runs without Airspace, every agent passed its own tests, every merge was clean, and the merged tests failed every time. The sample is small and the tasks were designed to clash.
+- A promise is worth little without a check. A plan can promise a harmless change and the code can still break it, so Airspace judges the finished code and not the plan.
+
+**What's next.** More languages in the scanner, following path aliases, and reading contracts from OpenAPI files.
 
 ## Final checks before you press Submit
 

@@ -1,5 +1,7 @@
 # Build plan
 
+> The order of work changed on December 18. The [master plan](../../PLAN.md#8-schedule) has the current schedule. The day tables below are the older plan, kept for the live checks and their results.
+
 The goal and the status checklist are in the [master plan](../../PLAN.md). This page holds the task details.
 
 Closes Tuesday, December 22, 2026, 20:00 UTC. Build Friday to Sunday, submit Monday, keep Tuesday spare.
@@ -9,7 +11,9 @@ Closes Tuesday, December 22, 2026, 20:00 UTC. Build Friday to Sunday, submit Mon
 - Dhruv's pull request 1 is merged: page tasks 1 to 7, the panel and the agent setup tab. Looks in light and dark mode, a narrow window and keyboard use are still to check in Jira.
 - The problem found on December 17 is fixed with tests: a plan cannot land while a proposal on something it relies on is undecided. Still to confirm in a crew run.
 - The page now refreshes without flicker, and the panel shows landed work as landed.
-- These changes are not deployed to Junaid's site yet.
+- New since then: compatible changes, landing order, merge rehearsal, Python, the pull request check, the scanner package, the agent runner and the logo. The master plan lists what is proven and what is not.
+- Later the same day: a person can withdraw a stuck plan, the page names work that waits for Accept or Reject, a harmless promise needs a scan before it lands, and both screens have automatic tests against the real backend.
+- Live on December 18, in `test/live-dec18`: a compatible change got a caution, a scan that broke its harmless promise did not land, and landing was blocked while a proposal was open.
 
 ## Where we stopped: December 17, end of day
 
@@ -34,7 +38,7 @@ The raw runs are on Junaid's computer in `Desktop/airspace-crew-runs`. These tes
 | 2 | Junaid | Optional: in Jira, open Platform Development > Airspace, choose `trial/payments`, press **Accept**. Plans expire after 8 hours, so the card may be gone | No |
 | 3 | Claude and Junaid | Finish the landing check: file again, Junaid accepts, then send one scan that keeps the agreement and one that breaks it. Then fix the problem found above | No |
 | 4 | Claude and Junaid | Prepare live checks 5 and 8: a plan for `PLAT-1`, and a work item in a space that Dhruv cannot open | No |
-| 5 | Junaid and Dhruv | Run live checks 5 and 8 ([steps](../../DHRUV.md#7-two-checks-that-need-you-as-the-second-person)) | Yes |
+| 5 | Junaid and Dhruv | Run live checks 5 and 8 ([steps](../../DHRUV.md#two-checks-that-need-you-as-the-second-person)) | Yes |
 | 6 | Junaid and Dhruv | Run the full story once, Claude Code against Codex ([steps](../../DHRUV.md#the-full-story-together)) | Yes |
 | 7 | Both | Real agent trial (task 12), as in the [crew section](../../PLAN.md#5-the-real-multi-agent-system). Junaid starts alone with two Claude Code sessions. The run with Codex needs Dhruv | Only for Codex |
 | 8 | Junaid | Decide how to share the code (task 18). Outside users also need the scanner, which exists only in this private repository. Without it, landing checks stay "not verified" | No |
@@ -106,10 +110,7 @@ The biggest unknown is the live platform, so it comes first. **No new features u
 
 ## If time runs short, drop in this order
 
-1. Python in the scanner and the CI check (extras, not started)
-2. The panel's extra polish
-3. Automatic refresh
-4. The full trial. Then show one real run and call it one run
+1. The full trial. Then show one real run and call it one run
 
 Never drop: the live checks, sample data, accept and reject, the landing check, testing on a clean site.
 

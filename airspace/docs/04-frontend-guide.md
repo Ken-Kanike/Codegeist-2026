@@ -1,6 +1,6 @@
-# Frontend guide (Dhruv)
+# Frontend guide
 
-You own `src/frontend/`. The starter screens already load real data and the buttons work. Your job is to make them clear enough that a judge understands the product without help.
+Dhruv built these screens. Since December 18 Junaid looks after them. They must be clear enough that a judge understands the product without help.
 
 ## Rules
 
@@ -18,11 +18,14 @@ You own `src/frontend/`. The starter screens already load real data and the butt
 | `getBoard` | `{ repo }` | `BoardView` |
 | `getPlan` | `{ repo, workItem }` | `PlanView`, or an error when there is no plan. `status` is `active` or `landed` |
 | `decideAgreement` | `{ repo, id, accept }` | The agreement, without who decided it. Then call `getBoard` again |
+| `withdrawPlan` | `{ repo, workItem }` | `{ withdrawn }`. Needs edit permission on the work item. Then load the plans again |
 | `loadSample` | nothing | `BoardView` for `sample/payments` |
 
-Types are in `src/frontend/shared.ts` and `src/core/types.ts`. Need a field that is missing? Ask Junaid. Do not work it out on the screen.
+Types are in `src/frontend/shared.ts` and `src/core/types.ts`. Need a field that is missing? Add it to the backend. Do not work it out on the screen.
 
 `getBoard` gives each plan a verdict but not the reasons. For reasons, call `getPlan` for that work item.
+
+`getBoard` also gives `landingOrder`: `steps` (work item, step number, what it waits for), `circular` (work that waits in a circle) and `undecided` (work that waits for Accept or Reject). The page shows it only when the order matters. `getPlan` gives `landAfter`, the work items that must land first.
 
 ## Colours
 
@@ -107,7 +110,7 @@ State on December 17: the Claude Code command works on a live site, and one run 
 
 ## Screen 2: the work item panel (`panel.tsx`)
 
-Small space, so: verdict first, then one sentence on what to do (`nextStep`), then at most three findings with "and 2 more". If an agreement is waiting, say so and tell the person to open the Airspace page.
+Small space, so: verdict first, then one sentence on what to do (`nextStep`), then at most three findings with "and 2 more". If an agreement is waiting, say so and tell the person to open the Airspace page. **Withdraw plan** asks once more before it removes a plan.
 
 With no plan: "No plan yet. An AI agent files one when it starts this work."
 

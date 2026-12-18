@@ -25,11 +25,13 @@ On the developer's machine:  cli/airspace.mjs  reads code, prints contract names
 |---|---|---|
 | `src/core/contracts.ts` | Cleans and names contracts | Pure |
 | `src/core/engine.ts` | Verdicts, agreements, landing check | Pure |
+| `src/core/compat.ts` | Decides whether old calls keep working with a new shape | Pure. In doubt it says breaking |
+| `src/core/order.ts` | Safe landing order for all plans, and circular waits | Pure |
 | `src/store.ts` | Saves the board without losing updates | Only file that touches storage |
 | `src/jira.ts` | Work item lookups, permission checks, redaction | Always runs as the user |
 | `src/service.ts` | One implementation behind all three entrances | No Forge imports, so it can be tested |
 | `src/index.ts` | Connects Forge to the service | No logic |
-| `cli/` | Scanner | Never sends anything |
+| `cli/` | Scanner, pull request check, merge rehearsal | Never sends anything |
 | `skills/avoid-broken-contracts/` | Teaches agents the workflow | Works with Rovo and other agents |
 
 ## How a verdict is made
@@ -43,6 +45,7 @@ For each other live plan:
 | An accepted agreement covers it and the plan matches | clear, with the agreed shape in the brief |
 | The plan no longer matches the agreement | treated as not agreed |
 | Only behaviour changes, not the signature | caution |
+| The signature changes, but old calls keep working | caution |
 | I rely on something they are still creating | caution |
 | Same file | caution, because git will show it |
 | Same name in another file | caution, "check whether you mean the same thing" |
@@ -52,7 +55,17 @@ The verdict is the worst level found.
 
 **Right of way.** Each contract on a plan remembers when it was first declared. The earlier one wins. A contract added later joins at the back, so nobody can jump the queue by editing a plan. Ties are broken by work item key. Exactly one side waits.
 
+**Compatible changes.** For functions in TypeScript and Python, and TypeScript interfaces, the two shapes are parsed and compared. Inputs may become wider and results narrower. New parameters must be optional. In Python the names must stay too, because callers may use them. A shape that cannot be read counts as breaking. This compares text: it does not look up what a named type contains.
+
+**Judging what was built.** The landing check replaces the planned shape with the scanned one before it decides. So a plan that promised a harmless change cannot land a breaking one. If other work relies on that contract, a scan is required.
+
+**Landing order.** Every active plan is sorted at once. Work that relies on an agreed or new contract comes after the work that delivers it. A breaking change nobody agreed to comes after the work it would break. Plans that wait for each other in a circle are named, so a person can split one. Plans that wait for a person to accept or reject are named too.
+
+**Merge rehearsal.** `airspace rehearse` merges real branches in a temporary git worktree. It compares type errors and broken imports with those of each branch alone, and reports only what the combination adds. With `--test` it also runs the tests.
+
 **Landing while a proposal is open.** A plan that relies on a contract cannot land while another active plan changes that contract and a proposed shape for it is still undecided. After a reject it can land. After an accept it waits for the change to land first. Otherwise code for the old shape could land just before a person accepts the new one.
+
+**Withdrawing a plan.** If an agent stops for good, its plan would hold others until it expires. A person with edit permission on the work item can withdraw it in the panel. There is no MCP tool for this, so an agent cannot remove a plan that is in its way. A landed plan cannot be withdrawn.
 
 **Time limits.** An active plan expires 8 hours after it was last filed. Landed plans are remembered for 7 days, to warn work that was already under way.
 
@@ -68,10 +81,12 @@ Each repository has one stored document with a revision number. A write succeeds
 | Leaking a restricted work item | Lookups run as the user. Hidden keys are replaced in every reply. If Jira does not answer, we hide |
 | Instructions hidden in another plan's text | Control characters removed, length capped, quoted in briefs, and the skill and agent are told to treat it as data |
 | An agent approving its own agreement | Accepting is only possible on the Jira page, with edit permission on one of the work items |
-| Someone replacing another person's plan | Only the person who filed a plan can change or finish it |
+| Someone replacing another person's plan | Only the person who filed a plan can change or finish it. Withdrawing needs edit permission on the work item |
 | Source code leaving the machine | The scanner prints names and signatures only |
 
 Known limits: anyone who can use the app on a site can see repository names and contract names. Signatures can contain names you consider private. Do not declare them if so.
+
+**Known library warning.** On December 18, 2026, `npm audit` reports 8 high findings. All come from one package, `prosemirror-view`, inside Atlassian's own `@forge/react` and `@forge/bridge`. The problem is in pasting into a rich text editor, and Airspace has no text editor. The suggested fix installs much older Forge packages, so we wait for Atlassian's update.
 
 ## Limits we designed around
 

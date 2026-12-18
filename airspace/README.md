@@ -38,21 +38,29 @@ Both branches in this demo are written by hand. It shows how the failure happens
 1. **Plan.** Before coding, an agent says what it will change and what it relies on.
 2. **Verdict.** Fixed rules compare it with all other work: clear, caution or hold.
 3. **Agree.** One side proposes the exact new shape. A person accepts it in Jira. Both keep working.
-4. **Check.** Before merging, a scanner compares the real code with the agreement. Broken promises do not land.
+4. **Order.** With many agents at work, Airspace works out which work has to land first, and names work that waits in a circle.
+5. **Check.** Before merging, a scanner compares the real code with the agreement. Broken promises do not land.
 
 ## Design choices
 
-- **Rules decide, AI explains.** The same plans always give the same verdict.
+- **Rules decide, AI explains.** The same plans always give the same verdict. The rules read signatures, so a change that keeps old calls working does not stop anyone.
 - **Code stays on your machine.** The scanner runs locally. Only names and signatures are sent.
 - **Runs on Atlassian.** No outside servers, no API keys, two permissions: app storage and reading Jira work.
 - **People decide.** No tool lets an agent accept an agreement.
 - **Jira's permissions apply.** A work item you cannot see is never named to you.
 
+## The scanner
+
+It runs on your machine and needs no account. [How to use it](cli/README.md).
+
+- `airspace check` is a pull request check: which code still relies on what changed.
+- `airspace rehearse` really merges branches in a throwaway copy and reports what breaks only in the combination.
+
 ## What it does not do
 
 - It covers agents that work on code. It does not yet cover agents that edit the same Jira work item or Confluence page.
 - It cannot see an agent that never files a plan.
-- The scanner reads TypeScript and JavaScript. APIs, tables and events are declared by hand.
+- The scanner reads TypeScript, JavaScript and Python. APIs, tables and events are declared by hand.
 - The landing check trusts the scan the agent sends. It guides honest agents; it is not a security control.
 - A change in behaviour with the same signature gets a caution, because no rule can verify it.
 
@@ -65,6 +73,7 @@ Both branches in this demo are written by hand. It shows how the failure happens
 | [Build plan](docs/03-build-plan.md) | Tasks, owners, dates, checks |
 | [Frontend guide](docs/04-frontend-guide.md) | Screens |
 | [Testing](docs/05-testing.md) | What is tested and how |
+| [Trial results](docs/trial-results.md) | Every run with real agents, good or bad |
 | [Video and submission](docs/06-video-and-submission.md) | Script, claims, Devpost |
 
 MIT licence.

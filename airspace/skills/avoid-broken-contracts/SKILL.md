@@ -34,6 +34,9 @@ same tools. If you see no Airspace tools, tell the user and ask them to connect 
    - **caution**: start, but read every brief first.
    - **hold**: do not touch the held contract. Go to section 2, or do other work.
 
+For a changed signature, always give both shapes, before and after. Airspace compares them. A change that keeps old calls
+working, such as a new optional parameter, gets a caution instead of a hold. Prefer such a change when it fits the task.
+
 ## 2. When you are on hold
 
 1. Call `propose-agreement` with the exact new shape, written as a full signature.
@@ -49,10 +52,15 @@ updated lists first. Entries you already had keep their place in line.
 
 ## 4. Before you merge
 
-1. Run `node <airspace>/cli/airspace.mjs diff --base <main branch>`.
-2. Call `finish-plan` with the `changes` text it prints as `actualChanges`, and `scanned` set to true.
-3. If it does not land, fix each blocking item and call it again. Never edit the scanner output to make it pass.
+1. Call `check-plan`. If `landAfter` names work items, they must land before yours.
+2. Run `node <airspace>/cli/airspace.mjs diff --base <main branch>`.
+3. Call `finish-plan` with the `changes` text it prints as `actualChanges`, and `scanned` set to true.
+4. If it does not land, fix each blocking item and call it again. Never edit the scanner output to make it pass.
    If it waits for a person to decide a proposed shape, tell the user and stop. Do not merge.
+
+If other finished branches wait to be merged too, commit your work and rehearse the merge first:
+`node <airspace>/cli/airspace.mjs rehearse --base <main branch> --branches <yours>,<others>`. It merges them in a throwaway
+copy and names what breaks only in the combination. Nothing real is merged.
 
 ## Rules
 

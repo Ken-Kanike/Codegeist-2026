@@ -2,22 +2,29 @@
 
 ## Automatic
 
-`npm run verify` runs all of these. State on December 17, 2026: 53 tests pass, proof holds.
+`npm run verify` runs all of these. State on December 18, 2026: 128 tests pass, proof holds.
 
 | File | Covers |
 |---|---|
 | `tests/engine.test.ts` | Every verdict rule, right of way, agreements, landing check |
+| `tests/compat.test.ts` | Which signature changes break callers |
+| `tests/order.test.ts` | Landing order, chains, circles |
 | `tests/contracts.test.ts` | Contract names, limits, hidden characters |
-| `tests/scan.test.ts` | Scanner: signatures, renames, imports |
+| `tests/scan.test.ts` | Scanner: TypeScript, JavaScript, Python, index files, pull request check |
+| `tests/rehearse.test.ts` | Merge rehearsal with a real repository and real branches |
+| `tests/crew.test.ts` | The agent runner with real git. Only here a stand-in replaces the AI, so tests cost nothing |
 | `tests/service.test.ts` | The whole demo story, hidden work items, permissions |
-| `tests/store.test.ts` | Four writers at the same instant, nothing lost |
+| `tests/store.test.ts` | Four writers at the same instant, nothing lost. The list of repositories, over several pages |
+| `tests/page.test.ts`, `tests/panel.test.ts` | The real screens against the real backend: sample data, accept while refreshing, refresh without flicker, a failed refresh, hidden work items, withdrawing. Only Jira, storage and the browser are replaced |
 | `demo/proof.mjs` | Real git branches, merges and tests |
+
+On December 18 the scanner also read 5,168 source files of other projects (from `node_modules`) without a crash.
 
 Also checked on December 17, outside `verify`: the manifest passes the Forge CLI 16.2.0 schema, and Forge's own bundler builds the backend and both screens.
 
 On December 17 the app was also deployed to development and installed on a live site.
 
-**Not tested yet:** using it on the live site. That is the first job on Friday.
+Live checks and their results are in the [build plan](03-build-plan.md).
 
 ## By hand, on a live site
 
@@ -34,6 +41,8 @@ Run before recording and again on a fresh site before submitting.
 | 7 | Open the panel on a work item with a plan, and on one without | Correct verdict; a friendly message |
 | 8 | Sign in as a user who cannot see one work item | Its key appears nowhere |
 | 9 | Dark mode, and a narrow window | Everything readable |
+| 10 | Look at "Landing order" before and after Accept | First SAMPLE-14, then SAMPLE-12. After Accept the other way round |
+| 11 | In the panel, press **Withdraw plan**, then **Yes, withdraw** | "No plan yet." The plan is gone from the page too |
 
 ## Real agent trial
 
@@ -41,15 +50,23 @@ This gives the video its honest number.
 
 Who runs what, and the checklist: [crew section of the master plan](../../PLAN.md#5-the-real-multi-agent-system).
 
-1. Make a fresh copy of `demo/base`, outside this repository. Commit it.
-2. Without Airspace: start one agent on PAY-12 and one on PAY-14 at the same time, each in its own worktree. Use two Claude Code sessions, or Claude Code and Codex. Give them only the task text.
-3. Merge. Run all tests. Write down the result.
-4. Repeat with the Airspace MCP server and the skill.
-5. Do each version at least 5 times. Record **every** run in `docs/trial-results.md`, with the agents used, including ones that go against us.
+Run these in `airspace/`. The folder must be outside this repository and new for every run.
 
-Task text:
+```
+node demo/crew.mjs run <folder>/without-7 --without
+node demo/crew.mjs run <folder>/with-5 --with
+node demo/crew.mjs run <folder>/with-6 --with --agents claude,claude,claude
+node demo/crew.mjs summary <folder> --write
+```
 
-- **PAY-12:** "Support partial refunds. `calculateRefund` must take an options object with amount and reason, and reject an empty reason. Update its tests."
-- **PAY-14:** "Add `totalRefunded(requests)` in `src/reports/refunds.ts`. It must add up refunds using `calculateRefund`. Add a test."
+The runner starts the agents at the same time, each in its own worktree with only its own task. With Airspace it stops
+when an agent waits for a person, and goes on when you press Enter. It merges only work that passed the landing check.
+Then it runs all tests on the merged code. The last command writes every run to `docs/trial-results.md`, also the
+failed and unfinished ones.
+
+The runner stops a run when an agent leaves its own folder. Agents that use an outside model (OpenCode, Codex) are refused
+unless `CREW_ALLOW_OUTSIDE_MODELS=yes` is set. Set it only after the owner of the computer agrees to that run.
+
+The tasks are in `demo/crew.mjs`. Do each version at least 5 times.
 
 Say the sample is small and the tasks were designed to clash. Never present the result as a general rate.

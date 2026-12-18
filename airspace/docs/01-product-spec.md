@@ -42,20 +42,21 @@ Two different vendors' agents, coordinated through Jira, is the picture to remem
 | 3 | Right of way: the earlier plan never waits, so two plans cannot block each other forever | Built, tested |
 | 4 | Agreements: propose, accept, reject, and detect a plan that departs from one | Built, tested |
 | 5 | Landing check: kept, broken, missing, undeclared, waiting | Built, tested |
-| 6 | Scanner that names contracts from real TypeScript and JavaScript | Built, tested |
-| 7 | Five MCP tools for any AI client | Wired, not yet run on a live site |
-| 8 | Rovo agent that explains conflicts, and a skill that teaches the workflow | Written, not yet run on a live site |
-| 9 | Jira page with verdicts, agreements and sample data | Starter version |
-| 10 | Panel on each work item | Starter version |
+| 6 | Scanner that names contracts from real TypeScript, JavaScript and Python | Built, tested |
+| 7 | Five MCP tools for any AI client | Built. Used live from Claude Code, and reading also from Codex |
+| 8 | Rovo agent that explains conflicts, and a skill that teaches the workflow | Built. The agent explained a hold on a live site |
+| 9 | Jira page with verdicts, agreements, landing order and sample data | Built, tested |
+| 10 | Panel on each work item, with a way to withdraw a stuck plan | Built, tested |
+| 11 | Changes that keep old calls working get a caution, not a hold | Built, tested |
+| 12 | Safe landing order for all plans, and circular waits | Built, tested |
+| 13 | Merge rehearsal in a throwaway copy | Built, tested |
 
-## Extra features (only after the core works live)
+## Extra features
 
-In this order. Stop when time runs out.
-
-1. **"Connect your agent" tab** on the Jira page, with copy buttons for Claude Code, Codex and Cursor.
-2. **Real agent trial**: the same two tasks with Claude Code and Codex, with and without Airspace, several runs each, results published in full.
-3. **CI check**: a GitHub Action that runs the scanner on a pull request and shows undeclared changes.
-4. **Python in the scanner.**
+1. **"Connect your agent" tab** on the Jira page, with setup text for Claude Code, Codex and Cursor. Built. Cursor is not tested.
+2. **Real agent trial**: the same two tasks with Claude Code and Codex, with and without Airspace, several runs each, results published in full. [Started](trial-results.md).
+3. **CI check**: a GitHub Action that runs the scanner on a pull request and shows which code still relies on what changed. Built.
+4. **Python in the scanner.** Built.
 
 ## Not building
 
