@@ -20,6 +20,7 @@ interface AgreementCardProps {
 }
 
 export function AgreementCard({ agreement, plans, busy, onDecide }: AgreementCardProps) {
+  const language = /^code:.*\.[cm]?tsx?#/.test(agreement.contract) ? 'typescript' : 'text';
   const parties = plans.filter((p) => p.status === 'active' && agreement.parties.includes(p.workItem));
   const changers = parties.filter((p) => p.changes.some((c) => c.contract === agreement.contract));
   const reliers = parties.filter((p) => p.reliesOn.some((r) => r.contract === agreement.contract));
@@ -57,7 +58,7 @@ export function AgreementCard({ agreement, plans, busy, onDecide }: AgreementCar
             <Stack space="space.100">
               <Text weight="semibold" color="color.text.danger">Before</Text>
               {beforeShapes.length > 0 ? (
-                <CodeBlock text={beforeShapes.join('\n')} language="text" showLineNumbers={false} shouldWrapLongLines />
+                <CodeBlock text={beforeShapes.join('\n')} language={language} showLineNumbers={false} shouldWrapLongLines />
               ) : (
                 <Text color="color.text.subtle">Previous shape unavailable.</Text>
               )}
@@ -66,7 +67,7 @@ export function AgreementCard({ agreement, plans, busy, onDecide }: AgreementCar
           <Box xcss={shapeStyles} padding="space.150" backgroundColor="color.background.success">
             <Stack space="space.100">
               <Text weight="semibold" color="color.text.success">After</Text>
-              <CodeBlock text={agreement.shape} language="text" showLineNumbers={false} shouldWrapLongLines />
+              <CodeBlock text={agreement.shape} language={language} showLineNumbers={false} shouldWrapLongLines />
             </Stack>
           </Box>
         </Inline>

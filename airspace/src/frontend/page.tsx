@@ -109,7 +109,11 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
   const summary = [
     { label: 'In progress', count: activePlans.length, background: 'color.background.information' },
     { label: 'On hold', count: activePlans.filter((p) => p.verdict === 'hold').length, background: 'color.background.danger' },
-    { label: 'Agreements needed', count: proposed.length, background: 'color.background.warning' },
+    {
+      label: proposed.length === 1 ? 'Agreement needed' : 'Agreements needed',
+      count: proposed.length,
+      background: 'color.background.warning',
+    },
   ] as const;
 
   const empty = !board || (!board.plans.length && !board.hiddenPlans && !proposed.length);

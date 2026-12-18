@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, Stack, Text } from '@forge/react';
+import { Box, Link, Stack, Text } from '@forge/react';
 import { BoardView, PlanView, call } from './shared';
 
 type Row = BoardView['plans'][number];
@@ -58,16 +58,18 @@ export function usePlanReasons(board?: BoardView) {
 export function WorkItemCell({ plan, reason }: { plan: Row; reason?: string }) {
   const { workItem, summary } = plan;
   return (
-    <Stack space="space.050">
-      <Text weight="semibold">
-        {plan.sample || workItem.startsWith('SAMPLE-')
-          ? workItem
-          : <Link href={`/browse/${workItem}`}>{workItem}</Link>}
-      </Text>
-      {summary && <Text>{summary}</Text>}
-      {needsReason(plan) && (
-        <Text size="small" color="color.text.subtle">{reason ?? 'Loading reason…'}</Text>
-      )}
-    </Stack>
+    <Box paddingBlock="space.100">
+      <Stack space="space.050">
+        <Text weight="semibold">
+          {plan.sample || workItem.startsWith('SAMPLE-')
+            ? workItem
+            : <Link href={`/browse/${workItem}`}>{workItem}</Link>}
+        </Text>
+        {summary && <Text>{summary}</Text>}
+        {needsReason(plan) && (
+          <Text size="small" color="color.text.subtle">{reason ?? 'Loading reason…'}</Text>
+        )}
+      </Stack>
+    </Box>
   );
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import ForgeReconciler, { Box, Inline, SectionMessage, Spinner, Stack, Text, useProductContext, xcss } from '@forge/react';
+import ForgeReconciler, { Box, Icon, Inline, SectionMessage, Spinner, Stack, Text, useProductContext, xcss } from '@forge/react';
 import { ContractName } from './contract-name';
 import { VerdictBadge } from './verdict-badge';
 import { PlanView, call } from './shared';
@@ -48,7 +48,19 @@ const WorkItemPlans = ({ workItem }: { workItem: string }) => {
 
   if (!result) return <Spinner label="Loading plans" />;
   const { plans, failed } = result;
-  if (!failed && !plans.length) return <Text>No plan yet. An AI agent files one when it starts this work.</Text>;
+  if (!failed && !plans.length) {
+    return (
+      <Box backgroundColor="elevation.surface.sunken" padding="space.200" xcss={findingStyles}>
+        <Stack space="space.050">
+          <Inline alignBlock="center" space="space.100">
+            <Icon glyph="clipboard" label="" size="small" />
+            <Text weight="semibold">No plan yet.</Text>
+          </Inline>
+          <Text color="color.text.subtle">An AI agent files one when it starts this work.</Text>
+        </Stack>
+      </Box>
+    );
+  }
   return (
     <Stack space="space.200">
       {plans.map(({ repo, plan }) => (
@@ -66,7 +78,10 @@ const WorkItemPlans = ({ workItem }: { workItem: string }) => {
           {plan.findings.slice(0, findingLimit).map((finding, index) => (
             <Box key={index} backgroundColor="elevation.surface.sunken" padding="space.150" xcss={findingStyles}>
               <Stack space="space.100">
-                <ContractName contract={finding.subject} />
+                <Inline spread="space-between" alignBlock="start" space="space.100" shouldWrap>
+                  <ContractName contract={finding.subject} />
+                  {finding.level !== plan.verdict && <VerdictBadge verdict={finding.level} />}
+                </Inline>
                 <Text>{finding.brief}</Text>
               </Stack>
             </Box>
