@@ -6,6 +6,9 @@
  *   node demo/crew.mjs start | finish <folder>    the same in two steps, when you cannot keep a terminal open
  *   node demo/crew.mjs summary <folder of runs>   one table of every run, good or bad
  *
+ *   node demo/crew.mjs replay <folder>            plays a recorded run again from its own logs (--speed 2 is faster)
+ *
+ *   --live                                        with "run": shows all agents side by side while they work
  *   --agents claude,opencode,codex                who does the tasks. Two or three names. Default: claude,claude
  *   --change-later                                the agent that changes shared code starts 10 seconds after the others
  *
@@ -19,6 +22,7 @@ import { createInterface } from 'node:readline/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { rehearse } from '../cli/rehearse.mjs';
 import { agents } from './agents.mjs';
+import { claudeSteps, createView, onScreen, replay } from './live.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.join(here, '..');
@@ -55,6 +59,35 @@ const treeOf = (run, worker) => path.join(run, worker.key);
 const save = (run, name, value) => writeFileSync(path.join(run, name), JSON.stringify(value, null, 2));
 const load = (run, name) => JSON.parse(readFileSync(path.join(run, name), 'utf8'));
 
+/** The live view, when it is on. Then nothing else may write to the screen. */
+let live;
+const say = (text, colour) => (live ? live.view.say(text.trim(), colour) : console.log(text));
+const columnsOf = (workers) => workers.map((w) => ({ key: w.key, name: agents[w.agent].name, task: w.task.replace(/`/g, '') }));
+const titleOf = (airspace) => (airspace ? 'WITH AIRSPACE' : 'WITHOUT AIRSPACE');
+
+function goLive(state) {
+  const began = Date.now();
+  const view = createView({ title: titleOf(state.airspace), workers: columnsOf(state.workers) });
+  const now = () => Date.now() - began;
+  live = { view, now, stop: onScreen(view, now) };
+}
+
+/** Passes complete lines of an agent's log to the live view. */
+function watch(worker) {
+  if (!live || worker.agent !== 'claude') return () => {};
+  const read = claudeSteps();
+  let rest = '';
+  return (data) => {
+    const lines = (rest + data).split('\n');
+    rest = lines.pop();
+    for (const line of lines) {
+      let event;
+      try { event = JSON.parse(line); } catch { continue; }
+      for (const step of read(event)) live.view.add(worker.key, live.now(), step);
+    }
+  };
+}
+
 /** Runs one agent to its end, without a person, and reads what it did from its own log. */
 function work(run, state, worker, prompt, round) {
   const agent = agents[worker.agent];
@@ -73,7 +106,8 @@ function work(run, state, worker, prompt, round) {
     });
     let out = '';
     let err = '';
-    child.stdout.on('data', (d) => (out += d));
+    const show = watch(worker);
+    child.stdout.setEncoding('utf8').on('data', (d) => { out += d; show(d); });
     child.stderr.on('data', (d) => (err += d));
     child.stdin.on('error', () => {}); // The agent may stop before it reads everything. Its exit is reported below.
     child.on('error', reject);
@@ -141,11 +175,12 @@ function setUp(run, airspace, names) {
   return workers;
 }
 
-async function start(run, airspace, names, changeLater = false) {
+async function start(run, airspace, names, { changeLater = false, showLive = false } = {}) {
   const workers = setUp(run, airspace, names);
   const state = { airspace, changeLater, repo: `crew/${path.basename(run)}`, workers, startedAt: new Date().toISOString(), sessions: {}, rounds: [], merges: [] };
   save(run, 'state.json', state);
-  console.log(`${workers.map((w) => `${w.key}: ${agents[w.agent].name}`).join(', ')}. Working at the same time${changeLater ? `, the shared change ${LATER} seconds later` : ''}...`);
+  if (showLive) goLive(state);
+  say(`${workers.map((w) => `${w.key}: ${agents[w.agent].name}`).join(', ')}. Working at the same time${changeLater ? `, the shared change ${LATER} seconds later` : ''}...`);
   const prompt = (w) => `Jira work item ${w.key}: ${w.task}\n\nWork only in this folder. Run the tests with \`npm test\`. Do not commit.`;
   const begin = async (w) => {
     if (changeLater && w.changesShared) await new Promise((r) => setTimeout(r, LATER * 1000));
@@ -186,6 +221,8 @@ function merge(run, state, worker) {
   // An agent that changed nothing did not do its task, whatever it said.
   const worked = git(tree, 'diff', '--name-only', git(tree, 'merge-base', 'main', 'HEAD').trim(), 'HEAD').trim() !== '';
   state.merges.push({ worker: worker.key, worked, testsAlone, clean: tryMerge(mainOf(run), worker.key) });
+  const { clean } = state.merges.at(-1);
+  if (live) say(`${worker.key}: own tests ${testsAlone ? 'pass' : 'FAIL'}, git merge ${clean ? 'clean' : 'CONFLICT'}.`, testsAlone && clean ? 'green' : 'red');
 }
 
 async function proceed(run, state, decide) {
@@ -229,7 +266,23 @@ function conclude(run, state) {
     result.rehearsal = { conflicts, clashes };
   }
   save(run, 'result.json', result);
+  if (live) {
+    for (const { text, colour } of endingOf(result)) say(text, colour);
+    live.stop();
+    live = undefined;
+    return;
+  }
   console.log('\nResult:', JSON.stringify(result, null, 2));
+}
+
+/** The last lines of the view: what the whole run came to. */
+function endingOf(result) {
+  if (!result.finished) return [{ text: 'Not finished.', colour: 'yellow' }];
+  const pass = result.mergedTestsPass;
+  return [
+    { text: `All work merged. Tests on the merged code: ${pass ? 'PASS' : 'FAIL'}`, colour: pass ? 'green' : 'red' },
+    ...(result.rehearsal?.clashes ?? []).slice(0, 2).map((c) => ({ text: `  ${c.problem}`.slice(0, 160), colour: 'red' })),
+  ];
 }
 
 /** Once the shared change has landed, its shape is final, so an open proposal needs no decision any more. */
@@ -240,13 +293,19 @@ const needsDecision = (state) =>
 function tellPerson(state) {
   const proposed = needsDecision(state);
   if (state.workers.every((w) => hasLanded(state, w))) return;
-  console.log(`\n${proposed ? `An agent is waiting for you. Open the Airspace page in Jira, choose ${state.repo} and press Accept or Reject.` : 'Not everything has landed yet.'}`);
+  say(`\n${proposed ? `An agent is waiting for you. Open the Airspace page in Jira, choose ${state.repo} and press Accept or Reject.` : 'Not everything has landed yet.'}`, 'yellow');
 }
 
 async function askPerson(state) {
   tellPerson(state);
   if (!needsDecision(state)) return true;
   if (!process.stdin.isTTY) return false;
+  if (live) {
+    say('Press Enter here when you have decided.', 'yellow');
+    await new Promise((r) => process.stdin.resume().once('data', r));
+    process.stdin.pause();
+    return true;
+  }
   const terminal = createInterface({ input: process.stdin, output: process.stdout });
   await terminal.question('Press Enter when you are ready to continue. ');
   terminal.close();
@@ -254,6 +313,7 @@ async function askPerson(state) {
 }
 
 function report(rounds) {
+  if (live) return;
   for (const r of rounds) {
     console.log(`\n${r.worker}, ${agents[r.agent].name}, round ${r.round}, ${r.seconds} s${r.models.length ? `, ${r.models.join(' + ')}` : ''}${r.ok ? '' : ', ENDED WITH AN ERROR'}`);
     for (const c of r.airspace) console.log(`  ${c.tool}: ${[c.verdict, c.landed === undefined ? '' : `landed=${c.landed}`, c.error].filter(Boolean).join(', ') || 'ok'}`);
@@ -314,9 +374,11 @@ async function main([command, folder, ...flags]) {
     if (unknown !== undefined || names.length < 2 || names.length > TASKS.length) throw new Error(`--agents needs two or three of: ${Object.keys(agents).join(', ')}.`);
     const outside = names.filter((n) => agents[n].outsideModel);
     if (outside.length && process.env.CREW_ALLOW_OUTSIDE_MODELS !== 'yes') throw new Error(`${outside.join(', ')} sends what it reads to another company. Off by default. Only the person who owns the code may set CREW_ALLOW_OUTSIDE_MODELS=yes.`);
-    const state = await start(run, mode === '--with', names, flags.includes('--change-later'));
+    const state = await start(run, mode === '--with', names, { changeLater: flags.includes('--change-later'), showLive: command === 'run' && flags.includes('--live') });
     if (!state.airspace) return conclude(run, state);
     if (command === 'run' && (await proceed(run, state, () => askPerson(state)))) return conclude(run, state);
+    live?.stop();
+    live = undefined;
     if (command === 'start') tellPerson(state);
     return console.log(`Afterwards run: node demo/crew.mjs finish ${JSON.stringify(folder)}`);
   }
@@ -327,13 +389,18 @@ async function main([command, folder, ...flags]) {
     await proceed(run, state, async () => true);
     return conclude(run, state);
   }
+  if (command === 'replay' && run) {
+    const { workers, airspace } = load(run, 'state.json');
+    const speed = Number(flags[flags.indexOf('--speed') + 1]) || 1;
+    return replay(run, { speed: flags.includes('--speed') ? speed : 1, workers: columnsOf(workers), title: titleOf(airspace), ending: endingOf(load(run, 'result.json')) });
+  }
   if (command === 'summary' && run) {
     const file = path.join(app, 'docs', 'trial-results.md');
     const text = summarize(run);
     if (flags.includes('--write')) writeFileSync(file, text);
     return console.log(text);
   }
-  console.log('Usage: node demo/crew.mjs run|start <new folder> --with|--without [--agents claude,opencode]\n       node demo/crew.mjs finish <folder>\n       node demo/crew.mjs summary <folder of runs> [--write]');
+  console.log('Usage: node demo/crew.mjs run|start <new folder> --with|--without [--agents claude,opencode]\n       node demo/crew.mjs finish <folder>\n       node demo/crew.mjs replay <folder> [--speed 2]\n       node demo/crew.mjs summary <folder of runs> [--write]');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

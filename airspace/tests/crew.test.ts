@@ -50,6 +50,10 @@ describe('crew runner', () => {
     const state = JSON.parse(readFileSync(path.join(run, 'state.json'), 'utf8'));
     expect(state.merges.map((m: { worker: string }) => m.worker)).toEqual(['PLAT-2', 'PLAT-1']);
     expect(crew('finish', run)).toMatch(/already finished/);
+    // The replay shows what is in the logs, and says that it is a replay.
+    const shown = crew('replay', run);
+    expect(shown).toContain('REPLAY of a real run');
+    expect(shown).toMatch(/LANDED[\s\S]*Tests on the merged code: PASS/);
   }, 60_000);
 
   it('lists every run, also one that stopped half way', () => {
