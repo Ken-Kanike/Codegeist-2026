@@ -1,31 +1,86 @@
-# Airspace for Jira
+<p align="center">
+  <a href="https://ken-kanike.github.io/Airspace/"><img src="media/logo.png" alt="Airspace logo: two paths that meet and run side by side" width="128"></a>
+</p>
 
-**Stops AI agents that work at the same time from breaking each other's work.**
+<h1 align="center">Airspace for Jira</h1>
 
-Before an AI agent starts a Jira work item, it tells Airspace what it will change and what it depends on. Airspace checks that against every other agent at work and answers: clear, caution or hold. If two agents clash, they agree on a way forward and both keep working.
+<p align="center">
+  <b>Agree before you build.</b><br>
+  Airspace stops AI agents that work at the same time from breaking each other's work.
+</p>
 
-An Atlassian Forge app for Jira. Works with Claude Code, Codex, Rovo and other tools that speak MCP, and with people too. Built for Codegeist 2026.
+<p align="center">
+  <a href="https://github.com/Ken-Kanike/Airspace/actions/workflows/check.yml"><img src="https://github.com/Ken-Kanike/Airspace/actions/workflows/check.yml/badge.svg?branch=main" alt="Test status"></a>
+  <a href="https://github.com/Ken-Kanike/Airspace/releases/latest"><img src="https://img.shields.io/github/v/release/Ken-Kanike/Airspace?color=4CC9A6&label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1B2A4A" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/Atlassian-Forge-1B2A4A" alt="Built on Atlassian Forge">
+</p>
 
-![Airspace in Jira: one plan is on hold, with the reason](media/2-hold-in-jira.png)
+<p align="center">
+  <a href="https://ken-kanike.github.io/Airspace/">Website</a> ·
+  <a href="#get-started">Get started</a> ·
+  <a href="#the-scanner">Scanner</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="https://ken-kanike.github.io/Airspace/privacy.html">Privacy</a> ·
+  <a href="https://github.com/Ken-Kanike/Airspace/issues">Support</a>
+</p>
 
-**[Website](https://ken-kanike.github.io/Airspace/)** · **[Try it in 2 minutes](docs/07-judge-instructions.md)** · **[Download the scanner](https://github.com/Ken-Kanike/Airspace/releases/latest)** · **[Privacy](https://ken-kanike.github.io/Airspace/privacy.html)**
+![Airspace in Jira: one plan is on hold, and the page says why](media/2-hold-in-jira.png)
+
+An open source Atlassian Forge app for Jira. It works with Claude Code, Codex, Rovo and other tools that speak MCP, and with people too. Built for Codegeist 2026.
 
 ## The problem
 
-Teams now run several AI agents at once. Each agent sees only its own task, so they collide in four ways:
+Teams run several AI agents at once, and each agent sees only its own task.
 
-| Collision | Airspace says |
+1. One agent changes the function `calculateRefund`.
+2. Another agent writes a report that calls the old version, in a **different file**.
+3. Both pass their own tests. Git merges them without a conflict.
+4. The combined code is broken, and nothing warned anyone.
+
+![After a clean merge, the tests on the merged code fail](media/1-without-airspace.png)
+
+## How it works
+
+| | Step | What happens |
+|---|---|---|
+| 1 | **Plan** | Before coding, an agent says what it will change and what it relies on |
+| 2 | **Verdict** | Fixed rules compare it with all other work: clear, caution or hold |
+| 3 | **Agree** | On a hold, an agent proposes the exact new shape. A person accepts it in Jira |
+| 4 | **Order** | Airspace works out which work has to land first |
+| 5 | **Check** | Before landing, a scanner compares the real code with the agreement. Broken promises do not land |
+
+The verdict depends on how two plans touch each other:
+
+| Two plans | Verdict |
 |---|---|
-| Both agents build the same new thing | Hold |
-| Both agents change the same function, API or table | Hold |
-| One agent changes something the other depends on, in a different file | Hold |
-| Both agents edit the same file | Caution |
+| Build the same new thing | **Hold** |
+| Change the same function, API or table | **Hold** |
+| One changes what the other relies on, even in a different file | **Hold** |
+| One changes it in a way that keeps old calls working | **Caution** |
+| Edit the same file | **Caution** |
+| Share nothing | **Clear** |
 
-The third is the worst, because nothing else warns you. One agent changes `calculateRefund`. Another is writing a report that calls the old version. Both finish, both pass their own tests, git merges them without a conflict, and the result is broken.
+On a hold, only the later plan waits. The earlier one keeps its right of way.
 
-This small demo shows it with real git merges. It uses git only to prove the damage. Airspace itself acts earlier, before the agents write code:
+![After a person accepts, both plans are clear and the landing order turns around](media/3-accepted.png)
+
+## Results with real AI agents
+
+Real Claude Code sessions got tasks that clash, each in its own copy of the code.
+
+| | Finished runs | Merged tests passed |
+|---|---|---|
+| Without Airspace | 7 | **0** |
+| With Airspace | 8 | **7** |
+
+The sample is small and the tasks were designed to clash, so this is not a general rate. Another 7 runs with Airspace and 1 without did not finish. [Every run](docs/trial-results.md) is listed, with the reasons.
+
+You can see the problem yourself, with real git merges and no account:
 
 ```
+git clone https://github.com/Ken-Kanike/Airspace.git
+cd Airspace
 npm install
 npm run proof
 ```
@@ -35,47 +90,76 @@ npm run proof
 | Without Airspace | pass | pass | clean | **FAIL** |
 | With Airspace | pass | fails until PAY-12 lands | clean | **pass** |
 
-Both branches in this demo are written by hand. It shows how the failure happens, not how often.
+The branches in this demo are written by hand. It shows how the failure happens, not how often.
 
-### With real AI agents
+## Get started
 
-Real Claude Code sessions got tasks that clash, each in its own copy of the code.
+### In Jira
 
-| | Finished runs | Merged tests passed |
-|---|---|---|
-| Without Airspace | 7 | 0 |
-| With Airspace | 8 | 7 |
+Codegeist judges find the install link in our submission. Follow the [2-minute tour](docs/07-judge-instructions.md): load the sample data, see a hold, and resolve it. It needs no AI tool.
 
-The sample is small, and the tasks were designed to clash, so this is not a general rate. Runs that did not finish are not counted here. [Every run](docs/trial-results.md) is listed, also the failed and unfinished ones, with the reasons.
+Everyone else can [run their own copy](#run-your-own-copy).
 
-## How it works
+### With your AI agent
 
-1. **Plan.** Before coding, an agent says what it will change and what it relies on.
-2. **Verdict.** Fixed rules compare it with all other work: clear, caution or hold.
-3. **Agree.** One side proposes the exact new shape. A person accepts it in Jira. Both keep working.
-4. **Order.** With many agents at work, Airspace works out which work has to land first, and names work that waits in a circle.
-5. **Check.** Before merging, a scanner compares the real code with the agreement. Broken promises do not land.
+A site admin first switches the tools on: Atlassian Administration > Apps > Sites > your site > Connected apps > airspace > Details > Tools > **Enable tools**.
 
-![After a person accepts, both plans are clear and the landing order turns around](media/3-accepted.png)
+Claude Code:
 
-## Design choices
+```
+claude mcp add --transport http airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
+```
 
-- **Rules decide, AI explains.** The same plans always give the same verdict. The rules read signatures, so a change that keeps old calls working does not stop anyone.
-- **Code stays on your machine.** The scanner runs locally. Only names and signatures are sent.
-- **Runs on Atlassian.** No outside servers, no API keys, two permissions: app storage and reading Jira work.
-- **People decide.** No tool lets an agent accept an agreement.
-- **Jira's permissions apply.** A work item you cannot see is never named to you.
+Codex:
+
+```
+codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
+```
+
+| Tool | Use |
+|---|---|
+| `file-plan` | Before coding: what will change, and what the work relies on |
+| `check-plan` | The current verdict, and what has to land first |
+| `list-plans` | All work in progress in a repository |
+| `propose-agreement` | On a hold: the exact new shape |
+| `finish-plan` | Before merging: compares the real code with the promise |
+
+No tool lets an agent accept an agreement. The [skill](skills/avoid-broken-contracts/SKILL.md) teaches agents when to use each tool.
 
 ## The scanner
 
-It runs on your machine and needs no account. [How to use it](cli/README.md).
+The scanner works without Jira and without an account. It reads TypeScript, JavaScript and Python on your own machine and sends nothing. It needs Node.js 22.18 or later, and git.
 
 ```
 npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/airspace-scanner.tgz
 ```
 
-- `airspace check` is a pull request check: which code still relies on what changed.
-- `airspace rehearse` really merges branches in a throwaway copy and reports what breaks only in the combination.
+| Command | Use |
+|---|---|
+| `airspace map <files>` | Names what these files export and rely on |
+| `airspace diff --base main` | Names what this branch really changed |
+| `airspace check --base main` | Shows which code still relies on what changed |
+| `airspace rehearse --base main --branches a,b --test "npm test"` | Really merges the branches in a throwaway copy, and reports what breaks only in the combination |
+
+It also runs on every pull request, as a GitHub Action. [How to set it up](cli/README.md).
+
+![The pull request check names the files that a rename would break](media/6-pull-request-check.png)
+
+## Design choices
+
+- **Rules decide, AI explains.** The same plans always give the same verdict.
+- **People decide.** Only a person can accept an agreement, in Jira.
+- **Code stays on your machine.** Only names and signatures are sent.
+- **Runs on Atlassian.** No outside server and no AI key.
+- **Jira's permissions apply.** A work item you cannot see is never named to you.
+
+## What it does not do
+
+- It cannot see an agent that never files a plan.
+- APIs, tables and events are declared by hand. The scanner reads code only.
+- A change in behaviour behind the same signature gets a caution, because no rule can verify it.
+- The landing check trusts the scan an agent sends. It guides honest agents and is not a security control.
+- It covers work on code, not agents that edit the same Jira work item or Confluence page.
 
 ## Run your own copy
 
@@ -93,30 +177,27 @@ forge install
 
 `forge register` gives your copy its own app ID in `manifest.yml`. Put that ID into the server address in `src/frontend/connect-agent.tsx` too. On Windows, run the `forge` commands in PowerShell.
 
-## What it does not do
+## Documentation
 
-- It covers agents that work on code. It does not yet cover agents that edit the same Jira work item or Confluence page.
-- It cannot see an agent that never files a plan.
-- The scanner reads TypeScript, JavaScript and Python. APIs, tables and events are declared by hand.
-- The landing check trusts the scan the agent sends. It guides honest agents; it is not a security control.
-- A change in behaviour with the same signature gets a caution, because no rule can verify it.
-
-## Documents
-
-| File | For |
+| File | What is in it |
 |---|---|
+| [Judge instructions](docs/07-judge-instructions.md) | Try it in Jira, with or without an AI agent |
 | [Product spec](docs/01-product-spec.md) | What we build and why |
-| [Architecture](docs/02-architecture.md) | How it works inside |
-| [Frontend guide](docs/04-frontend-guide.md) | Screens |
+| [Architecture](docs/02-architecture.md) | How it works inside, every rule, security |
+| [Frontend guide](docs/04-frontend-guide.md) | The screens |
 | [Testing](docs/05-testing.md) | What is tested and how |
 | [Trial results](docs/trial-results.md) | Every run with real agents, good or bad |
-| [Instructions for judges](docs/07-judge-instructions.md) | Try it in Jira, with or without an AI agent |
+| [Scanner](cli/README.md) | Commands, pull request check, limits |
 
 ## Owners
 
 Airspace is made and owned by:
 
-- **Junaid Shaikh** ([@Ken-Kanike](https://github.com/Ken-Kanike)): core, tools, scanner, agent runner and releases
-- **Dhruv Save** ([@DHRUV-SAVE21](https://github.com/DHRUV-SAVE21)): Jira screens, Codex connection
+| | GitHub | Built |
+|---|---|---|
+| **Junaid Shaikh** | [@Ken-Kanike](https://github.com/Ken-Kanike) | Rules, MCP tools, Rovo agent, scanner, agent runner, releases |
+| **Dhruv Save** | [@DHRUV-SAVE21](https://github.com/DHRUV-SAVE21) | Jira page and work item panel, agent setup tab, connection from Codex |
 
-MIT licence.
+Questions and bugs: [open an issue](https://github.com/Ken-Kanike/Airspace/issues). Licence: [MIT](LICENSE).
+
+<sub>Airspace is an independent project and not a product of Atlassian. Atlassian, Jira and Rovo are trademarks of Atlassian.</sub>
