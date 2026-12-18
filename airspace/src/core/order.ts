@@ -19,7 +19,7 @@ export interface LandingOrder {
 }
 
 /** Works out a safe order for every active plan at once, not only for two of them. */
-export function landingOrder(board: Board, now: number): LandingOrder {
+export function orderOfLanding(board: Board, now: number): LandingOrder {
   const plans = prune(board, now).plans.filter((p) => p.status === 'active').sort((a, b) => a.filedAt - b.filedAt || (a.workItem < b.workItem ? -1 : 1));
   const after = new Map(plans.map((p) => [p.workItem, new Set<string>()]));
   const wait = (who: Plan, first: Plan) => after.get(who.workItem)!.add(first.workItem);
