@@ -14,7 +14,7 @@ Read this first. It applies to Claude Code (Junaid) and Codex (Dhruv).
 
 ## Who owns what
 
-Changed on December 18, 2026: Junaid finishes all the code, the video and the texts. Dhruv is not available for more than posting them.
+Changed on December 18, 2026: Junaid finishes all the code, the video and the texts. Dhruv tests everything, reports what he thinks, and posts the result ([guide](DHRUV.md)).
 
 | Area | Owner | Others |
 |---|---|---|
@@ -34,6 +34,7 @@ Junaid is working in the same repository at the same time. These rules stop you 
 
 **You may change only these paths**
 
+- `DHRUV-REPORT.md`
 - `airspace/media/`
 - `airspace/docs/06-video-and-submission.md`
 

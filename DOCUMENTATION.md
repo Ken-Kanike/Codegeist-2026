@@ -250,7 +250,7 @@ The raw logs are in `Desktop/Codegeist Main/airspace-crew-runs`, outside this re
 
 **Website:** https://ken-kanike.github.io/Airspace/. The source is `airspace/site/`, plain HTML and CSS. It loads nothing from other companies and sets no cookies. Each push to the public repository updates it.
 
-**Video:** 2:11, with captions, made by `python video/make.py`. The words are in `video/script.json`. The pictures come from recorded runs and real screenshots. The finished file is in `video/out/`, which git ignores. The current draft uses the voice built into Windows.
+**Video:** 2:11, with captions, made by `python video/make.py`. The words are in `video/script.json`. The pictures come from recorded runs and real screenshots. The script writes into `video/out/`, which git ignores. The current version is a first overview with the voice built into Windows: [video](video/airspace-demo-draft.mp4) and [captions](video/airspace-demo-draft.srt). It will be made again when the app is finished.
 
 Devpost text, pictures, links and the install link for judges: [video and submission](airspace/docs/06-video-and-submission.md).
 

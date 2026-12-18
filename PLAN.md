@@ -15,35 +15,24 @@ If another document disagrees with this page about the goal or the status, this 
 
 State: December 18, 2026. Finished work is in the [complete documentation](DOCUMENTATION.md).
 
-**Must be done before we submit on Monday, December 21**
-
-| # | What | Who | State |
-|---|---|---|---|
-| 1 | Try the production version on a Jira site through the install link. The link refuses a site that already has the development version, so this path is **not tested** | Junaid, then Claude | Open |
-| 2 | Account ID report: allow the permission `report:personal-data`, or find another way to keep our "Yes" on personal data honest | Junaid decides, Claude builds | Waits for a yes |
-| 3 | Final video: choose the voice, make the film again, approve it | Junaid, then Claude | Waits for a decision on the voice |
-| 4 | Upload the video to YouTube as public | Dhruv | After 3 |
-| 5 | Read the contest rules in a browser once more: video length, what judges need, whether the code must stay public | Junaid | Open |
-| 6 | Fill in Devpost: text, pictures, links, app ID, install link, both team members | Dhruv and Junaid | After 4 |
-| 7 | Freeze the code, then submit | Both | Monday |
+**Before we submit:** everything that waits for Junaid, with the three open decisions, is in [Junaid's pending tasks](JUNAID.md). It is parked: Junaid wants to build more first, and the video is made again after that. Dhruv tests what exists now ([guide](DHRUV.md)).
 
 **Good to have**
 
 | # | What | Who |
 |---|---|---|
-| 8 | App picture in the developer console. The install page shows a plain orange "A" today | Junaid |
-| 9 | Two different people, and a hidden work item, on a live site | Needs a second person |
-| 10 | A run with two AI vendors | Needs Dhruv's Codex, or a yes for an outside model |
-| 11 | Try Cursor | Anyone who has it |
+| 1 | Two different people, and a hidden work item, on a live site | Needs a second person |
+| 2 | A run with two AI vendors | Needs Dhruv's Codex, or a yes for an outside model |
+| 3 | Try Cursor | Anyone who has it |
 
 **After the contest**
 
 | # | What |
 |---|---|
-| 12 | Install link on the website and in the README |
-| 13 | Marketplace listing. It needs a billing account and a partner agreement, and switches the install link off |
-| 14 | Path aliases, more languages and OpenAPI in the scanner |
-| 15 | A write-up for the Atlassian developer community |
+| 4 | Install link on the website and in the README |
+| 5 | Marketplace listing. It needs a billing account and a partner agreement, and switches the install link off |
+| 6 | Path aliases, more languages and OpenAPI in the scanner |
+| 7 | A write-up for the Atlassian developer community |
 
 ## 1. Our target
 
