@@ -1,8 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import ForgeReconciler, {
   Button,
-  ButtonGroup,
-  Code,
   DynamicTable,
   EmptyState,
   Heading,
@@ -14,6 +12,7 @@ import ForgeReconciler, {
   Text,
 } from '@forge/react';
 import { BoardView, LOZENGE, call } from './shared';
+import { AgreementCard } from './agreement-card';
 
 /**
  * Starter version: correct data and working buttons, plain layout.
@@ -90,20 +89,7 @@ const App = () => {
         />
       )}
       {proposed.map((a) => (
-        <SectionMessage key={a.id} appearance="warning" title={`Agreement needed: ${a.parties.join(' and ')}`}>
-          <Text>
-            New shape: <Code>{a.shape}</Code>
-          </Text>
-          {a.note && <Text>{a.note}</Text>}
-          <ButtonGroup>
-            <Button appearance="primary" isDisabled={busy} onClick={() => void decide(a.id, true)}>
-              Accept
-            </Button>
-            <Button isDisabled={busy} onClick={() => void decide(a.id, false)}>
-              Reject
-            </Button>
-          </ButtonGroup>
-        </SectionMessage>
+        <AgreementCard key={a.id} agreement={a} plans={board?.plans ?? []} busy={busy} onDecide={(id, accept) => void decide(id, accept)} />
       ))}
       {board && (
         <Stack space="space.100">
