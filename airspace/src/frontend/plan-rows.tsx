@@ -17,8 +17,14 @@ function needsReason(plan: Row) {
   return plan.status === 'active' && plan.verdict !== 'clear';
 }
 
+/** A reason belongs to one verdict, so a changed verdict never shows an old reason. */
+export function reasonKey(plan: Pick<Row, 'workItem' | 'verdict'>) {
+  return `${plan.workItem} ${plan.verdict}`;
+}
+
+/** Keeps the reasons already on screen while a refresh looks them up again. */
 export function usePlanReasons(board?: BoardView) {
-  const [result, setResult] = useState<{ board: BoardView; reasons: Record<string, string> }>();
+  const [result, setResult] = useState<{ repo: string; reasons: Record<string, string> }>();
 
   useEffect(() => {
     if (!board) return;
@@ -41,8 +47,8 @@ export function usePlanReasons(board?: BoardView) {
         }
         if (cancelled) return;
         setResult((previous) => ({
-          board: current,
-          reasons: { ...(previous?.board === current ? previous.reasons : {}), [workItem]: reason },
+          repo: current.repo,
+          reasons: { ...(previous?.repo === current.repo ? previous.reasons : {}), [reasonKey({ workItem, verdict })]: reason },
         }));
       }
     }
@@ -52,7 +58,7 @@ export function usePlanReasons(board?: BoardView) {
     return () => { cancelled = true; };
   }, [board]);
 
-  return result && result.board === board ? result.reasons : {};
+  return result && result.repo === board?.repo ? result.reasons : {};
 }
 
 export function WorkItemCell({ plan, reason }: { plan: Row; reason?: string }) {

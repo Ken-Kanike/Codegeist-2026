@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { sortedPlans, usePlanReasons, WorkItemCell } from './plan-rows';
+import { reasonKey, sortedPlans, usePlanReasons, WorkItemCell } from './plan-rows';
 import ForgeReconciler, {
   Box,
   Button,
@@ -33,6 +33,12 @@ const summaryCardStyles = xcss({
 });
 const repoStyles = xcss({ width: '16rem', maxWidth: '100%' });
 
+async function fetchBoard(preferred?: string) {
+  const repos = await call<string[]>('listRepos');
+  const repo = preferred && repos.includes(preferred) ? preferred : repos[0];
+  return { repos, repo, board: repo ? await call<BoardView>('getBoard', { repo }) : undefined };
+}
+
 const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
   const [repos, setRepos] = useState<string[]>();
   const [repo, setRepo] = useState<string>();
@@ -41,14 +47,18 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
   const [error, setError] = useState<string>();
   const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [stale, setStale] = useState(false);
   const inFlight = useRef(false);
+  const latest = useRef(0);
 
   const run = useCallback(async (work: () => Promise<void>) => {
     if (inFlight.current) return;
     inFlight.current = true;
+    latest.current += 1;
     setBusy(true);
     setError(undefined);
     setAccepted(false);
+    setStale(false);
     try {
       await work();
     } catch (e) {
@@ -64,27 +74,37 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
     setRepo(name);
   }, []);
 
+  const apply = useCallback((next: Awaited<ReturnType<typeof fetchBoard>>) => {
+    setRepos(next.repos);
+    setRepo(next.repo);
+    setBoard(next.board);
+  }, []);
+
   const loadBoard = useCallback((preferred?: string) =>
-    run(async () => {
-      const result = await call<string[]>('listRepos');
-      const next = preferred && result.includes(preferred) ? preferred : result[0];
-      if (next) {
-        await show(next);
-      } else {
-        setRepo(undefined);
-        setBoard(undefined);
-      }
-      setRepos(result);
-    }), [run, show]);
+    run(async () => apply(await fetchBoard(preferred))), [run, apply]);
+
+  /** Updates the board without touching buttons or messages. Anything a person does meanwhile wins. */
+  const refreshQuietly = useCallback(async (preferred?: string) => {
+    if (inFlight.current) return;
+    const mine = ++latest.current;
+    try {
+      const next = await fetchBoard(preferred);
+      if (latest.current !== mine) return;
+      apply(next);
+      setStale(false);
+    } catch {
+      if (latest.current === mine) setStale(true);
+    }
+  }, [apply]);
 
   useEffect(() => {
     void loadBoard();
   }, [loadBoard]);
 
   useEffect(() => {
-    const timer = setInterval(() => void loadBoard(repo), 15_000);
+    const timer = setInterval(() => void (repos ? refreshQuietly(repo) : loadBoard(repo)), 15_000);
     return () => clearInterval(timer);
-  }, [loadBoard, repo]);
+  }, [loadBoard, refreshQuietly, repo, repos]);
 
   const loadSample = () =>
     run(async () => {
@@ -158,6 +178,11 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
           <Text>{error}</Text>
         </SectionMessage>
       )}
+      {stale && !error && (
+        <SectionMessage appearance="warning">
+          <Text>Airspace could not refresh. This may be out of date.</Text>
+        </SectionMessage>
+      )}
       {empty && !error && (
         <EmptyState
           header="No work in progress yet"
@@ -192,7 +217,7 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
             rows={sortedPlans(board).map((p) => ({
               key: p.workItem,
               cells: [
-                { key: 'item', content: <WorkItemCell plan={p} reason={reasons[p.workItem]} /> },
+                { key: 'item', content: <WorkItemCell plan={p} reason={reasons[reasonKey(p)]} /> },
                 {
                   key: 'verdict',
                   content: <VerdictBadge verdict={p.status === 'landed' ? 'landed' : p.verdict} />,
