@@ -88,6 +88,15 @@ describe('service', () => {
     expect(report.nextStep).toMatch(/not verified/);
   });
 
+  it('says when a plan has landed', async () => {
+    const { service } = setup();
+    const filed = await service.filePlan({ repo, workItem: 'PAY-1', changes: `${CALC} | signature | refund(a) ==> refund(o)` }, 'a');
+    expect(filed.status).toBe('active');
+    await service.finishPlan({ repo, workItem: 'PAY-1', actualChanges: `${CALC} | signature | refund(o)` }, 'a');
+    const reply = await service.checkPlan({ repo, workItem: 'PAY-1' });
+    expect(reply).toMatchObject({ status: 'landed', nextStep: expect.stringMatching(/has landed/) });
+  });
+
   it('rejects an empty plan', async () => {
     await expect(setup().service.filePlan({ repo, workItem: 'PAY-1' }, 'a')).rejects.toThrow(/empty plan/);
   });

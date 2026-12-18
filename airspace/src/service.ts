@@ -15,6 +15,7 @@ type Input = Record<string, unknown>;
 
 export interface PlanReply extends Assessment {
   workItem: string;
+  status: Plan['status'];
   nextStep: string;
   agreements: PublicAgreement[];
 }
@@ -31,8 +32,9 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
     return jira.redact(
       {
         workItem: plan.workItem,
+        status: plan.status,
         ...assessment,
-        nextStep: nextStep(assessment),
+        nextStep: plan.status === 'landed' ? 'This work has landed. Nothing more to do here.' : nextStep(assessment),
         agreements: board.agreements.filter((a) => touched.has(a.contract)).map(publicAgreement),
       },
       await jira.hiddenKeys(board),

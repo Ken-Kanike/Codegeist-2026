@@ -63,7 +63,15 @@ const WorkItemPlans = ({ workItem }: { workItem: string }) => {
   }
   return (
     <Stack space="space.200">
-      {plans.map(({ repo, plan }) => (
+      {plans.map(({ repo, plan }) => plan.status === 'landed' ? (
+        <Stack key={repo} space="space.100">
+          <Inline space="space.100" alignBlock="center" shouldWrap>
+            <VerdictBadge verdict="landed" />
+            <Text weight="semibold">{repo}</Text>
+          </Inline>
+          <Text>{plan.nextStep}</Text>
+        </Stack>
+      ) : (
         <Stack key={repo} space="space.100">
           <Inline space="space.100" alignBlock="center" shouldWrap>
             <VerdictBadge verdict={plan.verdict} />

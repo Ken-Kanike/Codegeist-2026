@@ -16,7 +16,7 @@ You own `src/frontend/`. The starter screens already load real data and the butt
 |---|---|---|
 | `listRepos` | nothing | `string[]` |
 | `getBoard` | `{ repo }` | `BoardView` |
-| `getPlan` | `{ repo, workItem }` | `PlanView`, or an error when there is no plan |
+| `getPlan` | `{ repo, workItem }` | `PlanView`, or an error when there is no plan. `status` is `active` or `landed` |
 | `decideAgreement` | `{ repo, id, accept }` | The agreement, without who decided it. Then call `getBoard` again |
 | `loadSample` | nothing | `BoardView` for `sample/payments` |
 
@@ -103,7 +103,7 @@ Add this to `CLAUDE.md` or `AGENTS.md` in your repository:
 Before you edit code for a Jira work item, file a plan with the Airspace file-plan tool: the files, the functions, APIs or tables you will change, and the ones you rely on. On hold, do not touch that code. Use propose-agreement and ask a person to accept it in Jira. Before merging, call finish-plan.
 ```
 
-State on December 17: the Claude Code command works on a live site, and one run with the step 3 text filed a plan without being told. Codex and Cursor are not tested yet. Dhruv tests Codex ([steps](../../DHRUV.md#6-connect-codex-to-airspace)). If one fails, we leave it out of the tab.
+State on December 17: the Claude Code command works on a live site, and one run with the step 3 text filed a plan without being told. On December 18 Dhruv connected Codex and read plans with it. Cursor is not tested yet. If it fails, we leave it out of the tab.
 
 ## Screen 2: the work item panel (`panel.tsx`)
 

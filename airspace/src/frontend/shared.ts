@@ -29,6 +29,7 @@ export interface BoardView {
 
 export interface PlanView extends Assessment {
   workItem: string;
+  status: Plan['status'];
   nextStep: string;
   agreements: Agreement[];
 }
