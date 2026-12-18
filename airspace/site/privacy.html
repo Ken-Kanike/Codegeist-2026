@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: Airspace for Jira</title>
+<meta name="description" content="What Airspace for Jira stores, where, and for how long.">
+<link rel="icon" href="media/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navy"><div class="band top">
+  <a class="brand" href="./"><img src="media/logo.svg" alt="" width="36" height="36">Airspace</a>
+  <nav aria-label="Main"><a href="./">Home</a><a href="https://github.com/Ken-Kanike/Airspace">GitHub</a></nav>
+</div></header>
+<main class="band page">
+  <h1>Privacy</h1>
+  <p>Last changed on December 18, 2026. This page covers the Airspace app for Jira, the Airspace scanner and this website.</p>
+
+  <h2>What the app stores</h2>
+  <p>The app stores one record for each repository name that your team uses with it. A record holds:</p>
+  <ul>
+    <li>Jira work item keys and the titles shown next to them</li>
+    <li>Repository names, file paths, and the names and signatures of functions, types, APIs, tables and events</li>
+    <li>Proposed and accepted agreements, with their notes</li>
+    <li>What happened and when, for the last 50 events</li>
+    <li>The Atlassian account ID of the person who filed a plan, and of the person who proposed or decided an agreement</li>
+  </ul>
+  <p>Account IDs are used to check who may change a plan. They are not shown in any reply. The app does not store names, email addresses or source code files.</p>
+
+  <h2>Where it is stored</h2>
+  <p>In Atlassian's own app storage, for your site. The app has no server of its own and sends nothing outside Atlassian. We have no tracking and we do not sell or share data.</p>
+
+  <h2>How long it is kept</h2>
+  <ul>
+    <li>An active plan stops counting 8 hours after it was last filed, and a landed plan after 7 days. Old plans are removed when the record for that repository is next saved.</li>
+    <li>When an admin uninstalls the app, Atlassian keeps the data for 28 days and then deletes it.</li>
+  </ul>
+
+  <h2>What the app can read</h2>
+  <p>The app asks for two permissions: its own storage, and reading Jira work. It looks up work items as the person who is using it, so Jira's permissions apply.</p>
+
+  <h2>AI agents and Rovo</h2>
+  <p>If you connect an AI agent, or use the Rovo buttons, that tool receives what Airspace answers. Its own provider's terms apply to what happens there.</p>
+
+  <h2>The scanner</h2>
+  <p>The scanner runs on your machine and sends nothing. Your agent sends the names and signatures it prints to Airspace when it files or finishes a plan.</p>
+
+  <h2>This website</h2>
+  <p>This site sets no cookies and loads nothing from other companies. It is hosted on GitHub Pages, and GitHub may log visits under its own privacy statement.</p>
+
+  <h2>Questions and requests</h2>
+  <p>Open an issue on <a href="https://github.com/Ken-Kanike/Airspace/issues">GitHub</a>. Issues are public, so do not include private information.</p>
+</main>
+</body>
+</html>

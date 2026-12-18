@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airspace for Jira</title>
+<meta name="description" content="Airspace stops AI agents that work at the same time from breaking each other's work. An open source Atlassian Forge app for Jira.">
+<meta property="og:title" content="Airspace for Jira: agree before you build">
+<meta property="og:description" content="Stops AI agents that work at the same time from breaking each other's work.">
+<meta property="og:image" content="https://ken-kanike.github.io/Airspace/media/thumbnail.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="media/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="navy"><div class="band top">
+  <a class="brand" href="./"><img src="media/logo.svg" alt="" width="36" height="36">Airspace</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#results">Results</a>
+    <a href="#scanner">Scanner</a>
+    <a href="https://github.com/Ken-Kanike/Airspace">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="navy hero">
+  <div class="band intro">
+    <h1>Agree before you build</h1>
+    <p>Two AI agents can both pass their tests, merge without a conflict, and still break each other. Airspace for Jira lets them agree first, and checks that the code kept the promise.</p>
+    <p class="actions"><a class="button" href="#get">Get Airspace</a><a class="button quiet" href="https://github.com/Ken-Kanike/Airspace">Read the code</a></p>
+  </div>
+  <svg class="wide" viewBox="0 0 1200 430" role="img" aria-labelledby="pt pd">
+    <title id="pt">Two paths that would collide, and then run side by side</title>
+    <desc id="pd">Agent 1 changes calculateRefund and agent 2 calls it. Airspace puts agent 1 on hold. A person accepts the new shape in Jira. Then both continue side by side and land.</desc>
+    <g fill="none" stroke-width="30">
+      <path class="a" d="M-20 100H360C540 100 520 190 700 190H1220"/>
+      <path class="b" d="M-20 330H360C540 330 520 240 700 240H1220"/>
+    </g>
+    <g class="stop"><circle cx="334" cy="100" r="9"/><circle cx="334" cy="330" r="9"/><circle cx="700" cy="190" r="9"/><circle cx="900" cy="240" r="9"/></g>
+    <g class="words">
+      <text x="110" y="44"><tspan class="big">PAY-12</tspan><tspan x="110" dy="26">changes calculateRefund</tspan></text>
+      <text x="110" y="382"><tspan class="big">PAY-14</tspan><tspan x="110" dy="26">calls calculateRefund</tspan></text>
+      <text x="352" y="44"><tspan class="big warn">Hold</tspan><tspan x="352" dy="26">before any code is written</tspan></text>
+      <text x="685" y="126"><tspan class="big">Agreed</tspan><tspan x="685" dy="26">a person accepts the new shape</tspan></text>
+      <text x="884" y="300"><tspan class="big">Landed</tspan><tspan x="884" dy="26">the real code was checked</tspan></text>
+    </g>
+  </svg>
+  <svg class="tall" viewBox="0 0 360 500" role="img" aria-label="Two paths that would collide: PAY-12 changes calculateRefund, PAY-14 calls it. Airspace says hold, a person accepts the new shape, and both land side by side.">
+    <g fill="none" stroke-width="20">
+      <path class="a" d="M50 -10V150C50 230 142 210 142 290V510"/>
+      <path class="b" d="M310 -10V150C310 230 176 210 176 290V510"/>
+    </g>
+    <g class="stop"><circle cx="50" cy="128" r="6"/><circle cx="310" cy="128" r="6"/><circle cx="176" cy="300" r="6"/><circle cx="176" cy="420" r="6"/></g>
+    <g class="words">
+      <text x="72" y="28"><tspan class="big">PAY-12</tspan><tspan x="72" dy="20">changes it</tspan></text>
+      <text x="288" y="28" text-anchor="end"><tspan class="big">PAY-14</tspan><tspan x="288" dy="20">calls it</tspan></text>
+      <text x="72" y="126"><tspan class="big warn">Hold</tspan></text>
+      <text x="200" y="298"><tspan class="big">Agreed</tspan><tspan x="200" dy="20">a person accepts</tspan></text>
+      <text x="200" y="418"><tspan class="big">Landed</tspan><tspan x="200" dy="20">code checked</tspan></text>
+    </g>
+  </svg>
+</section>
+
+<section class="band split">
+  <div>
+    <h2>The break that git cannot see</h2>
+    <p>One agent changes <code>calculateRefund</code>. Another is writing a report that calls the old version, in a different file. Neither knows about the other.</p>
+    <p>Git finds no conflict, because no file is shared. The first one to notice is whoever runs the merged code.</p>
+    <p>This is the output of a real run with two Claude Code sessions and no Airspace.</p>
+  </div>
+  <div class="term scroll" tabindex="0" role="region" aria-label="Test output after the merge">
+<pre><span class="dim">PLAT-1 tests</span>  <span class="ok">pass</span>
+<span class="dim">PLAT-2 tests</span>  <span class="ok">pass</span>
+<span class="dim">git merge</span>     <span class="ok">clean</span>
+
+<span class="dim">All tests, on the merged code</span>
+<span class="ok">ok 1 - a refund never exceeds what was paid
+ok 2 - supports partial refunds
+ok 3 - rejects an empty reason</span>
+<span class="bad">not ok 4 - totalRefunded sums capped refunds
+  error: 'A refund reason is required'</span>
+<span class="ok">ok 5 - totalRefunded of no requests is 0</span></pre>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Plan</h3><p>Before coding, each agent says what it will change and what it relies on.</p></li>
+    <li><h3>Verdict</h3><p>Fixed rules compare that with all other work: clear, caution or hold.</p></li>
+    <li><h3>Agree</h3><p>On a hold, an agent proposes the exact new shape. A person accepts it in Jira.</p></li>
+    <li><h3>Build</h3><p>Both agents keep working, against the same agreed shape.</p></li>
+    <li><h3>Check</h3><p>Before landing, a scanner compares the real code with the promise.</p></li>
+  </ol>
+  <div class="shots">
+    <figure><img src="media/2-hold-in-jira.png" width="1920" height="1280" loading="lazy" alt="The Airspace page in Jira. PLAT-2 is on hold because PLAT-1 relies on calculateRefund."><figcaption>One plan is on hold, and the page says why.</figcaption></figure>
+    <figure><img src="media/3-accepted.png" width="1920" height="1280" loading="lazy" alt="The Airspace page after the agreement was accepted. Both plans are clear."><figcaption>After a person accepts, both plans are clear.</figcaption></figure>
+  </div>
+</section>
+
+<section class="teal" id="results">
+  <div class="band">
+    <h2>We tried it with real agents</h2>
+    <div class="score">
+      <p><b>0 of 7</b> finished runs passed all tests after the merge, without Airspace</p>
+      <p><b>7 of 8</b> finished runs passed all tests after the merge, with Airspace</p>
+    </div>
+    <p class="note">The sample is small and the tasks were designed to clash, so this is not a general rate. Another 7 runs with Airspace and 1 without did not finish. <a href="https://github.com/Ken-Kanike/Airspace/blob/main/docs/trial-results.md">Every run is listed</a>, with the reasons.</p>
+  </div>
+</section>
+
+<section class="band" id="get">
+  <h2>Get Airspace</h2>
+  <div class="get">
+    <div>
+      <h3>1. Add it to Jira</h3>
+      <!-- INSTALL-LINK: replace this paragraph with the button once sharing is on. -->
+      <p>The public install link is being switched on. Until then, <a href="https://github.com/Ken-Kanike/Airspace#run-your-own-copy">run your own copy</a> from the source.</p>
+      <p>You need to be an admin of a Jira Cloud site. Open a space, choose <strong>Airspace</strong>, then <strong>Load sample data</strong> to see a hold and resolve it. No AI tool is needed for that.</p>
+    </div>
+    <div>
+      <h3>2. Connect your agent</h3>
+      <p>An admin switches the tools on: Atlassian Administration, Apps, Sites, your site, Connected apps, airspace, Details, Tools, <strong>Enable tools</strong>.</p>
+      <p>Claude Code:</p>
+      <div class="cmd"><pre tabindex="0">claude mcp add --transport http airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1</pre></div>
+      <p>Codex:</p>
+      <div class="cmd"><pre tabindex="0">codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1</pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="navy" id="scanner">
+  <div class="band">
+    <h2>The scanner works without Jira</h2>
+    <p class="lead">It reads TypeScript, JavaScript and Python on your own machine and sends nothing anywhere. It needs Node.js 22.18 or later, and git.</p>
+    <div class="get">
+      <div>
+        <h3>On your machine</h3>
+        <div class="cmd"><pre tabindex="0">npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/airspace-scanner.tgz</pre></div>
+        <p>Which code still relies on what this branch changed:</p>
+        <div class="cmd"><pre tabindex="0">airspace check --base main</pre></div>
+        <p>Really merge two branches in a throwaway copy, and report what breaks only in the combination:</p>
+        <div class="cmd"><pre tabindex="0">airspace rehearse --base main --branches a,b --test "npm test"</pre></div>
+      </div>
+      <div>
+        <h3>On every pull request</h3>
+        <p>Save this as <code>.github/workflows/airspace.yml</code>:</p>
+        <div class="cmd"><pre tabindex="0">name: Airspace
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: Ken-Kanike/Airspace/cli@v1.0.0</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>What you can rely on, and what you cannot</h2>
+  <div class="get">
+    <ul class="list">
+      <li>The same plans always get the same verdict. Rules decide, and AI only explains.</li>
+      <li>Only a person can accept an agreement.</li>
+      <li>Your source code stays on your machine. Names and signatures are sent.</li>
+      <li>The app runs on Atlassian, with no outside server and no AI key.</li>
+      <li>A work item you cannot see in Jira is never named to you.</li>
+    </ul>
+    <ul class="list">
+      <li>It cannot see an agent that never files a plan.</li>
+      <li>APIs, tables and events are declared by hand. The scanner reads code only.</li>
+      <li>A change in behaviour behind the same signature gets a caution, because no rule can verify it.</li>
+      <li>The landing check trusts the scan an agent sends. It guides honest agents and is not a security control.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="navy">
+  <div class="band foot">
+    <p><a href="https://github.com/Ken-Kanike/Airspace">GitHub</a><a href="https://github.com/Ken-Kanike/Airspace/issues">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/Ken-Kanike/Airspace/blob/main/LICENSE">MIT licence</a></p>
+    <p>Built for Codegeist 2026. Airspace is an independent project and not a product of Atlassian. Atlassian, Jira and Rovo are trademarks of Atlassian.</p>
+  </div>
+</footer>
+<script>
+for (const box of document.querySelectorAll('.cmd')) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Copy';
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(box.querySelector('pre').textContent);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Select the text to copy';
+    }
+    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+  });
+  box.append(button);
+}
+</script>
+</body>
+</html>
