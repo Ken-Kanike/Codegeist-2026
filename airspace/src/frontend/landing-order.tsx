@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heading, Inline, Lozenge, SectionMessage, Stack, Strong, Text } from '@forge/react';
+import { Box, Heading, Inline, Lozenge, SectionMessage, Stack, Strong, Text } from '@forge/react';
 import type { LandingOrder } from '../core/order';
 
 /** Shown only when the order matters. Unrelated work can land at any time. */
@@ -13,8 +13,10 @@ export function LandingOrderView({ order }: { order: LandingOrder }) {
         <Inline key={step} space="space.100" alignBlock="center" shouldWrap>
           <Lozenge>{`Step ${step}`}</Lozenge>
           {order.steps.filter((s) => s.step === step).map((s) => (
-            // One Text, because a second Text beside it is drawn lower.
-            <Text key={s.workItem}><Strong>{s.workItem}</Strong>{s.after.length > 0 && ` after ${s.after.join(', ')}`}</Text>
+            // In a Box, because a second Text beside the first is drawn lower.
+            <Box key={s.workItem}>
+              <Text><Strong>{s.workItem}</Strong>{s.after.length > 0 && ` after ${s.after.join(', ')}`}</Text>
+            </Box>
           ))}
         </Inline>
       ))}

@@ -1,6 +1,6 @@
 # Frontend guide
 
-Dhruv built these screens. Since December 18 Junaid looks after them. They must be clear enough that a judge understands the product without help.
+The screens must be clear enough that a judge understands the product without help.
 
 ## Rules
 
@@ -8,7 +8,7 @@ Dhruv built these screens. Since December 18 Junaid looks after them. They must 
 - Screens decide nothing. The verdict comes from the backend. Show it exactly as received.
 - Always use `call()` from `shared.ts`. It turns a backend refusal into a readable error.
 - Handle four states everywhere: loading, empty, error, and lots of data.
-- Use the words in the table in `AGENTS.md`.
+- Use the same words everywhere: plan, contract, verdict, brief, agreement, landing check.
 
 ## Data you can use
 
@@ -98,7 +98,7 @@ Codex. Run this, then sign in when the browser opens:
 codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
 ```
 
-Cursor. Add this to `.cursor/mcp.json`:
+Cursor (we have not tested this one). Add this to `.cursor/mcp.json`:
 
 ```
 { "mcpServers": { "airspace": { "url": "https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1" } } }
@@ -112,7 +112,7 @@ Add this to `CLAUDE.md` or `AGENTS.md` in your repository:
 Before you edit code for a Jira work item, file a plan with the Airspace file-plan tool: the files, the functions, APIs or tables you will change, and the ones you rely on. On hold, do not touch that code. Use propose-agreement and ask a person to accept it in Jira. Before merging, call finish-plan.
 ```
 
-State on December 17: the Claude Code command works on a live site, and one run with the step 3 text filed a plan without being told. On December 18 Dhruv connected Codex and read plans with it. Cursor is not tested yet. If it fails, we leave it out of the tab.
+State on December 17: the Claude Code command works on a live site, and one run with the step 3 text filed a plan without being told. On December 18 Codex connected and read plans. Cursor is not tested, so the tab says so.
 
 ## Screen 2: the work item panel (`panel.tsx`)
 
@@ -124,7 +124,7 @@ With no plan: "No plan yet. An AI agent files one when it starts this work."
 
 - One simple mark that is readable at 24 pixels, light and dark. Idea: two paths that meet and continue side by side.
 - Do not use Atlassian, Jira or Rovo logos, or a lookalike.
-- Save the source and a square PNG in `media/`. Ask Junaid to connect it in the manifest.
+- Save the source and a square PNG in `media/`. The icon in `static/icons/` is the one the manifest uses.
 
 ## Done means
 

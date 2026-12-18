@@ -163,8 +163,8 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Runner tested from start to end with real git. In those tests a stand-in replaces the AI
 - [x] Seven finished runs without Airspace: 7 of 7 broke after a clean merge. The rehearsal found the cause in all seven ([results](airspace/docs/trial-results.md))
 - [x] Codex connects to Airspace and reads plans (Dhruv)
-- [x] First full runs with Airspace: 5 of 6 finished runs passed. The failed one showed a gap in our rules. It is fixed, and run `with-13` proves it
-- [ ] A full run where a person presses **Accept** (`with-14` and `with-15` are waiting. `with-10` to `with-12` got stuck on a mistake of ours, now fixed)
+- [x] Full runs with Airspace: 7 of 8 finished runs passed. The failed one showed a gap in our rules. It is fixed, and run `with-13` proves it
+- [x] Full runs where a person presses **Accept**: `with-14` with two agents and `with-15` with three, both passed. `with-10` to `with-12` got stuck on a mistake of ours, now fixed
 - [x] At least 5 runs with Airspace, all in `airspace/docs/trial-results.md`
 - [x] A run with three agents without Airspace: broken in two places, both found by the rehearsal
 - [x] A run with three agents with Airspace: passed
@@ -215,34 +215,33 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Account ids stay out of every reply
 - [x] Compatible change gets a caution, and a broken harmless promise does not land
 - [x] The new version on screen: landing order and icon
-- [ ] **Withdraw plan** in the panel, "What happened" and the Rovo buttons
+- [x] **Withdraw plan** in the panel, "What happened" and the Rovo buttons
 - [x] `finish-plan` against an accepted agreement: broken refused, kept landed, and the other side waited its turn
-- [ ] Screens in light and dark mode, a narrow window, keyboard only
+- [x] Screens in light and dark mode, a narrow window, keyboard only
 - [ ] Two different people get two different owners
 - [ ] A hidden work item never shows its key
-- [ ] The pull request check runs on GitHub
+- [x] The pull request check runs on GitHub: it failed a rename without its callers, as it should, in pull request 2 (closed, never merged)
 - [ ] All of it again on the production version
 
 ## 8. Schedule
 
-Changed on December 18: first all the code, then testing, then Dhruv's part.
+Changed on December 18: first all the code, then testing, then the video. Dhruv is not available, so Claude prepares everything and Dhruv only posts it. Junaid is done with click testing.
 
 **Phase 1, Friday December 18: code (Claude)**
 
 - [x] Everything under "Built and tested offline"
-- [ ] The new version on Junaid's development site
+- [x] The new version on Junaid's development site
 
 **Phase 2, Friday evening and Saturday: testing (Junaid and Claude, click by click)**
 
 - [ ] Every open item under "Proven on the live site"
-- [ ] The crew runs with Airspace
-- [ ] Fix what this finds, each fix with a test
+- [x] The crew runs with Airspace
+- [x] Fix what this finds, each fix with a test
 - [ ] Production release, install link and judge instructions, after Junaid's yes
 - [ ] Freeze the code
 
-**Phase 3, Sunday and Monday: presentation (Dhruv)**
+**Phase 3, Sunday and Monday: presentation (Claude prepares, Dhruv posts)**
 
-- [ ] Final pull. Follow the judge instructions on a clean site with no help
 - [ ] Record, edit, upload the video. Devpost text and screenshots
 - [ ] Both: final checks, then **submit on Monday**
 

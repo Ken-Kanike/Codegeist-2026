@@ -1,12 +1,10 @@
-# Testing instructions for judges (draft)
-
-Goes into the submission form. Junaid fills in the install link after the production release. Dhruv then follows it on his own site, with no help, before we submit.
+# Testing instructions for judges
 
 ## Path 1: in Jira only, about 2 minutes
 
 You need a Jira Cloud site where you are an admin.
 
-1. Install Airspace: _(install link, added on Sunday)_
+1. Install Airspace: _(install link follows with the production release)_
 2. Open any software space. Choose **Airspace** in the row of tabs, or under **More**.
 3. Press **Load sample data**. Two sample work items appear:
    - `SAMPLE-14` relies on the function `calculateRefund`.
@@ -41,9 +39,3 @@ You also need Claude Code or Codex, and two real work items on your site. We cal
 6. Ask: "Check the plan for ABC-2 again." The verdict is now **clear**.
 7. Optional, a harmless change: ask the agent to file the plan for ABC-2 in a new repository name, `demo/harmless`, after ABC-1 as in step 3. This time it changes the function to total(a: number, tax?: number): number. The verdict is **caution**, not hold, because old calls keep working.
 8. To clean up, open ABC-1 or ABC-2 in Jira, find the **Airspace** panel, and press **Withdraw plan**.
-
-## Still to confirm before submitting
-
-- [ ] The install link works on a site that never had the app
-- [ ] Both paths work with the production version
-- [ ] Path 2 works with Codex

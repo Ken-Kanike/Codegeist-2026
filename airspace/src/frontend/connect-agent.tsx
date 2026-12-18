@@ -34,7 +34,7 @@ export function ConnectAgent() {
           showLineNumbers={false}
           shouldWrapLongLines
         />
-        <Text>Cursor. Add this to <Code>.cursor/mcp.json</Code>:</Text>
+        <Text>Cursor (we have not tested this one). Add this to <Code>.cursor/mcp.json</Code>:</Text>
         <CodeBlock
           language="json"
           text={`{ "mcpServers": { "airspace": { "url": "${server}" } } }`}

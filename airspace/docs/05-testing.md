@@ -26,7 +26,19 @@ Also checked on December 17, outside `verify`: the manifest passes the Forge CLI
 
 On December 17 the app was also deployed to development and installed on a live site.
 
-Live checks and their results are in the [build plan](03-build-plan.md).
+### Checked on a live site
+
+On December 18, on a real Jira site with the development version:
+
+- Sample data, **Accept**, landing order and "What happened" show what the table below expects.
+- The three Rovo buttons open the agent, and it answers about the right repository.
+- **Withdraw plan** removes the plan.
+- Dark mode and a narrow window are readable. Every button can be reached with the keyboard.
+- The landing check refuses a broken promise, makes the other side wait, and lets kept promises land.
+- The pull request check fails on GitHub when a function is renamed without its callers, and names the callers.
+- Two and three real agents finished after a person accepted (`with-14` and `with-15` in the [results](trial-results.md)).
+
+Not checked live yet: rows 4 and 8 of the table, two different people, and the production version. Automatic tests cover rows 4 and 8.
 
 ## By hand, on a live site
 
@@ -51,8 +63,6 @@ Run before recording and again on a fresh site before submitting.
 ## Real agent trial
 
 This gives the video its honest number.
-
-Who runs what, and the checklist: [crew section of the master plan](../../PLAN.md#5-the-real-multi-agent-system).
 
 Run these in `airspace/`. The folder must be outside this repository and new for every run.
 

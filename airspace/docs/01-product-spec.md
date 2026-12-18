@@ -10,7 +10,7 @@ Teams run several AI agents at once. Each sees only its own task, and none atten
 
 The last kind is the most harmful. The agents touch different files, so nothing warns anyone, git included. Both finish, and the combined result is broken.
 
-Evidence is in [research/05](../../research/05-evidence-agent-collisions.md). Rivals are in [research/06](../../research/06-rivals-and-angle.md).
+Evidence: in the study [Passes Alone, Fails Together](https://arxiv.org/abs/2609.25396), 105 of 108 runs broke after a clean merge when an agent used a function that was being changed elsewhere. These tasks were built to test exactly this. Atlassian's own [guide](https://www.atlassian.com/software/jira/guides/agentic-engineering/multi-agent-orchestration-jira) warns that agents without a coordinator start colliding.
 
 ## Who it is for
 
@@ -31,7 +31,7 @@ Buyer: engineering or platform managers on Jira Cloud.
 5. Both finish. The landing check confirms PAY-12 delivered exactly what was agreed. PAY-14 lands after it.
 6. The merge is clean and the tests pass. The same two tasks without Airspace: clean merge, failing tests.
 
-Two different vendors' agents, coordinated through Jira, is the picture to remember.
+Any MCP client can play either part. Our own full runs used Claude Code on both sides.
 
 ## Core features (must ship)
 
@@ -53,8 +53,8 @@ Two different vendors' agents, coordinated through Jira, is the picture to remem
 
 ## Extra features
 
-1. **"Connect your agent" tab** on the Jira page, with setup text for Claude Code, Codex and Cursor. Built. Cursor is not tested.
-2. **Real agent trial**: the same two tasks with Claude Code and Codex, with and without Airspace, several runs each, results published in full. [Started](trial-results.md).
+1. **"Connect your agent" tab** on the Jira page, with setup text for Claude Code, Codex and Cursor. Built. Cursor is not tested, and the tab says so.
+2. **Real agent trial**: the same tasks with and without Airspace, several runs each, results published in full. [Done with Claude Code](trial-results.md). Not done with Codex.
 3. **CI check**: a GitHub Action that runs the scanner on a pull request and shows which code still relies on what changed. Built.
 4. **Python in the scanner.** Built.
 

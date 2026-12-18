@@ -4,7 +4,7 @@
 
 Before an AI agent starts a Jira work item, it tells Airspace what it will change and what it depends on. Airspace checks that against every other agent at work and answers: clear, caution or hold. If two agents clash, they agree on a way forward and both keep working.
 
-An Atlassian Forge app for Jira. Works with Claude Code, Codex, Cursor, Rovo and any other tool that speaks MCP, and with people too. Built for Codegeist 2026.
+An Atlassian Forge app for Jira. Works with Claude Code, Codex, Rovo and other tools that speak MCP, and with people too. Built for Codegeist 2026.
 
 ## The problem
 
@@ -32,6 +32,17 @@ npm run proof
 | With Airspace | pass | fails until PAY-12 lands | clean | **pass** |
 
 Both branches in this demo are written by hand. It shows how the failure happens, not how often.
+
+### With real AI agents
+
+Real Claude Code sessions got tasks that clash, each in its own copy of the code.
+
+| | Finished runs | Merged tests passed |
+|---|---|---|
+| Without Airspace | 7 | 0 |
+| With Airspace | 8 | 7 |
+
+The sample is small, and the tasks were designed to clash, so this is not a general rate. Runs that did not finish are not counted here. [Every run](docs/trial-results.md) is listed, also the failed and unfinished ones, with the reasons.
 
 ## How it works
 
@@ -70,10 +81,9 @@ It runs on your machine and needs no account. [How to use it](cli/README.md).
 |---|---|
 | [Product spec](docs/01-product-spec.md) | What we build and why |
 | [Architecture](docs/02-architecture.md) | How it works inside |
-| [Build plan](docs/03-build-plan.md) | Tasks, owners, dates, checks |
 | [Frontend guide](docs/04-frontend-guide.md) | Screens |
 | [Testing](docs/05-testing.md) | What is tested and how |
 | [Trial results](docs/trial-results.md) | Every run with real agents, good or bad |
-| [Video and submission](docs/06-video-and-submission.md) | Script, claims, Devpost |
+| [Instructions for judges](docs/07-judge-instructions.md) | Try it in Jira, with or without an AI agent |
 
 MIT licence.

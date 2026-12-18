@@ -5,7 +5,7 @@ Real AI agents, the same tasks, with and without Airspace. Made by `node demo/cr
 **Read this first.** The sample is small, and the tasks were designed to clash. This is not a general rate.
 
 - Without Airspace: 0 of 7 finished runs passed all tests after the merge. 1 more did not finish.
-- With Airspace: 5 of 6 finished runs passed all tests after the merge. 9 more did not finish.
+- With Airspace: 7 of 8 finished runs passed all tests after the merge. 7 more did not finish.
 
 | Run | Airspace | Agents | Start | Date | Passed alone | Merge | Merged tests |
 |---|---|---|---|---|---|---|---|
@@ -30,8 +30,8 @@ Real AI agents, the same tasks, with and without Airspace. Made by `node demo/cr
 | with-11 | With | Claude Code, Claude Code | change later | 2026-12-18 |  |  | not finished |
 | with-12 | With | Claude Code, Claude Code | change later | 2026-12-18 |  |  | not finished |
 | with-13 | With | Claude Code, Claude Code | change later | 2026-12-18 | 2 of 2 | clean | pass |
-| with-14 | With | Claude Code, Claude Code | change later | 2026-12-18 |  |  | not finished |
-| with-15 | With | Claude Code, Claude Code, Claude Code | change later | 2026-12-18 |  |  | not finished |
+| with-14 | With | Claude Code, Claude Code | change later | 2026-12-18 | 2 of 2 | clean | pass |
+| with-15 | With | Claude Code, Claude Code, Claude Code | change later | 2026-12-18 | 3 of 3 | clean | pass |
 
 **Notes**
 

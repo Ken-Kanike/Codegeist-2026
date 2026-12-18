@@ -88,7 +88,7 @@ A proposal closes by itself once the change has landed, or once only one side is
 
 ## Two agents at the same instant
 
-Each repository has one stored document with a revision number. A write succeeds only if the revision has not changed. If it has, we reload, judge again, and retry up to 6 times. So two agents cannot both be told "clear" for a clash. Tested with a stand-in for Forge storage; the live test is check 7 in the build plan.
+Each repository has one stored document with a revision number. A write succeeds only if the revision has not changed. If it has, we reload, judge again, and retry up to 6 times. So two agents cannot both be told "clear" for a clash. Tested with a stand-in for Forge storage, and live: two real sessions filed clashing plans within a second, and exactly one went on hold, in 4 of 4 tries.
 
 ## Security
 
