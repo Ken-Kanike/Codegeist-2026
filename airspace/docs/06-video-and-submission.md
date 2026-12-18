@@ -38,6 +38,17 @@ The words are in `video/script.json`. The pictures come from real material only:
 
 Rules: never stage a result, say when it is a replay, show no email address, token or private tab, and use only the claims below.
 
+## Links for Devpost
+
+| What | Link |
+|---|---|
+| Code | https://github.com/Ken-Kanike/Airspace |
+| Website | https://ken-kanike.github.io/Airspace/ (works once Pages is switched on) |
+| Testing instructions | https://github.com/Ken-Kanike/Airspace/blob/main/docs/07-judge-instructions.md |
+| App ID | `eb2f16bb-7b70-4ad4-8b74-440f247c69a1` |
+| Install link | Missing. Comes from the developer console after the production release |
+| Video | Missing. Comes from YouTube |
+
 ## Claims we may use
 
 Use these words or weaker ones. Nothing stronger.

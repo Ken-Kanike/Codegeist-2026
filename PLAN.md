@@ -182,6 +182,9 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Claude Code connected to Airspace
 - [x] GitHub repository, rules for both AIs, guide for Dhruv
 - [x] Dhruv invited
+- [x] Public repository filled, tests pass there on Linux
+- [ ] Website switched on: Settings > Pages > branch `gh-pages` in the public repository
+- [ ] Install link on the website, in the README and in the judge instructions, once sharing is on
 - [x] Dhruv's own site runs the app
 - [x] Dhruv's Codex connected to Airspace
 - [x] Age and country rules checked for both of us ([rules](https://codegeist2026.devpost.com/rules)). Confirmed by Junaid on December 18
