@@ -184,7 +184,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Dhruv invited
 - [x] Dhruv's own site runs the app
 - [x] Dhruv's Codex connected to Airspace
-- [ ] Age and country rules checked for both of us ([rules](https://codegeist2026.devpost.com/rules))
+- [x] Age and country rules checked for both of us ([rules](https://codegeist2026.devpost.com/rules)). Confirmed by Junaid on December 18
 
 ## 7. Product checklist
 
@@ -243,9 +243,8 @@ Changed on December 18: first all the code, then testing, then Dhruv's part.
 **Phase 3, Sunday and Monday: presentation (Dhruv)**
 
 - [ ] Final pull. Follow the judge instructions on a clean site with no help
-- [ ] Be the second person for two short checks, about 15 minutes ([steps](DHRUV.md#two-checks-that-need-you-as-the-second-person))
 - [ ] Record, edit, upload the video. Devpost text and screenshots
-- [ ] Both: age and country rules checked, final checks, then **submit on Monday**
+- [ ] Both: final checks, then **submit on Monday**
 
 **Tuesday, December 22:** spare day only. Closes 20:00 UTC.
 
@@ -272,7 +271,8 @@ Marketplace listing, code hosting, automatic merging, verdicts made by AI, block
 | No landing while a proposal on a relied-on contract is undecided | Junaid | Dec 18 | ✅ Built. Junaid can still reverse it |
 | Run OpenCode with its free model again | Junaid | Sat | Open |
 | Production release and sharing | Junaid | Sun | Open |
-| How judges and users get the code and the scanner | Junaid | Mon | Open |
+| How judges and users get the code and the scanner | Junaid | Dec 18 | ✅ A new public repository with only the `airspace` folder. Not created yet |
+| Two-person check without Dhruv, who is not available | Junaid | Dec 18 | ✅ Junaid does it with a second account |
 
 ## 11. How we know we succeeded
 

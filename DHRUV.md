@@ -6,7 +6,6 @@ Your screens are merged. Thank you, they are in the app.
 ## Your checklist
 
 - [ ] Final pull (below)
-- [ ] Two checks as the second person, about 15 minutes with Junaid
 - [ ] Follow the [judge instructions](airspace/docs/07-judge-instructions.md) on a clean site, with no help. Write down every place where you got stuck
 - [ ] Check the age and country rules for yourself ([rules](https://codegeist2026.devpost.com/rules))
 - [ ] Rehearse the [video script](airspace/docs/06-video-and-submission.md) once
@@ -43,6 +42,8 @@ You did this on December 18. If it asks again: `codex mcp login airspace`, choos
 If the site list is empty, the tools are off: Atlassian Administration > Apps > Sites > (site) > Connected apps > airspace > Details > Tools > **Enable tools**.
 
 ## Two checks that need you as the second person
+
+> Changed on December 18: Junaid does these with a second account. You do not need to do anything here.
 
 Do these with Junaid, on **his** site. They prove that Airspace knows who is who and hides what you may not see. Accept the invitation to his site first. You should be a normal user there, not an admin.
 
