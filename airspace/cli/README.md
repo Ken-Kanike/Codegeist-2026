@@ -3,6 +3,10 @@
 Reads your code on your own machine and names what other code depends on. It sends nothing anywhere.
 Reads TypeScript, JavaScript and Python. Needs Node.js 22.18 or later and git.
 
+```
+npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/airspace-scanner.tgz
+```
+
 | Command | Use |
 |---|---|
 | `airspace map <file...>` | Before planning: what these files export and rely on |
@@ -29,7 +33,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: OWNER/REPOSITORY/PATH-TO-THIS-FOLDER@main
+      - uses: Ken-Kanike/Airspace/cli@v1.0.0
 ```
 
 The report appears on the summary page of the run. It needs no key and does not contact Jira.

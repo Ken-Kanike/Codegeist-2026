@@ -73,7 +73,7 @@ Airspace                                            [ repository v ]
 3. **Readable names.** Show `calculateRefund` in bold with `src/refunds/calc.ts` smaller beneath, not `code:src/refunds/calc.ts#calculateRefund`. Put the helper in `shared.ts`. It must also handle `api:`, `table:` and `event:`.
 4. **Reasons in the table.** Under any plan on hold or caution, show the brief of its worst finding. Link the work item key to `/browse/KEY`, except for `SAMPLE-` keys. Sort hold first, then caution, clear, landed.
 5. **Empty, sample and error states.** Empty screen: one sentence on what Airspace does, the **Load sample data** button, and a link to the second tab. Mark sample data clearly with "Sample data". After accepting an agreement, show a short success message.
-6. **Connect your agent tab.** Three steps with `CodeBlock` snippets for Claude Code, Codex and Cursor. The text is in [Text for the "Connect your agent" tab](#text-for-the-connect-your-agent-tab).
+6. **Connect your agent tab.** Four steps with `CodeBlock` snippets for Claude Code, Codex and Cursor. The text is in [Text for the "Connect your agent" tab](#text-for-the-connect-your-agent-tab).
 7. **Refresh.** A Refresh button, plus automatic reload every 15 seconds while the page is open. Stop on unmount, and skip a reload while a button is working.
 
 ### Text for the "Connect your agent" tab
@@ -111,6 +111,16 @@ Add this to `CLAUDE.md` or `AGENTS.md` in your repository:
 ```
 Before you edit code for a Jira work item, file a plan with the Airspace file-plan tool: the files, the functions, APIs or tables you will change, and the ones you rely on. On hold, do not touch that code. Use propose-agreement and ask a person to accept it in Jira. Before merging, call finish-plan.
 ```
+
+**Step 4. Install the scanner**
+
+It reads your code on your own machine, so Airspace can compare the finished code with the plan. It needs Node.js 22.18 or later:
+
+```
+npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/airspace-scanner.tgz
+```
+
+The code of Airspace, help and the pull request check are on GitHub.
 
 State on December 17: the Claude Code command works on a live site, and one run with the step 3 text filed a plan without being told. On December 18 Codex connected and read plans. Cursor is not tested, so the tab says so.
 

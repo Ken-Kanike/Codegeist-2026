@@ -22,10 +22,14 @@ A **contract** is anything other code depends on:
 Tool names may appear with extra text around them, such as `file-plan_development` on a test site. They are the
 same tools. If you see no Airspace tools, tell the user and ask them to connect Airspace.
 
+The **scanner** is the command `airspace`. It reads code on this machine and sends nothing. If it is missing, ask the user
+before you install it: `npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/airspace-scanner.tgz`
+If the user names another way to start it, use that.
+
 ## 1. Before you edit
 
 1. Read the code you will touch. If the Airspace scanner is available, run
-   `node <airspace>/cli/airspace.mjs map <files you will edit or call>` to get exact contract names.
+   `airspace map <files you will edit or call>` to get exact contract names.
 2. If you are choosing between tasks, call `list-plans` and prefer work whose contracts nobody else is changing.
 3. Call `file-plan` with the files, the contracts you will **change**, and the contracts you will **rely on**.
    List what you rely on even when you do not change it. This is the part git cannot see.
@@ -53,7 +57,7 @@ updated lists first. Entries you already had keep their place in line.
 ## 4. Before you merge
 
 1. Call `check-plan`. If `landAfter` names work items, they must land before yours.
-2. Run `node <airspace>/cli/airspace.mjs diff --base <main branch>`.
+2. Run `airspace diff --base <main branch>`.
 3. Call `finish-plan` with the `changes` text it prints as `actualChanges`, and `scanned` set to true.
 4. If it does not land, fix each blocking item and call it again. Never edit the scanner output to make it pass.
    If it waits for a person to decide a proposed shape, tell the user and stop. Do not merge.
@@ -61,7 +65,7 @@ updated lists first. Entries you already had keep their place in line.
    in files that other work added. Run the tests, call `file-plan` again with every file you now change, then finish.
 
 If other finished branches wait to be merged too, commit your work and rehearse the merge first:
-`node <airspace>/cli/airspace.mjs rehearse --base <main branch> --branches <yours>,<others>`. It merges them in a throwaway
+`airspace rehearse --base <main branch> --branches <yours>,<others>`. It merges them in a throwaway
 copy and names what breaks only in the combination. Nothing real is merged.
 
 ## Rules

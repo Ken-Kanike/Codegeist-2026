@@ -8,6 +8,8 @@ An Atlassian Forge app for Jira. Works with Claude Code, Codex, Rovo and other t
 
 ![Airspace in Jira: one plan is on hold, with the reason](media/2-hold-in-jira.png)
 
+**[Website](https://ken-kanike.github.io/Airspace/)** · **[Try it in 2 minutes](docs/07-judge-instructions.md)** · **[Download the scanner](https://github.com/Ken-Kanike/Airspace/releases/latest)** · **[Privacy](https://ken-kanike.github.io/Airspace/privacy.html)**
+
 ## The problem
 
 Teams now run several AI agents at once. Each agent sees only its own task, so they collide in four ways:
@@ -68,8 +70,28 @@ The sample is small, and the tasks were designed to clash, so this is not a gene
 
 It runs on your machine and needs no account. [How to use it](cli/README.md).
 
+```
+npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/airspace-scanner.tgz
+```
+
 - `airspace check` is a pull request check: which code still relies on what changed.
 - `airspace rehearse` really merges branches in a throwaway copy and reports what breaks only in the combination.
+
+## Run your own copy
+
+You need Node.js 22.18 or later, the [Forge CLI](https://developer.atlassian.com/platform/forge/getting-started/) and a Jira Cloud site where you are an admin.
+
+```
+git clone https://github.com/Ken-Kanike/Airspace.git
+cd Airspace
+npm install
+npm run verify
+forge register
+forge deploy
+forge install
+```
+
+`forge register` gives your copy its own app ID in `manifest.yml`. Put that ID into the server address in `src/frontend/connect-agent.tsx` too. On Windows, run the `forge` commands in PowerShell.
 
 ## What it does not do
 

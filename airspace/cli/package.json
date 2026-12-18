@@ -1,8 +1,10 @@
 {
   "name": "airspace-scanner",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Names the functions, types and classes a branch changes and relies on, and rehearses merges. Runs on your machine.",
   "license": "MIT",
+  "homepage": "https://ken-kanike.github.io/Airspace/",
+  "repository": { "type": "git", "url": "git+https://github.com/Ken-Kanike/Airspace.git", "directory": "cli" },
   "type": "module",
   "engines": { "node": ">=22.18" },
   "bin": { "airspace": "airspace.mjs" },
