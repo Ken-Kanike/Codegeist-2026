@@ -1,5 +1,6 @@
 import React from 'react';
-import { Box, Button, ButtonGroup, Code, CodeBlock, Inline, SectionMessage, Stack, Text, xcss } from '@forge/react';
+import { Box, Button, ButtonGroup, CodeBlock, Inline, SectionMessage, Stack, Text, xcss } from '@forge/react';
+import { ContractName } from './contract-name';
 import type { Agreement } from '../core/types';
 import type { BoardView } from './shared';
 
@@ -25,7 +26,7 @@ export function AgreementCard({ agreement, plans, busy, onDecide }: AgreementCar
   return (
     <SectionMessage appearance="warning" title={`Agreement needed: ${agreement.parties.join(' and ')}`}>
       <Stack space="space.200">
-        <Text><Code>{agreement.contract}</Code></Text>
+        <ContractName contract={agreement.contract} />
         <Inline space="space.400" shouldWrap>
           <Stack space="space.050">
             <Text color="color.text.subtle" size="small">Changes</Text>

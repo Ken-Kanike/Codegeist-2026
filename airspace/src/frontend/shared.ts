@@ -1,6 +1,25 @@
 import { invoke } from '@forge/bridge';
 import type { Agreement, Assessment, Plan, Verdict } from '../core/types';
 
+export function contractLabel(contract: string) {
+  const separator = contract.indexOf(':');
+  const kind = contract.slice(0, separator);
+  const value = contract.slice(separator + 1);
+  if (separator > 0 && value) {
+    if (kind === 'code') {
+      const hash = value.lastIndexOf('#');
+      if (hash > 0 && hash < value.length - 1) {
+        const symbol = value.slice(hash + 1);
+        return { name: symbol === '*' ? 'All exports' : symbol, detail: value.slice(0, hash) };
+      }
+    }
+    if (kind === 'api') return { name: value, detail: 'API' };
+    if (kind === 'table') return { name: value, detail: 'Table' };
+    if (kind === 'event') return { name: value, detail: 'Event' };
+  }
+  return { name: contract, detail: '' };
+}
+
 export interface BoardView {
   repo: string;
   plans: (Plan & { verdict: Verdict })[];
