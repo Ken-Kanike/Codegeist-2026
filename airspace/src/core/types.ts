@@ -52,6 +52,21 @@ export interface Board {
   repo: string;
   plans: Plan[];
   agreements: Agreement[];
+  /** Only for display. Boards stored before December 18, 2026 have none. */
+  events?: TimelineEvent[];
+}
+
+/** One thing that happened. Holds no account id. */
+export interface TimelineEvent {
+  at: number;
+  type: 'filed' | 'proposed' | 'accepted' | 'rejected' | 'refused' | 'landed' | 'withdrawn';
+  workItem: string;
+  /** Other work items this event is about. */
+  others: string[];
+  contract?: string;
+  verdict?: Verdict;
+  /** Why a landing was refused. */
+  reason?: LandingItem['result'] | 'hold';
 }
 
 export type FindingType =

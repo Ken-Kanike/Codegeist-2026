@@ -4,7 +4,7 @@
  */
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
-export const site = { hidden: new Set<string>(), canEdit: true, broken: new Set<string>(), account: 'me' };
+export const site = { hidden: new Set<string>(), canEdit: true, broken: new Set<string>(), account: 'me', rovo: [] as { agentKey?: string; prompt?: string }[] };
 
 /** Answers the three Jira calls the app makes. */
 export const jira = {
@@ -52,6 +52,8 @@ export async function open(load: () => Promise<unknown>, workItem?: string) {
           doc = data.forgeDoc;
           frames.push({ text: textOf(tree(doc)), disabled: buttons().filter((b) => b.props.isDisabled).length });
         }
+        if (command === 'isRovoEnabled') return true;
+        if (command === 'openRovo') return void site.rovo.push(data);
         if (command === 'getContext') return { extension: { issue: { key: workItem } } };
         if (command === 'invoke') {
           await new Promise((r) => setTimeout(r, 5));

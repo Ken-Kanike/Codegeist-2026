@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Link, Stack, Text } from '@forge/react';
+import { Box, Inline, Link, Stack, Text } from '@forge/react';
+import { AskRovo } from './ask-rovo';
 import { BoardView, PlanView, call } from './shared';
 
 type Row = BoardView['plans'][number];
@@ -61,7 +62,7 @@ export function usePlanReasons(board?: BoardView) {
   return result && result.repo === board?.repo ? result.reasons : {};
 }
 
-export function WorkItemCell({ plan, reason }: { plan: Row; reason?: string }) {
+export function WorkItemCell({ repo, plan, reason }: { repo: string; plan: Row; reason?: string }) {
   const { workItem, summary } = plan;
   return (
     <Box paddingBlock="space.100">
@@ -74,6 +75,11 @@ export function WorkItemCell({ plan, reason }: { plan: Row; reason?: string }) {
         {summary && <Text>{summary}</Text>}
         {needsReason(plan) && (
           <Text size="small" color="color.text.subtle">{reason ?? 'Loading reason…'}</Text>
+        )}
+        {plan.status === 'active' && plan.verdict === 'hold' && (
+          <Inline>
+            <AskRovo prompt={`In the repository ${repo}, why is ${workItem} on hold, and what are the ways forward?`}>Ask Rovo why</AskRovo>
+          </Inline>
         )}
       </Stack>
     </Box>

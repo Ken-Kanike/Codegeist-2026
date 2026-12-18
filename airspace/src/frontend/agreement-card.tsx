@@ -1,8 +1,9 @@
 import React from 'react';
 import { Box, Button, CodeBlock, Inline, Lozenge, Stack, Text, xcss } from '@forge/react';
+import { AskRovo } from './ask-rovo';
 import { ContractName } from './contract-name';
 import type { Agreement } from '../core/types';
-import type { BoardView } from './shared';
+import { type BoardView, contractLabel } from './shared';
 
 const cardStyles = xcss({
   borderRadius: 'radius.medium',
@@ -13,13 +14,14 @@ const cardStyles = xcss({
 const shapeStyles = xcss({ flexGrow: 1, width: '19rem', maxWidth: '100%', borderRadius: 'radius.small' });
 
 interface AgreementCardProps {
+  repo: string;
   agreement: Agreement;
   plans: BoardView['plans'];
   busy: boolean;
   onDecide: (id: string, accept: boolean) => void;
 }
 
-export function AgreementCard({ agreement, plans, busy, onDecide }: AgreementCardProps) {
+export function AgreementCard({ repo, agreement, plans, busy, onDecide }: AgreementCardProps) {
   const language = /^code:.*\.[cm]?tsx?#/.test(agreement.contract) ? 'typescript' : 'text';
   const parties = plans.filter((p) => p.status === 'active' && agreement.parties.includes(p.workItem));
   const changers = parties.filter((p) => p.changes.some((c) => c.contract === agreement.contract));
@@ -74,7 +76,10 @@ export function AgreementCard({ agreement, plans, busy, onDecide }: AgreementCar
         {agreement.note && <Text color="color.text.subtle">{agreement.note}</Text>}
         <Inline spread="space-between" alignBlock="center" shouldWrap space="space.150">
           <Text>Accepting sets the new shape and rechecks the affected plans.</Text>
-          <Inline space="space.100">
+          <Inline space="space.100" shouldWrap>
+            <AskRovo prompt={`Help me decide on the open agreement for ${contractLabel(agreement.contract).name} in the repository ${repo}. What changes, which work is affected, and what happens if I accept or reject it?`}>
+              Help me decide
+            </AskRovo>
             <Button isDisabled={busy} onClick={() => onDecide(agreement.id, false)}>Reject</Button>
             <Button appearance="primary" isDisabled={busy} onClick={() => onDecide(agreement.id, true)}>Accept</Button>
           </Inline>

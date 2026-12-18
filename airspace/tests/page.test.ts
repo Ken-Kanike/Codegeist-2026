@@ -29,11 +29,27 @@ describe('the Airspace page', () => {
   it('shows the clash, the reason, the agreement and who waits for a person', async () => {
     await page.press('Load sample data');
     const text = page.text();
-    expect(text).toContain('Sample data | Load sample data | Refresh | 2 | In progress | 1 | On hold | 1 | Agreement needed');
+    expect(text).toContain('Sample data | Give me a summary | Load sample data | Refresh | 2 | In progress | 1 | On hold | 1 | Agreement needed');
     expect(text).toContain('SAMPLE-14 relies on this today.');
     expect(text).toContain('calculateRefund(order: Order, amount: number): number');
-    expect(text).toContain('Landing order | Step 1 | SAMPLE-14 | Step 2 | SAMPLE-12 | after SAMPLE-14');
+    expect(text).toContain('Landing order | Step 1 | SAMPLE-14 | Step 2 | SAMPLE-12 |  after SAMPLE-14');
     expect(text).toContain('Waiting for someone to press Accept or Reject: SAMPLE-14');
+  });
+
+  it('shows what happened, newest first', () => {
+    expect(page.text()).toContain('What happened');
+    const story = page.text().slice(page.text().indexOf('What happened'));
+    expect(story).toMatch(/Proposal \| SAMPLE-12 \|  proposed a new shape for calculateRefund.*Hold \| SAMPLE-12 \|  filed a plan\. It touches calculateRefund, and so does SAMPLE-14\..*Clear \| SAMPLE-14 \|  filed a plan\. Nothing in the way\./);
+  });
+
+  it('opens Rovo with our agent and a question that names the repository', async () => {
+    for (const label of ['Ask Rovo why', 'Help me decide', 'Give me a summary']) await page.press(label);
+    expect(site.rovo).toHaveLength(3);
+    for (const { agentKey, prompt } of site.rovo) {
+      expect(agentKey).toBe('airspace-controller');
+      expect(prompt).toContain('sample/payments');
+    }
+    expect(site.rovo[0]!.prompt).toContain('SAMPLE-12');
   });
 
   it('refreshes by itself without a flicker', async () => {
@@ -47,9 +63,10 @@ describe('the Airspace page', () => {
     await page.press('Accept');
     expect(page.text()).toContain('Agreement accepted.');
     expect(page.text()).toContain('2 | In progress | 0 | On hold | 0 | Agreements needed');
-    expect(page.text()).toContain('Step 1 | SAMPLE-12 | Step 2 | SAMPLE-14 | after SAMPLE-12');
+    expect(page.text()).toContain('Step 1 | SAMPLE-12 | Step 2 | SAMPLE-14 |  after SAMPLE-12');
     await refresh();
     expect(page.text()).toContain('Agreement accepted.');
+    expect(page.text()).toContain('may go ahead: a person accepted the new shape of calculateRefund.');
   });
 
   it('keeps the board and says so when a refresh fails, then recovers', async () => {

@@ -1,5 +1,6 @@
 import api, { route } from '@forge/api';
 import { cleanText } from './core/contracts';
+import { namedWorkItems } from './core/timeline';
 import { AirspaceError, Board } from './core/types';
 
 /** Every call runs as the signed-in user, so Jira's own permissions decide what they can see. */
@@ -22,9 +23,9 @@ export async function canEdit(workItem: string): Promise<boolean> {
   return (await response.json()).permissions?.EDIT_ISSUES?.havePermission === true;
 }
 
-/** Returns the keys on the board that this user may NOT see. */
+/** Returns the keys on the board that this user may NOT see, also those of work that is no longer active. */
 export async function hiddenKeys(board: Board): Promise<Set<string>> {
-  const keys = board.plans.filter((p) => !p.sample).map((p) => p.workItem);
+  const keys = namedWorkItems(board);
   if (keys.length === 0) return new Set();
   const hidden = new Set(keys);
   for (let i = 0; i < keys.length; i += 100) {

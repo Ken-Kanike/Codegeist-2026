@@ -20,12 +20,14 @@ import ForgeReconciler, {
   Text,
   xcss,
 } from '@forge/react';
+import { AskRovo } from './ask-rovo';
 import { ConnectAgent } from './connect-agent';
 import { ContractList } from './contract-name';
 import { BoardView, call } from './shared';
 import { VerdictBadge } from './verdict-badge';
 import { AgreementCard } from './agreement-card';
 import { LandingOrderView } from './landing-order';
+import { Timeline } from './timeline';
 
 const summaryCardStyles = xcss({
   flexGrow: 1,
@@ -164,6 +166,11 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
             {sample && <Lozenge appearance="inprogress">Sample data</Lozenge>}
           </Inline>
           <Inline space="space.100" shouldWrap>
+            {!empty && repo && (
+              <AskRovo prompt={`Give me a short summary of the repository ${repo}: who is working on what, what is blocked and why, and what should land next.`}>
+                Give me a summary
+              </AskRovo>
+            )}
             {!empty && sampleButton}
             <Button iconBefore="refresh" isDisabled={busy} onClick={() => void loadBoard(repo)}>Refresh</Button>
           </Inline>
@@ -199,14 +206,14 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
               paddingBlock="space.150" paddingInline="space.200" xcss={summaryCardStyles}>
               <Inline space="space.150" alignBlock="center">
                 <Heading as="div" size="large">{String(count)}</Heading>
-                <Text weight="medium">{label}</Text>
+                <Box><Text weight="medium">{label}</Text></Box>
               </Inline>
             </Box>
           ))}
         </Inline>
       )}
       {proposed.map((a) => (
-        <AgreementCard key={a.id} agreement={a} plans={board?.plans ?? []} busy={busy} onDecide={(id, accept) => void decide(id, accept)} />
+        <AgreementCard key={a.id} repo={board?.repo ?? ''} agreement={a} plans={board?.plans ?? []} busy={busy} onDecide={(id, accept) => void decide(id, accept)} />
       ))}
       {board && !empty && <LandingOrderView order={board.landingOrder} />}
       {board && !empty && (
@@ -219,7 +226,7 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
             rows={sortedPlans(board).map((p) => ({
               key: p.workItem,
               cells: [
-                { key: 'item', content: <WorkItemCell plan={p} reason={reasons[reasonKey(p)]} /> },
+                { key: 'item', content: <WorkItemCell repo={board.repo} plan={p} reason={reasons[reasonKey(p)]} /> },
                 {
                   key: 'verdict',
                   content: <VerdictBadge verdict={p.status === 'landed' ? 'landed' : p.verdict} />,
@@ -232,6 +239,7 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
           {board.hiddenPlans > 0 && <Text>{`${board.hiddenPlans} more you do not have permission to see.`}</Text>}
         </Stack>
       )}
+      {board && !empty && <Timeline events={board.timeline} />}
     </Stack>
   );
 };

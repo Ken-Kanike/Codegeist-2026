@@ -1,6 +1,6 @@
 import { invoke } from '@forge/bridge';
 import type { LandingOrder } from '../core/order';
-import type { Agreement, Assessment, Plan, Verdict } from '../core/types';
+import type { Agreement, Assessment, Plan, TimelineEvent, Verdict } from '../core/types';
 
 export function contractLabel(contract: string) {
   const separator = contract.indexOf(':');
@@ -27,6 +27,7 @@ export interface BoardView {
   hiddenPlans: number;
   agreements: Agreement[];
   landingOrder: LandingOrder;
+  timeline: TimelineEvent[];
 }
 
 export interface PlanView extends Assessment {

@@ -1,6 +1,7 @@
 import Resolver from '@forge/resolver';
 import { AirspaceError } from './core/types';
 import { proposeAgreement, prune } from './core/engine';
+import { record } from './core/timeline';
 import * as jira from './jira';
 import { SAMPLE_REPO, withSamplePlans } from './sample';
 import { createService } from './service';
@@ -44,7 +45,7 @@ const screen = (name: string, run: (payload: Payload, accountId: string) => Prom
   resolver.define(name, ({ payload, context }) => tool(run)(payload ?? {}, context as Context));
 
 screen('listRepos', async () => forgeStore.list());
-screen('getBoard', (p) => service.listPlans(p));
+screen('getBoard', (p) => service.board(p));
 screen('getPlan', (p) => service.checkPlan(p));
 screen('decideAgreement', (p, who) => service.decide(p, who));
 screen('withdrawPlan', (p) => service.withdraw(p));
@@ -64,9 +65,10 @@ screen('loadSample', async (_p, who) => {
       },
       now,
     );
-    return { board: next, result: null };
+    const named = { workItem: 'SAMPLE-12', others: ['SAMPLE-14'], contract: 'code:src/refunds/calc.ts#calculateRefund' };
+    return { board: record(next, { at: now, type: 'proposed', ...named }), result: null };
   });
-  return service.listPlans({ repo: SAMPLE_REPO });
+  return service.board({ repo: SAMPLE_REPO });
 });
 
 export const resolve = resolver.getDefinitions();

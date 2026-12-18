@@ -1,5 +1,6 @@
 import { filePlan } from './core/engine';
 import { parseChanges, parseReliesOn } from './core/contracts';
+import { recordFiled } from './core/timeline';
 import { Board } from './core/types';
 
 /** Labelled sample data, so the app can be tried without an AI tool or a repository. */
@@ -8,8 +9,8 @@ export const SAMPLE_REPO = 'sample/payments';
 const REFUND = 'code:src/refunds/calc.ts#calculateRefund';
 
 export function withSamplePlans(board: Board, accountId: string, now: number): Board {
-  const first = filePlan(
-    { ...board, plans: board.plans.filter((p) => !p.sample), agreements: [] },
+  const report = filePlan(
+    { ...board, events: [], plans: board.plans.filter((p) => !p.sample), agreements: [] },
     {
       workItem: 'SAMPLE-14',
       summary: 'Monthly refund report',
@@ -20,9 +21,9 @@ export function withSamplePlans(board: Board, accountId: string, now: number): B
       sample: true,
     },
     now - 60_000,
-  ).board;
-  return filePlan(
-    first,
+  );
+  const change = filePlan(
+    recordFiled(report.board, report.plan, now - 60_000),
     {
       workItem: 'SAMPLE-12',
       summary: 'Add partial refunds',
@@ -36,5 +37,6 @@ export function withSamplePlans(board: Board, accountId: string, now: number): B
       sample: true,
     },
     now,
-  ).board;
+  );
+  return recordFiled(change.board, change.plan, now);
 }

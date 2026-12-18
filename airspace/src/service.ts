@@ -1,7 +1,8 @@
 import { LIMITS, cleanText, normalizeContract, normalizeRepo, normalizeWorkItem, parseChanges, parseFiles, parseReliesOn } from './core/contracts';
 import { assess, decideAgreement, filePlan, finishPlan, getPlan, proposeAgreement, prune, withdrawPlan } from './core/engine';
 import { LandingOrder, landingOrder } from './core/order';
-import { Agreement, AirspaceError, Assessment, Board, LandingReport, Plan } from './core/types';
+import { record, recordFiled, recordFinish } from './core/timeline';
+import { Agreement, AirspaceError, Assessment, Board, LandingReport, Plan, TimelineEvent } from './core/types';
 import type { BoardStore } from './store';
 
 /** What the service needs from Jira. Tests pass a fake. */
@@ -63,7 +64,8 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
       const summary = await jira.getSummary(workItem);
       const { board, plan } = await store.update(repo, (current) => {
         const filed = filePlan(current, { ...draft, summary }, now);
-        return { board: filed.board, result: filed };
+        const next = recordFiled(filed.board, filed.plan, now);
+        return { board: next, result: { board: next, plan: filed.plan } };
       });
       return reply(board, plan);
     },
@@ -89,7 +91,15 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
         circular: order.circular,
         undecided: order.undecided.filter((key) => !hidden.has(key)),
       };
-      return jira.redact({ repo: board.repo, plans, hiddenPlans: hidden.size, agreements: board.agreements.map(publicAgreement), landingOrder: visible }, hidden);
+      return jira.redact({ repo: board.repo, plans, hiddenPlans: board.plans.length - plans.length, agreements: board.agreements.map(publicAgreement), landingOrder: visible }, hidden);
+    },
+
+    /** For the Jira page: the same, plus what happened. Agents do not need the history, so they do not pay for it. */
+    async board(input: Input) {
+      const view = await this.listPlans(input);
+      const stored = await store.read(normalizeRepo(input.repo));
+      const hidden = await jira.hiddenKeys(stored);
+      return { ...view, timeline: jira.redact((stored.events ?? []).filter((e) => !hidden.has(e.workItem)), hidden) };
     },
 
     async proposeAgreement(input: Input, accountId: string) {
@@ -108,7 +118,9 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
           },
           now,
         );
-        return { board: proposed.board, result: proposed };
+        const { contract, parties } = proposed.agreement;
+        const next = record(proposed.board, { at: now, type: 'proposed', workItem, contract, others: parties.filter((key) => key !== workItem) });
+        return { board: next, result: { ...proposed, board: next } };
       });
       return jira.redact(
         {
@@ -129,7 +141,8 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
           { workItem, ownerId: accountId, ...(sentScan ? { actual: parseChanges(input.actualChanges, now) } : {}) },
           now,
         );
-        return { board: finished.board, result: finished };
+        const next = recordFinish(finished.board, workItem, finished.report, now);
+        return { board: next, result: { ...finished, board: next } };
       });
       const blockedBy = (...kinds: string[]) => report.items.some((i) => i.blocking && kinds.includes(i.result));
       const next = !report.landed
@@ -153,7 +166,10 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
       const plan = (await store.read(repo)).plans.find((p) => p.workItem === workItem);
       // Asked first, so the answer never tells a stranger whether a plan exists.
       if (!plan?.sample && !(await jira.canEdit(workItem))) throw new AirspaceError(`You need edit permission on ${workItem} to withdraw its plan.`);
-      return store.update(repo, (current) => ({ board: withdrawPlan(current, workItem, clock()), result: { withdrawn: workItem } }));
+      return store.update(repo, (current) => {
+        const now = clock();
+        return { board: record(withdrawPlan(current, workItem, now), { at: now, type: 'withdrawn', workItem, others: [] }), result: { withdrawn: workItem } };
+      });
     },
 
     /** Only the Jira screens call this. It is deliberately not an MCP tool. */
@@ -167,8 +183,11 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
       const allowed = real.length === 0 || (await Promise.all(real.map((key) => jira.canEdit(key)))).some(Boolean);
       if (!allowed) throw new AirspaceError('You need edit permission on one of the work items to decide this.');
       return store.update(repo, (current) => {
-        const decided = decideAgreement(current, { id, accept: input.accept === true, decidedBy: accountId }, clock());
-        return { board: decided.board, result: publicAgreement(decided.agreement) };
+        const now = clock();
+        const { board, agreement } = decideAgreement(current, { id, accept: input.accept === true, decidedBy: accountId }, now);
+        const { contract, proposedBy, parties } = agreement;
+        const event: TimelineEvent = { at: now, type: agreement.status === 'accepted' ? 'accepted' : 'rejected', workItem: proposedBy, contract, others: parties.filter((key) => key !== proposedBy) };
+        return { board: record(board, event), result: publicAgreement(agreement) };
       });
     },
   };
