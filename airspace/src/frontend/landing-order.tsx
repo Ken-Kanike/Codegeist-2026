@@ -13,7 +13,7 @@ export function LandingOrderView({ order }: { order: LandingOrder }) {
         <Inline key={step} space="space.100" alignBlock="center" shouldWrap>
           <Lozenge>{`Step ${step}`}</Lozenge>
           {order.steps.filter((s) => s.step === step).map((s) => (
-            <Inline key={s.workItem} space="space.050">
+            <Inline key={s.workItem} space="space.050" alignBlock="center">
               <Text weight="semibold">{s.workItem}</Text>
               {s.after.length > 0 && <Text color="color.text.subtle">{`after ${s.after.join(', ')}`}</Text>}
             </Inline>
