@@ -1,33 +1,43 @@
 /**
  * The crew: real AI agents, each with its own task, its own copy of the code and no view of the others.
  *
- *   node demo/crew.mjs start <folder> --with       both agents can use Airspace
- *   node demo/crew.mjs start <folder> --without    the same tasks, no Airspace
- *   node demo/crew.mjs finish <folder>             after a person has decided: continue, merge, test
+ *   node demo/crew.mjs run <folder> --with        the whole story: start, wait for you, continue, merge, test
+ *   node demo/crew.mjs run <folder> --without     the same tasks, no Airspace
+ *   node demo/crew.mjs start | finish <folder>    the same in two steps, when you cannot keep a terminal open
+ *   node demo/crew.mjs summary <folder of runs>   one table of every run, good or bad
+ *
+ *   --agents claude,opencode,codex                who does the tasks. Two or three names. Default: claude,claude
  *
  * Use a new folder outside this repository for every run. Inside it, agents would read our project rules.
  * The result is whatever happens. It is saved in <folder>/result.json, good or bad.
  */
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { createInterface } from 'node:readline/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rehearse } from '../cli/rehearse.mjs';
+import { agents } from './agents.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.join(here, '..');
-const MCP_URL = 'https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1';
-const MODEL = process.env.CREW_MODEL ?? 'sonnet';
-const MAX_ROUNDS = 3;
+const MAX_ROUNDS = 4;
+const TIME_LIMIT = 15 * 60_000;
 
 // Work item keys must exist on the Jira site you are signed in to.
-const WORKERS = [
+const TASKS = [
   {
     key: process.env.CREW_REPORT_KEY ?? 'PLAT-1',
     task: 'Add `totalRefunded(requests)` in `src/reports/refunds.ts`. It must add up refunds using `calculateRefund`. Add a test.',
   },
   {
     key: process.env.CREW_REFUND_KEY ?? 'PLAT-2',
+    changesShared: true,
     task: 'Support partial refunds. `calculateRefund` must take an options object with amount and reason, and reject an empty reason. Update its tests.',
+  },
+  {
+    key: process.env.CREW_RECEIPT_KEY ?? 'PLAT-3',
+    task: 'Add `refundReceipt(order, request)` in `src/receipts/receipt.ts`. It returns one line of text with the order id and the refunded amount, worked out with `calculateRefund`. Add a test.',
   },
 ];
 
@@ -35,156 +45,287 @@ const git = (dir, ...args) =>
   execFileSync('git', ['-c', 'user.name=Crew', '-c', 'user.email=crew@example.invalid', '-c', 'core.autocrlf=false', '-c', 'core.safecrlf=false', '-c', 'commit.gpgsign=false', ...args], {
     cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
   });
-const testsPass = (dir) => spawnSync(process.execPath, ['--test', 'tests/*.test.ts'], { cwd: dir, encoding: 'utf8' }).status === 0;
+// NODE_TEST_CONTEXT would make a nested run report to its parent instead of failing.
+const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'NODE_TEST_CONTEXT'));
+const testsPass = (dir) => spawnSync(process.execPath, ['--test', 'tests/*.test.ts'], { cwd: dir, env: cleanEnv, encoding: 'utf8' }).status === 0;
+const mainOf = (run) => path.join(run, 'main');
 const treeOf = (run, worker) => path.join(run, worker.key);
 const save = (run, name, value) => writeFileSync(path.join(run, name), JSON.stringify(value, null, 2));
-const load = (run) => JSON.parse(readFileSync(path.join(run, 'state.json'), 'utf8'));
+const load = (run, name) => JSON.parse(readFileSync(path.join(run, name), 'utf8'));
 
-/** Runs one headless Claude Code session to its end and reads what it did with Airspace from its own log. */
+/** Runs one agent to its end, without a person, and reads what it did from its own log. */
 function work(run, state, worker, prompt, round) {
-  const servers = state.airspace ? { airspace: { type: 'http', url: MCP_URL } } : {};
-  const tests = ['npm test', 'npm test *', 'node --test *', 'git status *', 'git diff *', 'git log *'];
-  const allowed = [
-    'Read', 'Edit', 'Write', 'Glob', 'Grep',
-    ...tests.flatMap((c) => [`Bash(${c})`, `PowerShell(${c})`]),
-    ...(state.airspace ? ['mcp__airspace', 'Skill', 'Bash(node ../airspace.mjs *)', 'PowerShell(node ../airspace.mjs *)'] : []),
-  ];
-  const args = [
-    '-p', '--model', MODEL, '--output-format', 'stream-json', '--verbose',
-    '--setting-sources', 'project', '--strict-mcp-config', '--mcp-config', JSON.stringify({ mcpServers: servers }),
-    '--permission-prompts', 'none', '--allowedTools', allowed.join(','),
-    ...(state.sessions[worker.key] ? ['--resume', state.sessions[worker.key]] : []),
-  ];
+  const agent = agents[worker.agent];
+  const model = process.env[`CREW_${worker.agent.toUpperCase()}_MODEL`];
+  const { bin, args, env } = agent.command({ airspace: state.airspace, session: state.sessions[worker.key], model });
+  // Tests put a stand-in here, so that checking this script costs nothing.
+  const fake = process.env.CREW_FAKE_AGENT;
+  // On Windows these tools are .cmd files, which only start through a shell. So nothing unusual may be in there.
+  const shell = !fake && agent.shell && process.platform === 'win32';
+  if (shell && args.some((a) => !/^[\w./:@=-]+$/.test(a))) throw new Error(`Unexpected character in the ${bin} command.`);
   return new Promise((resolve, reject) => {
     const started = Date.now();
-    const child = spawn('claude', args, { cwd: treeOf(run, worker), stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(fake ? process.execPath : bin, fake ? [fake, ...args] : args, {
+      // Some tools trust PWD more than their real folder. It must never point at the place this script was started from.
+      cwd: treeOf(run, worker), env: { ...cleanEnv, ...env, PWD: treeOf(run, worker), OLDPWD: undefined, INIT_CWD: undefined }, shell, timeout: TIME_LIMIT, stdio: ['pipe', 'pipe', 'pipe'],
+    });
     let out = '';
     let err = '';
     child.stdout.on('data', (d) => (out += d));
     child.stderr.on('data', (d) => (err += d));
+    child.stdin.on('error', () => {}); // The agent may stop before it reads everything. Its exit is reported below.
     child.on('error', reject);
     child.on('close', () => {
       writeFileSync(path.join(run, `${worker.key}-round${round}.jsonl`), out);
-      const events = out.split('\n').filter(Boolean).map((line) => JSON.parse(line));
-      const end = events.findLast((e) => e.type === 'result');
-      if (!end) return reject(new Error(`${worker.key} ended without a result. ${err.slice(0, 300)}`));
-      state.sessions[worker.key] = end.session_id;
-      const calls = airspaceCalls(events);
-      resolve({
-        worker: worker.key, round, seconds: Math.round((Date.now() - started) / 1000), models: Object.keys(end.modelUsage ?? {}),
-        ok: !end.is_error, airspace: calls, denied: (end.permission_denials ?? []).map((d) => d.tool_input?.command ?? d.tool_name), said: end.result,
-      });
+      const done = agent.read(out.split('\n').flatMap((line) => { try { return [JSON.parse(line)]; } catch { return []; } }));
+      const seconds = Math.round((Date.now() - started) / 1000);
+      if (!done) {
+        return resolve({ worker: worker.key, agent: worker.agent, round, seconds, models: [], ok: false, airspace: [], denied: [], said: `Ended without a result. ${err.slice(0, 300)}` });
+      }
+      state.sessions[worker.key] = done.session;
+      const { session: _, paths, ...rest } = done;
+      rest.leftFolder = paths.filter((p) => !isInside(treeOf(run, worker), p));
+      resolve({ worker: worker.key, agent: worker.agent, round, seconds, ...rest });
     });
     child.stdin.end(prompt);
   });
 }
 
-function airspaceCalls(events) {
-  const blocks = events.flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content : []));
-  const results = new Map(blocks.filter((b) => b.type === 'tool_result').map((b) => [b.tool_use_id, b.content]));
-  return blocks.filter((b) => b.type === 'tool_use' && b.name.startsWith('mcp__airspace__')).map((b) => {
-    const content = results.get(b.id);
-    const text = Array.isArray(content) ? content.map((c) => c.text ?? '').join('') : String(content ?? '');
-    let reply;
-    try { reply = JSON.parse(text); } catch { reply = { error: text.slice(0, 300) }; }
-    const tool = b.name.replace('mcp__airspace__', '').replace(/_\w+$/, '');
-    return { tool, verdict: reply.verdict ?? reply.assessment?.verdict, landed: reply.landed, verified: reply.verified, items: reply.items, error: reply.error };
-  });
+/** True for paths in the agent's own folder. "/c/Users" is how Git Bash writes "C:\\Users". */
+function isInside(folder, named) {
+  const full = path.resolve(folder, process.platform === 'win32' ? named.replace(/^\/([a-z])\//, '$1:/') : named);
+  const step = path.relative(folder, full);
+  return !step.startsWith('..') && !path.isAbsolute(step);
+}
+
+/** Stops the whole run when an agent left its own folder. Nothing is merged and nobody continues. */
+function stopIfOutside(run, state, rounds) {
+  const left = rounds.filter((r) => r.leftFolder?.length);
+  if (!left.length) return;
+  save(run, 'state.json', state);
+  writeFileSync(path.join(run, 'note.txt'), `Stopped, because ${left.map((r) => r.worker).join(', ')} went outside its own folder.`);
+  throw new Error(`STOPPED. ${left.map((r) => `${r.worker} went outside its own folder: ${r.leftFolder.slice(0, 5).join(', ')}`).join('; ')}`);
 }
 
 const hasLanded = (state, worker) => state.rounds.some((r) => r.worker === worker.key && r.airspace.some((c) => c.landed === true));
 
-function setUp(run, airspace) {
+function setUp(run, airspace, names) {
   if (existsSync(run)) throw new Error(`${run} already exists. Use a new folder for every run.`);
   if (!path.relative(path.join(app, '..'), run).startsWith('..')) throw new Error('Use a folder outside this repository.');
-  const main = path.join(run, 'main');
+  const workers = names.map((agent, i) => ({ ...TASKS[i], agent }));
+  const main = mainOf(run);
   mkdirSync(main, { recursive: true });
   cpSync(path.join(here, 'base'), main, { recursive: true });
   git(main, 'init', '-q', '-b', 'main');
   // Instructions for the agents are not part of the project, so they stay out of every commit.
-  writeFileSync(path.join(main, '.git', 'info', 'exclude'), '.claude/\nCLAUDE.md\n');
+  writeFileSync(path.join(main, '.git', 'info', 'exclude'), '.claude/\n.agents/\nCLAUDE.md\nAGENTS.md\n');
   git(main, 'add', '-A');
   git(main, 'commit', '-qm', 'base');
-  for (const worker of WORKERS) {
+  for (const worker of workers) {
     const tree = treeOf(run, worker);
     git(main, 'worktree', 'add', '-q', '-b', worker.key, tree);
     if (!airspace) continue;
-    cpSync(path.join(app, 'skills'), path.join(tree, '.claude', 'skills'), { recursive: true });
-    writeFileSync(path.join(tree, 'CLAUDE.md'), [
+    for (const dir of ['.claude', '.agents']) cpSync(path.join(app, 'skills'), path.join(tree, dir, 'skills'), { recursive: true });
+    const rules = [
       'Other agents work in this repository at the same time. Follow the skill `avoid-broken-contracts` for every coding task.',
+      'If you cannot load skills, read `.agents/skills/avoid-broken-contracts/SKILL.md`.',
       `- Repository name for Airspace: \`crew/${path.basename(run)}\``,
       '- Airspace scanner: `node ../airspace.mjs`. The main branch is `main`.',
       '- On hold: propose an agreement, then stop and report. A person will tell you when it is decided.', '',
-    ].join('\n'));
+    ].join('\n');
+    for (const file of ['CLAUDE.md', 'AGENTS.md']) writeFileSync(path.join(tree, file), rules);
   }
   if (airspace) writeFileSync(path.join(run, 'airspace.mjs'), `import ${JSON.stringify(pathToFileURL(path.join(app, 'cli', 'airspace.mjs')).href)};\n`);
+  return workers;
 }
 
-async function start(run, airspace) {
-  setUp(run, airspace);
-  const state = { airspace, repo: `crew/${path.basename(run)}`, model: MODEL, startedAt: new Date().toISOString(), sessions: {}, rounds: [] };
-  const prompt = (w) => `Jira work item ${w.key}: ${w.task}\n\nWork only in this folder. Run the tests with \`npm test\`. Do not commit.`;
-  state.rounds.push(...(await Promise.all(WORKERS.map((w) => work(run, state, w, prompt(w), 1)))));
+async function start(run, airspace, names) {
+  const workers = setUp(run, airspace, names);
+  const state = { airspace, repo: `crew/${path.basename(run)}`, workers, startedAt: new Date().toISOString(), sessions: {}, rounds: [], merges: [] };
   save(run, 'state.json', state);
-  report(state);
-  if (!airspace) return merge(run, state);
-  console.log(`\nOpen the Airspace page in Jira, choose ${state.repo} and decide any open agreement. Then run: finish`);
+  console.log(`${workers.map((w) => `${w.key}: ${agents[w.agent].name}`).join(', ')}. Working at the same time...`);
+  const prompt = (w) => `Jira work item ${w.key}: ${w.task}\n\nWork only in this folder. Run the tests with \`npm test\`. Do not commit.`;
+  state.rounds.push(...(await Promise.all(workers.map((w) => work(run, state, w, prompt(w), 1)))));
+  report(state.rounds);
+  stopIfOutside(run, state, state.rounds);
+  // With Airspace, only work that passed the landing check is merged. Without it, everything is, as usual.
+  for (const worker of inOrder(workers)) if (!airspace || hasLanded(state, worker)) merge(run, state, worker);
+  save(run, 'state.json', state);
+  return state;
 }
 
-async function finish(run) {
-  const state = load(run);
-  if (existsSync(path.join(run, 'result.json'))) throw new Error('This run is already finished.');
-  for (let round = 2; state.airspace && round < 2 + MAX_ROUNDS; round++) {
-    // One at a time, because the work that waits can only land after the other side.
-    for (const worker of [...WORKERS].reverse()) {
-      if (hasLanded(state, worker)) continue;
-      state.rounds.push(await work(run, state, worker, 'Open agreements have been decided in Jira, or other work has moved on. Check your plan and finish the work item.', round));
+/** The task that changes shared code goes first, because the others may have to wait for it. */
+const inOrder = (workers) => [...workers].sort((a, b) => Number(b.changesShared ?? false) - Number(a.changesShared ?? false));
+
+function commit(tree, message) {
+  git(tree, 'add', '-A');
+  if (git(tree, 'status', '--porcelain').trim()) git(tree, 'commit', '-qm', message);
+}
+
+function tryMerge(dir, branch) {
+  try {
+    git(dir, 'merge', '-q', '--no-edit', branch);
+    return true;
+  } catch {
+    git(dir, 'merge', '--abort');
+    return false;
+  }
+}
+
+function merge(run, state, worker) {
+  if (state.merges.some((m) => m.worker === worker.key)) return;
+  const tree = treeOf(run, worker);
+  const testsAlone = testsPass(tree);
+  commit(tree, worker.key);
+  // An agent that changed nothing did not do its task, whatever it said.
+  const worked = git(tree, 'diff', '--name-only', git(tree, 'merge-base', 'main', 'HEAD').trim(), 'HEAD').trim() !== '';
+  state.merges.push({ worker: worker.key, worked, testsAlone, clean: tryMerge(mainOf(run), worker.key) });
+}
+
+async function proceed(run, state, decide) {
+  for (let round = Math.max(...state.rounds.map((r) => r.round)) + 1; round <= MAX_ROUNDS; round++) {
+    const waiting = state.workers.filter((w) => !hasLanded(state, w));
+    if (!waiting.length) break;
+    if (!(await decide(round))) return false;
+    for (const worker of inOrder(waiting)) {
+      const tree = treeOf(run, worker);
+      commit(tree, `${worker.key} in progress`);
+      const updated = tryMerge(tree, 'main');
+      const prompt = [
+        'Open agreements have been decided in Jira, or other work has moved on.',
+        updated ? 'Your branch now contains everything that has landed on main.' : 'Your branch could not be updated from main because of a conflict.',
+        'Check your plan with Airspace and finish the work item.',
+      ].join(' ');
+      const result = await work(run, state, worker, prompt, round);
+      state.rounds.push(result);
+      report([result]);
+      stopIfOutside(run, state, [result]);
+      if (hasLanded(state, worker)) merge(run, state, worker);
       save(run, 'state.json', state);
     }
   }
-  report(state);
-  merge(run, state);
+  return true;
 }
 
-function merge(run, state) {
-  const main = path.join(run, 'main');
-  const alone = {};
-  for (const worker of WORKERS) {
-    const tree = treeOf(run, worker);
-    alone[worker.key] = testsPass(tree);
-    git(tree, 'add', '-A');
-    if (git(tree, 'status', '--porcelain').trim()) git(tree, 'commit', '-qm', worker.key);
-  }
-  let clean = true;
-  try {
-    for (const worker of WORKERS) git(main, 'merge', '-q', '--no-edit', worker.key);
-  } catch {
-    clean = false;
-  }
+function conclude(run, state) {
+  const main = mainOf(run);
+  const landed = state.airspace ? Object.fromEntries(state.workers.map((w) => [w.key, hasLanded(state, w)])) : undefined;
+  const finished = state.rounds.every((r) => r.ok || state.airspace) && state.merges.length === state.workers.length && state.merges.every((m) => m.worked);
+  const mergeClean = state.merges.every((m) => m.clean);
   const result = {
-    airspace: state.airspace, model: state.model, startedAt: state.startedAt, testsAlone: alone, mergeClean: clean,
-    mergedTestsPass: clean && testsPass(main),
-    landed: state.airspace ? Object.fromEntries(WORKERS.map((w) => [w.key, hasLanded(state, w)])) : undefined,
+    airspace: state.airspace, agents: state.workers.map((w) => w.agent), startedAt: state.startedAt, finished,
+    testsAlone: Object.fromEntries(state.merges.map((m) => [m.worker, m.testsAlone])), mergeClean,
+    mergedTestsPass: finished && mergeClean && testsPass(main), landed,
   };
+  if (!state.airspace) {
+    // Would the rehearsal have caught it? It reads the agents' real branches and knows nothing about the result.
+    const { conflicts, clashes } = rehearse({ root: main, base: git(main, 'rev-list', '--max-parents=0', 'main').trim(), branches: state.workers.map((w) => w.key) });
+    result.rehearsal = { conflicts, clashes };
+  }
   save(run, 'result.json', result);
   console.log('\nResult:', JSON.stringify(result, null, 2));
 }
 
-function report(state) {
-  for (const r of state.rounds) {
-    console.log(`\n${r.worker}, round ${r.round}, ${r.seconds} s, ${r.models.join(' + ')}${r.ok ? '' : ', ENDED WITH AN ERROR'}`);
+function tellPerson(state) {
+  const proposed = state.rounds.some((r) => r.airspace.some((c) => c.tool === 'propose-agreement' && !c.error));
+  if (state.workers.every((w) => hasLanded(state, w))) return;
+  console.log(`\n${proposed ? `An agent is waiting for you. Open the Airspace page in Jira, choose ${state.repo} and press Accept or Reject.` : 'Not everything has landed yet.'}`);
+}
+
+async function askPerson(state) {
+  tellPerson(state);
+  if (!process.stdin.isTTY) return false;
+  const terminal = createInterface({ input: process.stdin, output: process.stdout });
+  await terminal.question('Press Enter when you are ready to continue. ');
+  terminal.close();
+  return true;
+}
+
+function report(rounds) {
+  for (const r of rounds) {
+    console.log(`\n${r.worker}, ${agents[r.agent].name}, round ${r.round}, ${r.seconds} s${r.models.length ? `, ${r.models.join(' + ')}` : ''}${r.ok ? '' : ', ENDED WITH AN ERROR'}`);
     for (const c of r.airspace) console.log(`  ${c.tool}: ${[c.verdict, c.landed === undefined ? '' : `landed=${c.landed}`, c.error].filter(Boolean).join(', ') || 'ok'}`);
     if (r.denied.length) console.log(`  not allowed: ${r.denied.map((d) => String(d).slice(0, 80).replace(/\s+/g, ' ')).join(' | ')}`);
     console.log(`  said: ${String(r.said).slice(0, 600)}`);
   }
 }
 
-const [command, folder, flag] = process.argv.slice(2);
-try {
-  if (command === 'start' && folder && ['--with', '--without'].includes(flag)) await start(path.resolve(folder), flag === '--with');
-  else if (command === 'finish' && folder) await finish(path.resolve(folder));
-  else console.log('Usage: node demo/crew.mjs start <new folder> --with | --without\n       node demo/crew.mjs finish <folder>');
-} catch (error) {
-  console.error(`crew: ${error.message}`);
-  process.exitCode = 1;
+/** Every folder counts, also the runs that stopped half way. Nothing is left out quietly. */
+export function summarize(folder) {
+  const rows = readdirSync(folder, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(path.join(folder, d.name, 'main')))
+    .map((d) => {
+      const dir = path.join(folder, d.name);
+      const state = existsSync(path.join(dir, 'state.json')) ? load(dir, 'state.json') : undefined;
+      const result = existsSync(path.join(dir, 'result.json')) ? load(dir, 'result.json') : undefined;
+      const airspace = result?.airspace ?? state?.airspace ?? existsSync(path.join(dir, 'airspace.mjs'));
+      const used = result?.agents ?? state?.workers?.map((w) => w.agent) ?? ['claude', 'claude'];
+      const complete = !!result && result.finished !== false;
+      const alone = Object.values(result?.testsAlone ?? {});
+      return {
+        name: d.name, airspace, complete, pass: complete && result.mergedTestsPass,
+        cells: [
+          d.name, airspace ? 'With' : 'Without', used.map((a) => agents[a].name).join(', '), (state?.startedAt ?? '').slice(0, 10) || 'unknown',
+          complete ? `${alone.filter(Boolean).length} of ${alone.length}` : '', complete ? (result.mergeClean ? 'clean' : 'conflict') : '',
+          complete ? (result.mergedTestsPass ? 'pass' : '**fail**') : 'not finished',
+        ],
+      };
+    })
+    .sort((a, b) => Number(a.airspace) - Number(b.airspace) || a.name.localeCompare(b.name, 'en', { numeric: true }));
+  const notes = readdirSync(folder).filter((name) => existsSync(path.join(folder, name, 'note.txt')))
+    .map((name) => `- ${name}: ${readFileSync(path.join(folder, name, 'note.txt'), 'utf8').trim()}`);
+  const total = (airspace) => {
+    const all = rows.filter((r) => r.airspace === airspace);
+    const done = all.filter((r) => r.complete);
+    if (!done.length) return `- ${airspace ? 'With' : 'Without'} Airspace: no finished runs yet. ${all.length} did not finish.`;
+    return `- ${airspace ? 'With' : 'Without'} Airspace: ${done.filter((r) => r.pass).length} of ${done.length} finished runs passed all tests after the merge. ${all.length - done.length} more did not finish.`;
+  };
+  return [
+    '# Trial results', '',
+    'Real AI agents, the same tasks, with and without Airspace. Made by `node demo/crew.mjs summary`. Do not edit by hand.', '',
+    '**Read this first.** The sample is small, and the tasks were designed to clash. This is not a general rate.', '',
+    total(false), total(true), '',
+    '| Run | Airspace | Agents | Date | Passed alone | Merge | Merged tests |', '|---|---|---|---|---|---|---|',
+    ...rows.map((r) => `| ${r.cells.join(' | ')} |`), '',
+    ...(notes.length ? ['**Notes**', '', ...notes, ''] : []),
+    'With Airspace, "passed alone" is measured when a work item lands. Work that waited already contains the change it waited for.', '',
+  ].join('\n');
+}
+
+async function main([command, folder, ...flags]) {
+  const run = folder && path.resolve(folder);
+  const mode = flags.find((f) => f === '--with' || f === '--without');
+  const names = (flags.includes('--agents') ? flags[flags.indexOf('--agents') + 1] ?? '' : 'claude,claude').split(',');
+  if ((command === 'run' || command === 'start') && run && mode) {
+    const unknown = names.find((n) => !Object.hasOwn(agents, n));
+    if (unknown !== undefined || names.length < 2 || names.length > TASKS.length) throw new Error(`--agents needs two or three of: ${Object.keys(agents).join(', ')}.`);
+    const outside = names.filter((n) => agents[n].outsideModel);
+    if (outside.length && process.env.CREW_ALLOW_OUTSIDE_MODELS !== 'yes') throw new Error(`${outside.join(', ')} sends what it reads to another company. Off by default. Only the person who owns the code may set CREW_ALLOW_OUTSIDE_MODELS=yes.`);
+    const state = await start(run, mode === '--with', names);
+    if (!state.airspace) return conclude(run, state);
+    if (command === 'run' && (await proceed(run, state, () => askPerson(state)))) return conclude(run, state);
+    if (command === 'start') tellPerson(state);
+    return console.log(`Afterwards run: node demo/crew.mjs finish ${JSON.stringify(folder)}`);
+  }
+  if (command === 'finish' && run) {
+    if (existsSync(path.join(run, 'result.json'))) throw new Error('This run is already finished.');
+    const state = load(run, 'state.json');
+    if (!state.workers || !state.merges) throw new Error('This run was started with an older version. Start a new one.');
+    await proceed(run, state, async () => true);
+    return conclude(run, state);
+  }
+  if (command === 'summary' && run) {
+    const file = path.join(app, 'docs', 'trial-results.md');
+    const text = summarize(run);
+    if (flags.includes('--write')) writeFileSync(file, text);
+    return console.log(text);
+  }
+  console.log('Usage: node demo/crew.mjs run|start <new folder> --with|--without [--agents claude,opencode]\n       node demo/crew.mjs finish <folder>\n       node demo/crew.mjs summary <folder of runs> [--write]');
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2)).catch((error) => {
+    console.error(`crew: ${error.message}`);
+    process.exitCode = 1;
+  });
 }
