@@ -1,5 +1,6 @@
 import { LIMITS, cleanText, normalizeContract, normalizeRepo, normalizeWorkItem, parseChanges, parseFiles, parseReliesOn } from './core/contracts';
-import { assess, decideAgreement, filePlan, finishPlan, getPlan, proposeAgreement, prune } from './core/engine';
+import { assess, decideAgreement, filePlan, finishPlan, getPlan, proposeAgreement, prune, withdrawPlan } from './core/engine';
+import { LandingOrder, landingOrder } from './core/order';
 import { Agreement, AirspaceError, Assessment, Board, LandingReport, Plan } from './core/types';
 import type { BoardStore } from './store';
 
@@ -18,6 +19,8 @@ export interface PlanReply extends Assessment {
   status: Plan['status'];
   nextStep: string;
   agreements: PublicAgreement[];
+  /** Work items that must land first. */
+  landAfter: string[];
 }
 
 /** What callers get. Who decided is stored, but account ids never leave the backend. */
@@ -36,6 +39,7 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
         ...assessment,
         nextStep: plan.status === 'landed' ? 'This work has landed. Nothing more to do here.' : nextStep(assessment),
         agreements: board.agreements.filter((a) => touched.has(a.contract)).map(publicAgreement),
+        landAfter: landingOrder(board, clock()).steps.find((s) => s.workItem === plan.workItem)?.after ?? [],
       },
       await jira.hiddenKeys(board),
     );
@@ -79,7 +83,13 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
       const plans = board.plans
         .filter((p) => !hidden.has(p.workItem))
         .map((p) => ({ ...p, ownerId: undefined, verdict: assess(board, p, clock()).verdict }));
-      return jira.redact({ repo: board.repo, plans, hiddenPlans: hidden.size, agreements: board.agreements.map(publicAgreement) }, hidden);
+      const order = landingOrder(board, clock());
+      const visible: LandingOrder = {
+        steps: order.steps.filter((s) => !hidden.has(s.workItem)),
+        circular: order.circular,
+        undecided: order.undecided.filter((key) => !hidden.has(key)),
+      };
+      return jira.redact({ repo: board.repo, plans, hiddenPlans: hidden.size, agreements: board.agreements.map(publicAgreement), landingOrder: visible }, hidden);
     },
 
     async proposeAgreement(input: Input, accountId: string) {
@@ -122,11 +132,25 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
         return { board: finished.board, result: finished };
       });
       const next = !report.landed
-        ? 'Not landed. Fix every blocking item, then call finish-plan again.'
+        ? report.items.some((i) => i.blocking && i.result !== 'waiting')
+          ? 'Not landed. Fix every blocking item, then call finish-plan again.'
+          : report.items.some((i) => i.blocking)
+            ? 'Not landed yet. Your code may be fine, but it has to wait. Tell the user what it waits for, and stop.'
+            : 'Not landed. The code breaks other work in progress. Read the hold, then propose an agreement or change the code.'
         : report.verified
           ? 'Landed. Other plans can now see what really changed.'
           : 'Landed, but not verified: no scan of the real code was sent, so Airspace only knows what was planned. Tell the user.';
       return jira.redact({ ...report, nextStep: next }, await jira.hiddenKeys(board));
+    },
+
+    /** Only the Jira screens call this, so a person decides it. For a plan whose agent gave up. */
+    async withdraw(input: Input): Promise<{ withdrawn: string }> {
+      const workItem = normalizeWorkItem(input.workItem);
+      const repo = normalizeRepo(input.repo);
+      const plan = (await store.read(repo)).plans.find((p) => p.workItem === workItem);
+      // Asked first, so the answer never tells a stranger whether a plan exists.
+      if (!plan?.sample && !(await jira.canEdit(workItem))) throw new AirspaceError(`You need edit permission on ${workItem} to withdraw its plan.`);
+      return store.update(repo, (current) => ({ board: withdrawPlan(current, workItem, clock()), result: { withdrawn: workItem } }));
     },
 
     /** Only the Jira screens call this. It is deliberately not an MCP tool. */

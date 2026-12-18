@@ -47,6 +47,7 @@ screen('listRepos', async () => forgeStore.list());
 screen('getBoard', (p) => service.listPlans(p));
 screen('getPlan', (p) => service.checkPlan(p));
 screen('decideAgreement', (p, who) => service.decide(p, who));
+screen('withdrawPlan', (p) => service.withdraw(p));
 screen('loadSample', async (_p, who) => {
   const now = Date.now();
   await forgeStore.update(SAMPLE_REPO, (board) => {

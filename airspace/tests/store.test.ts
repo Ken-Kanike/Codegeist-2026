@@ -1,34 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-/** A small stand-in for Forge storage that honours create-only and conditional writes. */
-const db = new Map<string, { repo: string; rev: number; doc: string }>();
-const tick = () => new Promise((r) => setTimeout(r, 1));
-vi.mock('@forge/kvs', () => ({
-  Filter: class { rev?: number; and(_: string, rev: number) { this.rev = rev; return this; } },
-  FilterConditions: { equalTo: (n: number) => n },
-  kvs: {
-    entity: () => ({
-      get: async (k: string) => { await tick(); return db.get(k); },
-      set: async (k: string, v: never, o: { keyPolicy?: string }) => {
-        await tick();
-        if (o.keyPolicy === 'FAIL_IF_EXISTS' && db.has(k)) throw new Error('exists');
-        db.set(k, v);
-      },
-    }),
-    transact: () => {
-      let op: () => void;
-      const tx = {
-        set: (k: string, v: never, o: { conditions: { rev: number } }) => {
-          op = () => { if (db.get(k)?.rev !== o.conditions.rev) throw new Error('condition'); db.set(k, v); };
-          return tx;
-        },
-        execute: async () => { await tick(); op(); },
-      };
-      return tx;
-    },
-  },
-}));
+vi.mock('@forge/kvs', () => import('./kvs-stand-in'));
+import { emptyBoard, filePlan } from '../src/core/engine';
 import { forgeStore } from '../src/store';
+import { db } from './kvs-stand-in';
 
 describe('store', () => {
   beforeEach(() => db.clear());
@@ -38,5 +12,15 @@ describe('store', () => {
       forgeStore.update('a/b', (b) => ({ board: { ...b, agreements: [...b.agreements, { id: name } as never] }, result: name }));
     await Promise.all(['1', '2', '3', '4'].map(add));
     expect((await forgeStore.read('a/b')).agreements.map((a) => a.id).sort()).toEqual(['1', '2', '3', '4']);
+  });
+
+  it('lists live repositories from every page, latest first, and leaves out expired ones', async () => {
+    const save = (repo: string, at: number) =>
+      forgeStore.update(repo, () => ({ board: filePlan(emptyBoard(repo), { workItem: 'A-1', summary: '', ownerId: 'x', files: ['a'], changes: [], reliesOn: [] }, at).board, result: null }));
+    const now = Date.now();
+    await Promise.all(Array.from({ length: 60 }, (_, i) => save(`old/${i}`, now - 9 * 3_600_000)));
+    await save('a/quiet', now - 2000);
+    await save('z/busy', now - 1000);
+    expect(await forgeStore.list()).toEqual(['z/busy', 'a/quiet']);
   });
 });

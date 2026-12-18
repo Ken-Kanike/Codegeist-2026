@@ -1,4 +1,5 @@
-import { cleanText, contractsMatch, contractsMightMatch, sameShape } from './contracts';
+import { sameForCallers, staysCompatible } from './compat';
+import { cleanText, contractsMatch, contractsMightMatch } from './contracts';
 import {
   Agreement,
   AirspaceError,
@@ -117,7 +118,7 @@ function compare(board: Board, mine: Plan, theirs: Plan): Finding[] {
       if (!contractsMatch(change.contract, other.contract)) continue;
       const duplicate = change.kind === 'add' && other.kind === 'add';
       const agreement = agreementFor(board, change.contract);
-      const agreed = agreement && sameShape(change.after, agreement.shape) && sameShape(other.after, agreement.shape);
+      const agreed = agreement && [change, other].every((c) => sameForCallers(agreement.contract, c.after, agreement.shape));
       add({
         type: duplicate ? 'duplicate-add' : 'both-change',
         level: agreed ? 'caution' : holdIfLater(change.since, other.since),
@@ -131,13 +132,15 @@ function compare(board: Board, mine: Plan, theirs: Plan): Finding[] {
       const state = agreementState(board, change);
       add({
         type: 'breaks-other',
-        level: state.agreed ? 'clear' : change.kind === 'behaviour' ? 'caution' : holdIfLater(change.since, reliance.since),
+        level: state.agreed ? 'clear' : state.departed || isBreaking(change) ? holdIfLater(change.since, reliance.since) : 'caution',
         subject: change.contract,
         brief: state.agreed
           ? `${theirs.workItem} relies on this and is building against the agreed shape: "${state.agreement!.shape}". Deliver exactly that.`
           : state.departed
             ? `Your plan no longer matches the agreed shape "${state.agreement!.shape}". ${theirs.workItem} is building against it. Go back to it, or propose a new agreement.`
-            : `${theirs.workItem} relies on this today. Propose an agreement on the new shape before you change it.`,
+            : isBreaking(change)
+              ? `${theirs.workItem} relies on this today. Propose an agreement on the new shape before you change it.`
+              : `${theirs.workItem} relies on this. Its calls keep working with your new shape. Deliver exactly that shape, and do not change what existing calls do.`,
         ...(state.agreement ? { agreementId: state.agreement.id } : {}),
       });
     }
@@ -162,15 +165,15 @@ function compare(board: Board, mine: Plan, theirs: Plan): Finding[] {
         type: 'broken-by-other',
         level: state.agreed
           ? 'clear'
-          : other.kind === 'behaviour'
-            ? 'caution'
-            : holdIfLater(reliance.since, other.since),
+          : state.departed || isBreaking(other)
+            ? holdIfLater(reliance.since, other.since)
+            : 'caution',
         subject: other.contract,
         brief: state.agreed
           ? `Agreed shape: "${state.agreement!.shape}". Build against it now, even though your branch still has the old one. ${
               landed ? `${theirs.workItem} has landed, so update your branch.` : `Merge after ${theirs.workItem}.`
             }`
-          : describe(theirs, other),
+          : `${describe(theirs, other)}${other.kind === 'signature' && !isBreaking(other) ? ' Calls written for the old shape keep working.' : ''}`,
         ...(state.agreement ? { agreementId: state.agreement.id } : {}),
       });
     }
@@ -210,13 +213,19 @@ function describe(plan: Plan, change: Change): string {
   return parts.join(' ');
 }
 
-function agreementFor(board: Board, contract: string): Agreement | undefined {
+export function agreementFor(board: Board, contract: string): Agreement | undefined {
   return board.agreements.find((a) => a.status === 'accepted' && contractsMatch(a.contract, contract));
+}
+
+/** False when code written for the old shape keeps working, as far as the two shapes can tell. */
+export function isBreaking(change: Change): boolean {
+  if (change.kind === 'add' || change.kind === 'behaviour') return false;
+  return !(change.kind === 'signature' && staysCompatible(change.contract, change.before, change.after));
 }
 
 function agreementState(board: Board, change: Change) {
   const agreement = agreementFor(board, change.contract);
-  const agreed = !!agreement && sameShape(change.after, agreement.shape);
+  const agreed = !!agreement && sameForCallers(change.contract, change.after, agreement.shape);
   return { agreement, agreed, departed: !!agreement && !agreed };
 }
 
@@ -292,6 +301,21 @@ export function decideAgreement(
   return { board: { ...current, plans, agreements }, agreement };
 }
 
+/** Takes an active plan off the board, for example when an agent gave up. Others stop waiting for it. */
+export function withdrawPlan(board: Board, workItem: string, now: number): Board {
+  const current = prune(board, now);
+  if (getPlan(current, workItem).status === 'landed') throw new AirspaceError(`${workItem} has already landed, so there is nothing to withdraw.`);
+  const left = { ...current, plans: current.plans.filter((p) => p.workItem !== workItem) };
+  // An open proposal needs two sides. An accepted agreement stays while someone still delivers it.
+  const open = left.agreements.filter((a) => a.status !== 'proposed' || a.parties.filter((key) => left.plans.some((p) => p.workItem === key && p.status === 'active')).length > 1);
+  return prune({ ...left, agreements: open }, now);
+}
+
+const activeUsers = (board: Board, plan: Plan, contract: string): string[] =>
+  board.plans
+    .filter((p) => p.status === 'active' && p.workItem !== plan.workItem && p.reliesOn.some((r) => contractsMatch(r.contract, contract)))
+    .map((p) => p.workItem);
+
 /**
  * The landing check. Compares what the code really changed with what was planned and agreed.
  * `actual` is undefined when the agent sent no scan.
@@ -323,7 +347,7 @@ export function finishPlan(
         blocking: true,
       });
     } else {
-      const kept = sameShape(real.after, agreement.shape);
+      const kept = sameForCallers(agreement.contract, real.after, agreement.shape);
       items.push({
         contract: agreement.contract,
         result: kept ? 'kept' : 'broken',
@@ -333,14 +357,24 @@ export function finishPlan(
     }
   }
 
+  // "Old calls keep working" is only a promise until a scan shows it.
+  for (const change of actual ? [] : plan.changes) {
+    if (change.kind !== 'signature' || isBreaking(change) || agreementFor(current, change.contract)) continue;
+    const users = activeUsers(current, plan, change.contract);
+    if (!users.length) continue;
+    items.push({
+      contract: change.contract,
+      result: 'missing',
+      detail: `${users.join(', ')} relies on this. Run the scanner and send its output to show that old calls keep working.`,
+      blocking: true,
+    });
+  }
+
   const undeclared = (actual ?? []).filter(
     (a) => a.kind !== 'add' && !plan.changes.some((c) => contractsMatch(c.contract, a.contract)),
   );
   for (const change of undeclared) {
-    const affected = current.plans
-      .filter((p) => p.status === 'active' && p.workItem !== plan.workItem)
-      .filter((p) => p.reliesOn.some((r) => contractsMatch(r.contract, change.contract)))
-      .map((p) => p.workItem);
+    const affected = activeUsers(current, plan, change.contract);
     items.push({
       contract: change.contract,
       result: 'undeclared',
@@ -381,11 +415,17 @@ export function finishPlan(
     });
   }
 
+  // Judge what was really built. A plan that promised a harmless change must not land a breaking one.
+  // An agreed shape stays on the plan, because the other side is building against it.
+  const asBuilt = (c: Change): Change => {
+    const real = actual?.find((a) => a.contract === c.contract);
+    return real && !agreementFor(current, c.contract) ? { ...real, since: c.since } : c;
+  };
   // Record undeclared changes on the plan so that every other plan sees them from now on.
   const widened: Plan = {
     ...plan,
     updatedAt: now,
-    changes: [...plan.changes, ...undeclared.map((c) => ({ ...c, since: now }))],
+    changes: [...plan.changes.map(asBuilt), ...undeclared.map((c) => ({ ...c, since: now }))],
   };
   const assessment = assess(current, widened, now);
   const landed = assessment.verdict !== 'hold' && !items.some((i) => i.blocking);

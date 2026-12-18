@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseChanges, parseFiles, parseReliesOn } from '../src/core/contracts';
-import { PLAN_LIFETIME, assess, decideAgreement, emptyBoard, filePlan, finishPlan, getPlan, proposeAgreement } from '../src/core/engine';
+import { PLAN_LIFETIME, assess, decideAgreement, emptyBoard, filePlan, finishPlan, getPlan, proposeAgreement, withdrawPlan } from '../src/core/engine';
 import { Board } from '../src/core/types';
 
 const CALC = 'code:src/calc.ts#refund';
@@ -134,6 +134,24 @@ describe('agreements', () => {
 
   it('cannot be decided twice', () => {
     expect(() => decideAgreement(agree(clash()), { id: 'x', accept: false, decidedBy: 'h' }, 5)).toThrow(/already accepted/);
+  });
+});
+
+describe('withdrawing a plan', () => {
+  it('frees the work that waited for it, and drops the open proposal', () => {
+    const open = proposeAgreement(clash(), { id: 'x', workItem: 'PAY-12', ownerId: 'me', contract: CALC, shape: NEW, note: '' }, 3).board;
+    const board = withdrawPlan(open, 'PAY-14', 4);
+    expect(verdict(board, 'PAY-12', 5).verdict).toBe('clear');
+    expect(board.agreements).toEqual([]);
+  });
+  it('keeps an accepted agreement while its change is still under way', () => {
+    expect(withdrawPlan(agree(clash()), 'PAY-14', 5).agreements).toHaveLength(1);
+    expect(withdrawPlan(agree(clash()), 'PAY-12', 5).agreements).toEqual([]);
+  });
+  it('refuses landed and unknown work', () => {
+    const landed = finishPlan(file(emptyBoard('a/b'), 'A-1', 1, { files: 'a.ts' }), { workItem: 'A-1', ownerId: 'me' }, 2).board;
+    expect(() => withdrawPlan(landed, 'A-1', 3)).toThrow(/already landed/);
+    expect(() => withdrawPlan(landed, 'A-9', 3)).toThrow(/no plan/);
   });
 });
 

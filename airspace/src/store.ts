@@ -1,5 +1,5 @@
 import { Filter, FilterConditions, kvs } from '@forge/kvs';
-import { emptyBoard } from './core/engine';
+import { emptyBoard, prune } from './core/engine';
 import { AirspaceError, Board } from './core/types';
 
 /**
@@ -9,6 +9,7 @@ import { AirspaceError, Board } from './core/types';
  */
 const ENTITY = 'board';
 const MAX_ATTEMPTS = 6;
+const MAX_PAGES = 10;
 
 interface Stored {
   repo: string;
@@ -31,8 +32,22 @@ export const forgeStore: BoardStore = {
   },
 
   async list() {
-    const page = await kvs.entity<Stored>(ENTITY).query().index('repo').limit(50).getMany();
-    return page.results.map((r) => r.value.repo).sort();
+    const found: Stored[] = [];
+    let cursor: string | undefined;
+    for (let page = 0; page < MAX_PAGES; page++) {
+      const query = kvs.entity<Stored>(ENTITY).query().index('repo').limit(50);
+      const result = await (cursor ? query.cursor(cursor) : query).getMany();
+      found.push(...result.results.map((r) => r.value));
+      cursor = result.nextCursor;
+      if (!cursor) break;
+    }
+    // Leave out repositories where every plan has expired. The latest activity comes first.
+    return found
+      .map(({ repo, doc }) => ({ repo, plans: prune(JSON.parse(doc) as Board, Date.now()).plans }))
+      .filter(({ plans }) => plans.length > 0)
+      .map(({ repo, plans }) => ({ repo, last: Math.max(...plans.map((p) => p.updatedAt)) }))
+      .sort((a, b) => b.last - a.last || (a.repo < b.repo ? -1 : 1))
+      .map(({ repo }) => repo);
   },
 
   async update(repo, change) {

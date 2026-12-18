@@ -80,6 +80,16 @@ describe('service', () => {
     await expect(service.decide({ repo, id: agreement.id, accept: true }, 'a')).rejects.toThrow(/permission/);
   });
 
+  it('lets only someone who can edit the work item withdraw its plan', async () => {
+    const stranger = setup({ canEdit: false });
+    await stranger.service.filePlan({ repo, workItem: 'PAY-1', reliesOn: CALC }, 'a');
+    await expect(stranger.service.withdraw({ repo, workItem: 'PAY-1' })).rejects.toThrow(/edit permission/);
+    const { service } = setup();
+    await service.filePlan({ repo, workItem: 'PAY-1', reliesOn: CALC }, 'a');
+    expect(await service.withdraw({ repo, workItem: 'PAY-1' })).toEqual({ withdrawn: 'PAY-1' });
+    expect((await service.listPlans({ repo })).plans).toEqual([]);
+  });
+
   it('says so when a plan lands without a scan', async () => {
     const { service } = setup();
     await service.filePlan({ repo, workItem: 'PAY-1', changes: `${CALC} | signature | refund(a) ==> refund(o)` }, 'a');
