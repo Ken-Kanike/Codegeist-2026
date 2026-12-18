@@ -70,7 +70,7 @@
     <p>Git finds no conflict, because no file is shared. The first one to notice is whoever runs the merged code.</p>
     <p>This is the output of a real run with two Claude Code sessions and no Airspace.</p>
   </div>
-  <div class="term scroll" tabindex="0" role="region" aria-label="Test output after the merge">
+  <div class="term" role="region" aria-label="Test output after the merge">
 <pre><span class="dim">PLAT-1 tests</span>  <span class="ok">pass</span>
 <span class="dim">PLAT-2 tests</span>  <span class="ok">pass</span>
 <span class="dim">git merge</span>     <span class="ok">clean</span>
@@ -122,6 +122,9 @@ ok 3 - rejects an empty reason</span>
     <div>
       <h3>2. Connect your agent</h3>
       <p>An admin switches the tools on: Atlassian Administration, Apps, Sites, your site, Connected apps, airspace, Details, Tools, <strong>Enable tools</strong>.</p>
+      <p>Then run one of these commands, sign in to Atlassian, and choose your site.</p>
+    </div>
+    <div class="full">
       <p>Claude Code:</p>
       <div class="cmd"><pre tabindex="0">claude mcp add --transport http airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1</pre></div>
       <p>Codex:</p>
@@ -135,7 +138,7 @@ ok 3 - rejects an empty reason</span>
     <h2>The scanner works without Jira</h2>
     <p class="lead">It reads TypeScript, JavaScript and Python on your own machine and sends nothing anywhere. It needs Node.js 22.18 or later, and git.</p>
     <div class="get">
-      <div>
+      <div class="full">
         <h3>On your machine</h3>
         <div class="cmd"><pre tabindex="0">npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/airspace-scanner.tgz</pre></div>
         <p>Which code still relies on what this branch changed:</p>
@@ -145,7 +148,9 @@ ok 3 - rejects an empty reason</span>
       </div>
       <div>
         <h3>On every pull request</h3>
-        <p>Save this as <code>.github/workflows/airspace.yml</code>:</p>
+        <p>Save this as <code>.github/workflows/airspace.yml</code>. The check fails when other code still relies on what the pull request changed.</p>
+      </div>
+      <div>
         <div class="cmd"><pre tabindex="0">name: Airspace
 on: pull_request
 permissions:
@@ -200,7 +205,7 @@ for (const box of document.querySelectorAll('.cmd')) {
       await navigator.clipboard.writeText(box.querySelector('pre').textContent);
       button.textContent = 'Copied';
     } catch {
-      button.textContent = 'Select the text to copy';
+      button.textContent = 'Select it';
     }
     setTimeout(() => { button.textContent = 'Copy'; }, 2000);
   });
