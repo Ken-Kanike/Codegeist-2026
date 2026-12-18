@@ -46,6 +46,14 @@ The install link refuses a site that already has any version of Airspace.
 - **If yes:** the video gets a more natural voice. Only the text in [script.json](video/script.json) is sent.
 - **If no:** the voice built into Windows stays, and nothing leaves your computer.
 
+### D. Install link on the website
+
+**Question:** should the install link be public on the website before the contest is over?
+
+- You asked for it on December 18. Earlier that day you decided that only judges get it, so that competitors cannot install the app. Claude needs one clear yes, because a link that was public once cannot be taken back.
+- **If yes:** it goes on the website and into the public README as an "Add to Jira" button.
+- **If no:** it stays with the judges, and goes on the website after the contest.
+
 ## Where things stand
 
 | | State |
