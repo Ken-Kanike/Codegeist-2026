@@ -6,8 +6,8 @@ Claude prepares everything on this page. Dhruv posts it. Junaid approves it firs
 
 | Item | Where | State |
 |---|---|---|
-| Demo video, about 2:10, with captions | `video/out/`, made by `python video/make.py` | Draft with a computer voice |
-| Caption file | `video/out/airspace.srt` | Made together with the video |
+| Demo video, about 2:10, with captions | [First overview](../../video/airspace-demo-draft.mp4). `python video/make.py` makes it | Will be made again when the app is finished |
+| Caption file | [Captions](../../video/airspace-demo-draft.srt) | Made together with the video |
 | Thumbnail 1280 x 720 and screenshots 3:2 | `airspace/media/` | Ready |
 | Logo | `airspace/media/logo.png` | Ready |
 | Devpost text | Below | Ready, links missing |

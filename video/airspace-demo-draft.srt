@@ -1,0 +1,147 @@
+1
+00:00:00,450 --> 00:00:02,807
+Two AI agents start at the same moment.
+
+2
+00:00:02,787 --> 00:00:06,591
+Each one has its own work item, and its own copy of the code.
+
+3
+00:00:06,571 --> 00:00:09,984
+Both finish. Both pass their own tests.
+
+4
+00:00:10,734 --> 00:00:12,874
+Git merges them without a conflict.
+
+5
+00:00:12,854 --> 00:00:14,413
+And the result is broken.
+
+6
+00:00:15,162 --> 00:00:17,016
+One agent changed a function.
+
+7
+00:00:16,996 --> 00:00:20,491
+The other was calling the old version, in a different file.
+
+8
+00:00:20,471 --> 00:00:21,826
+So nothing warned them.
+
+9
+00:00:22,576 --> 00:00:26,573
+A 2026 study built tasks to test exactly this.
+
+10
+00:00:26,553 --> 00:00:31,397
+After a clean merge, 105 of 108 runs broke.
+
+11
+00:00:32,147 --> 00:00:34,431
+This is Airspace, for Jira.
+
+12
+00:00:34,412 --> 00:00:36,800
+Agents agree, before they build.
+
+13
+00:00:37,550 --> 00:00:39,608
+Here are the same two tasks again.
+
+14
+00:00:39,588 --> 00:00:44,866
+Before coding, each agent files a plan, through Atlassian's MCP server.
+
+15
+00:00:44,847 --> 00:00:48,668
+The first one relies on the refund function. Clear.
+
+16
+00:00:48,648 --> 00:00:51,920
+The second one wants to change it. Hold.
+
+17
+00:00:51,900 --> 00:00:55,440
+So it proposes the exact new shape, and stops.
+
+18
+00:00:56,190 --> 00:00:59,789
+In Jira, the team sees the hold, and the reason.
+
+19
+00:00:59,769 --> 00:01:01,609
+Anyone can ask Rovo why.
+
+20
+00:01:02,359 --> 00:01:05,719
+Rovo explains what changes, and who is affected.
+
+21
+00:01:05,699 --> 00:01:09,768
+But Rovo cannot decide. Only a person can accept.
+
+22
+00:01:10,519 --> 00:01:14,192
+The person accepts. Both plans turn clear.
+
+23
+00:01:14,172 --> 00:01:19,100
+And Airspace turns the landing order around. The new shape goes first.
+
+24
+00:01:19,850 --> 00:01:21,790
+Every step stays on the page.
+
+25
+00:01:22,540 --> 00:01:23,868
+Both agents go on.
+
+26
+00:01:23,848 --> 00:01:27,893
+Before landing, a scanner compares the real code with the promise.
+
+27
+00:01:27,874 --> 00:01:32,523
+The first try is refused. The code did not match the agreed shape.
+
+28
+00:01:32,503 --> 00:01:37,318
+The agent repairs it, and lands. Then the other one lands too.
+
+29
+00:01:38,068 --> 00:01:42,247
+Merged again. This time, every test passes.
+
+30
+00:01:42,997 --> 00:01:46,229
+We ran this again and again, with real agents.
+
+31
+00:01:46,209 --> 00:01:49,771
+Without Airspace, none of the 7 finished runs worked.
+
+32
+00:01:49,750 --> 00:01:52,237
+With Airspace, 7 of 8 did.
+
+33
+00:01:52,988 --> 00:01:57,964
+The same scanner also checks pull requests, and names the files that would break.
+
+34
+00:01:58,714 --> 00:02:02,966
+The rules are fixed, so the same plans always get the same answer.
+
+35
+00:02:02,946 --> 00:02:04,889
+Your code stays on your machine.
+
+36
+00:02:04,869 --> 00:02:07,140
+And the app runs fully on Atlassian.
+
+37
+00:02:07,891 --> 00:02:10,918
+Airspace. Agree before you build.
