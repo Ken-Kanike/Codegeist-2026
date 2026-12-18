@@ -58,11 +58,11 @@ export function normalizeContract(raw: string): string {
     );
   }
   if (kind === 'code') {
-    const hash = name.lastIndexOf('#');
-    if (hash < 1 || hash === name.length - 1) {
-      throw new AirspaceError(`"${text}" needs a file and a name, such as code:src/calc.ts#total.`);
-    }
-    return `code:${normalizePath(name.slice(0, hash))}#${name.slice(hash + 1)}`;
+    // Agents like to add a remark, such as "#total (agreed: ...)" or "#total(a: number)". Kept as part of the
+    // name, it would match nothing, and the clash would go unseen. So the name ends where an identifier ends.
+    const match = /^(.+?)#([\p{L}\p{N}_$][\p{L}\p{N}_$.-]*|\*)(?=$|[\s(:<,;])/u.exec(name);
+    if (!match) throw new AirspaceError(`"${text}" needs a file and a name, such as code:src/calc.ts#total.`);
+    return `code:${normalizePath(match[1]!)}#${match[2]!}`;
   }
   if (kind === 'api') {
     const match = /^([a-z]+)\s+(\/\S*)$/i.exec(name);
@@ -71,13 +71,25 @@ export function normalizeContract(raw: string): string {
     const path = match[2]!.replace(/\{[^}]+\}|:[A-Za-z_]\w*|<[^>]+>/g, '{}').replace(/(.)\/+$/, '$1');
     return `api:${match[1]!.toUpperCase()} ${path}`;
   }
-  return `${kind}:${name.toLowerCase()}`;
+  return `${kind}:${name.replace(/\s+\(.*$/, '').toLowerCase()}`;
 }
 
-/** Compares signatures without caring about spacing or a trailing semicolon. */
+/** Members of a type literal may be separated by "," or ";", and the last one may have either or none. */
+function unifyMembers(shape: string): string {
+  const open: string[] = [];
+  let out = '';
+  for (const c of shape) {
+    if ('([{<'.includes(c)) open.push(c);
+    else if (')]}'.includes(c) || (c === '>' && !/[=-]$/.test(out))) open.pop();
+    out += c === ',' && open.at(-1) === '{' ? ';' : c;
+  }
+  return out.replace(/;+}/g, '}');
+}
+
+/** Compares signatures without caring about spacing or how members and ends are separated. */
 export function sameShape(a: string | undefined, b: string | undefined): boolean {
   const squash = (s: string | undefined) =>
-    cleanText(s).replace(/\s*([^\w\s$])\s*/g, '$1').replace(/;+$/, '').replace(/,([)}\]])/g, '$1');
+    unifyMembers(cleanText(s).replace(/\s*([^\w\s$])\s*/g, '$1')).replace(/;+$/, '').replace(/,([)\]])/g, '$1');
   return squash(a) === squash(b);
 }
 

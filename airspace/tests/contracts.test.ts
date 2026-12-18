@@ -8,9 +8,15 @@ describe('contract names', () => {
     ['api:post /refunds/:id/', 'api:POST /refunds/{}'],
     ['api:POST /refunds/{refundId}', 'api:POST /refunds/{}'],
     ['table:Refunds.Amount', 'table:refunds.amount'],
+    // Written by a real agent in crew run with-12. Its plan lost the link to the other work.
+    ['code:src/refunds/calc.ts#calculateRefund (agreed: calculateRefund(order: Order, options: { amount: number }): number)', 'code:src/refunds/calc.ts#calculateRefund'],
+    ['code:src/calc.ts#total(a: number): number', 'code:src/calc.ts#total'],
+    ['code:src/c#/calc.ts#Cart.total see issue #3', 'code:src/c#/calc.ts#Cart.total'],
+    ['code:src/calc.ts#*', 'code:src/calc.ts#*'],
+    ['table:refunds.amount (new column)', 'table:refunds.amount'],
   ])('%s becomes %s', (raw, expected) => expect(normalizeContract(raw)).toBe(expected));
 
-  it.each(['total', 'code:src/calc.ts', 'api:/refunds', 'file:x', ''])('rejects "%s"', (raw) =>
+  it.each(['total', 'code:src/calc.ts', 'code:src/calc.ts#', 'code:src/calc.ts#!x', 'api:/refunds', 'file:x', ''])('rejects "%s"', (raw) =>
     expect(() => normalizeContract(raw)).toThrow());
 });
 
@@ -32,5 +38,14 @@ describe('input', () => {
   it('compares shapes by meaning, not spacing', () => {
     expect(sameShape('f(a: number,b?: string):void;', 'f( a: number, b?: string ): void')).toBe(true);
     expect(sameShape('f(a: number): void', 'f(a: string): void')).toBe(false);
+  });
+  // Blocked three real crew runs: the scanner always prints the last ";", people and agents leave it out.
+  it('reads a type literal the same with ";", "," or nothing after the last member', () => {
+    const agreed = 'refund(order: Order, options: { amount: number; reason: string }): number';
+    expect(sameShape(agreed, 'refund(order: Order, options: { amount: number; reason: string; }): number')).toBe(true);
+    expect(sameShape(agreed, 'refund(order: Order, options: { amount: number, reason: string, }): number')).toBe(true);
+    expect(sameShape('f(m: { a: Map<string, () => void>, b: [x: A, y: B] }): void', 'f(m: { a: Map<string, () => void>; b: [x: A, y: B]; }): void')).toBe(true);
+    expect(sameShape(agreed, 'refund(order: Order, options: { amount: number }): number')).toBe(false);
+    expect(sameShape('f(a: A, b: B): void', 'f(a: A; b: B): void')).toBe(false);
   });
 });

@@ -122,7 +122,7 @@ function signatureHolds(before: Signature, after: Signature, namesMatter: boolea
 
 function parseInterface(shape: string): Map<string, string> | undefined {
   const match = /^interface\s+([\w$]+)\s*\{([\s\S]*)\}$/.exec(shape.trim().replace(/;$/, ''));
-  const members = match && split(match[2]!, ';');
+  const members = match && split(match[2]!, ';')?.flatMap((m) => split(m, ',') ?? [m]);
   if (!members) return undefined;
   const found = new Map<string, string>([['', match[1]!]]);
   for (const member of members) {
