@@ -185,14 +185,17 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Public repository filled, tests pass there on Linux
 - [x] Website online: https://ken-kanike.github.io/Airspace/
 - [x] Production release (2.0.0) on December 18. Not installed or tested on a site yet
-- [ ] Install link on the website, in the README and in the judge instructions, once sharing is on
+- [x] Sharing is on, install link ready. For judges only until the contest is over, so it is not on the website or GitHub
+- [x] Weekly report and cleanup of account ids, built and tested offline
+- [ ] Weekly report seen working on a live site
+- [ ] After the contest: install link on the website and in the README
 - [x] Dhruv's own site runs the app
 - [x] Dhruv's Codex connected to Airspace
 - [x] Age and country rules checked for both of us ([rules](https://codegeist2026.devpost.com/rules)). Confirmed by Junaid on December 18
 
 ## 7. Product checklist
 
-**Built and tested offline (148 tests pass)**
+**Built and tested offline (151 tests pass)**
 
 - [x] Contract names, verdict rules, right of way, agreements, landing check
 - [x] Compatible changes: old calls keep working, so no hold
@@ -274,7 +277,7 @@ Marketplace listing before the contest ends (it switches the install link off), 
 | Folder outside the repository for crew runs | Junaid | Dec 17 | ✅ `airspace-crew-runs`, now next to this repository in `Desktop/Codegeist Main` |
 | No landing while a proposal on a relied-on contract is undecided | Junaid | Dec 18 | ✅ Built. Junaid can still reverse it |
 | Run OpenCode with its free model again | Junaid | Sat | Open |
-| Production release and sharing | Junaid | Dec 18 | ✅ Released. Sharing is still to be switched on |
+| Production release and sharing | Junaid | Dec 18 | ✅ Released and shared. The link is for judges only until December 22 |
 | How judges and users get the code and the scanner | Junaid | Dec 18 | ✅ The public repository [Airspace](https://github.com/Ken-Kanike/Airspace), a copy of `airspace/` made by `tools/publish.mjs`, without our work notes |
 | No more click testing by Junaid | Junaid | Dec 18 | ✅ The two-person checks stay covered by automatic tests only, unless a second account turns up |
 
