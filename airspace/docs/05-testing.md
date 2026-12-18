@@ -2,13 +2,15 @@
 
 ## Automatic
 
-`npm run verify` runs all of these. State on December 18, 2026: 132 tests pass, proof holds.
+`npm run verify` runs all of these. State on December 18, 2026: 148 tests pass, proof holds.
 
 | File | Covers |
 |---|---|
 | `tests/engine.test.ts` | Every verdict rule, right of way, agreements, landing check |
 | `tests/compat.test.ts` | Which signature changes break callers |
 | `tests/order.test.ts` | Landing order, chains, circles |
+| `tests/timeline.test.ts` | The history on the page: order, no account ids, nothing about hidden work |
+| `tests/live.test.ts` | The side-by-side view of the agents |
 | `tests/contracts.test.ts` | Contract names, limits, hidden characters |
 | `tests/scan.test.ts` | Scanner: TypeScript, JavaScript, Python, index files, pull request check |
 | `tests/rehearse.test.ts` | Merge rehearsal with a real repository and real branches |
@@ -43,6 +45,8 @@ Run before recording and again on a fresh site before submitting.
 | 9 | Dark mode, and a narrow window | Everything readable |
 | 10 | Look at "Landing order" before and after Accept | First SAMPLE-14, then SAMPLE-12. After Accept the other way round |
 | 11 | In the panel, press **Withdraw plan**, then **Yes, withdraw** | "No plan yet." The plan is gone from the page too |
+| 12 | Press **Ask Rovo why**, **Help me decide** and **Give me a summary** | Rovo opens with Airspace Controller and answers about this repository |
+| 13 | Look at "What happened" after Accept | The whole story, newest first |
 
 ## Real agent trial
 
@@ -56,6 +60,8 @@ Run these in `airspace/`. The folder must be outside this repository and new for
 node demo/crew.mjs run <folder>/without-7 --without
 node demo/crew.mjs run <folder>/with-5 --with
 node demo/crew.mjs run <folder>/with-6 --with --agents claude,claude,claude
+node demo/crew.mjs run <folder>/with-7 --with --live --change-later
+node demo/crew.mjs replay <folder>/with-7 --speed 2
 node demo/crew.mjs summary <folder> --write
 ```
 
@@ -63,6 +69,10 @@ The runner starts the agents at the same time, each in its own worktree with onl
 when an agent waits for a person, and goes on when you press Enter. It merges only work that passed the landing check.
 Then it runs all tests on the merged code. The last command writes every run to `docs/trial-results.md`, also the
 failed and unfinished ones.
+
+`--live` shows all agents side by side while they work. `replay` plays a finished run again from its own logs, and says on
+screen that it is a replay. `--change-later` starts the agent that changes shared code 10 seconds after the others, so that
+it meets work that is already under way.
 
 The runner stops a run when an agent leaves its own folder. Agents that use an outside model (OpenCode, Codex) are refused
 unless `CREW_ALLOW_OUTSIDE_MODELS=yes` is set. Set it only after the owner of the computer agrees to that run.

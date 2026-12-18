@@ -74,14 +74,15 @@ Use these words or weaker ones. Nothing stronger.
 **Challenges.** _Draft from what really happened. Update after the trial._
 
 - Our first rules held every signature change, also harmless ones such as a new optional parameter. Now Airspace reads both signatures and holds only what breaks old calls. When it cannot read one, it counts as breaking.
-- Real agents found a gap our tests had missed. In 2 of our first 3 runs with Airspace, one agent landed code for the old shape while the new shape was still waiting for a person. Now work cannot land until that is decided. Later, in run `with-9`, both agents landed and the merged tests failed, because the second one never heard about code that had landed a moment earlier. That run is in our results, and the rule that catches it is in the app.
+- Real agents found a gap our tests had missed. In 2 of our first 3 runs with Airspace, one agent landed code for the old shape while the new shape was still waiting for a person. Now work cannot land until that is decided. Later, in run `with-9`, both agents landed and the merged tests failed, because the second one never heard about code that had landed a moment earlier. That run is in our results, and the rule that catches it is in the app. In run `with-13` the same thing happened again, and the rule caught it.
+- Three runs got stuck after a person had accepted. The agents had built exactly the agreed shape, but our check called it broken, because of one semicolon. The agents told us so in their reports. No test of ours had looked at that.
 - Two agents can file at the same instant. Each write is accepted only if nobody else wrote first. Otherwise Airspace judges again.
 
 **Accomplishments.** _Real ones only, for example the trial result._
 
 **What we learned.** _Draft. Update the numbers from the trial results._
 
-- Passing tests and a clean merge say little when agents work apart. In our 6 finished runs without Airspace, every agent passed its own tests, every merge was clean, and the merged tests failed every time. The sample is small and the tasks were designed to clash.
+- Passing tests and a clean merge say little when agents work apart. In our 7 finished runs without Airspace, every agent passed its own tests, every merge was clean, and the merged tests failed every time. The sample is small and the tasks were designed to clash.
 - A promise is worth little without a check. A plan can promise a harmless change and the code can still break it, so Airspace judges the finished code and not the plan.
 
 **What's next.** More languages in the scanner, following path aliases, and reading contracts from OpenAPI files.

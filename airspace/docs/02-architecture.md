@@ -27,6 +27,7 @@ On the developer's machine:  cli/airspace.mjs  reads code, prints contract names
 | `src/core/engine.ts` | Verdicts, agreements, landing check | Pure |
 | `src/core/compat.ts` | Decides whether old calls keep working with a new shape | Pure. In doubt it says breaking |
 | `src/core/order.ts` | Safe landing order for all plans, and circular waits | Pure |
+| `src/core/timeline.ts` | Remembers the last 50 events for the page | Pure. Never influences a verdict |
 | `src/store.ts` | Saves the board without losing updates | Only file that touches storage |
 | `src/jira.ts` | Work item lookups, permission checks, redaction | Always runs as the user |
 | `src/service.ts` | One implementation behind all three entrances | No Forge imports, so it can be tested |
@@ -74,6 +75,12 @@ The verdict is the worst level found.
 Both are an acknowledgement, not a proof. The tests and the merge rehearsal are the proof. Real agents found the first case in trial run `with-9`.
 
 A proposal closes by itself once the change has landed, or once only one side is still active.
+
+**What happened.** Every filing, proposal, decision, landing and refusal is kept as an event, in the same write as the change itself. The page shows them. Agents do not get them, because they do not need them. An event holds no account id, and events of hidden work are left out.
+
+**Reading what agents write.** `{ a: A; b: B }`, `{ a: A, b: B }` and `{ a: A; b: B; }` are the same shape. A remark behind a contract name, such as `code:src/calc.ts#total (agreed)`, is cut off. Real agents wrote both, and both once led to a wrong answer.
+
+**Rovo buttons.** The page opens Rovo chat with our agent and a ready question. Rovo reads the board through the same tools. It explains. It cannot accept, reject or change a verdict.
 
 **Withdrawing a plan.** If an agent stops for good, its plan would hold others until it expires. A person with edit permission on the work item can withdraw it in the panel. There is no MCP tool for this, so an agent cannot remove a plan that is in its way. A landed plan cannot be withdrawn.
 

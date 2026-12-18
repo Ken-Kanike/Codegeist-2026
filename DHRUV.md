@@ -81,11 +81,13 @@ Afterwards, connect Codex to your own site again: run `codex mcp logout airspace
 
 | Moment | Where |
 |---|---|
+| Agents side by side, as they work | `node demo/crew.mjs replay <run>` plays a real run again. Keep the word REPLAY on screen |
 | Two agents pass alone and break together | `npm run proof`, or a run listed in `airspace/docs/trial-results.md` |
+| The whole story | "What happened" on the Airspace page |
 | Hold, agreement, Accept | The Airspace page |
 | Which work lands first | "Landing order" on the Airspace page, before and after Accept |
 | A break found before the real merge | `airspace rehearse` in a terminal |
-| Why a work item is on hold | Rovo, agent "Airspace Controller" |
+| Why a work item is on hold | The button **Ask Rovo why** on the Airspace page |
 
 ## If you are stuck
 

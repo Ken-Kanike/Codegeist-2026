@@ -161,10 +161,10 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Two sessions file clashing plans within a second, and exactly one goes on hold (4 of 4 tries)
 - [x] Runner: start, wait for a person, continue, merge, test, in one command. Two or three agents (`airspace/demo/crew.mjs`)
 - [x] Runner tested from start to end with real git. In those tests a stand-in replaces the AI
-- [x] Six finished runs without Airspace: 6 of 6 broke after a clean merge. The rehearsal found the cause in all six ([results](airspace/docs/trial-results.md))
+- [x] Seven finished runs without Airspace: 7 of 7 broke after a clean merge. The rehearsal found the cause in all seven ([results](airspace/docs/trial-results.md))
 - [x] Codex connects to Airspace and reads plans (Dhruv)
-- [x] First full runs with Airspace: 4 of 5 passed. In the fifth, agents found a gap in our rules, now fixed
-- [ ] A full run where a person presses **Accept** (three are waiting: `with-10`, `with-11`, `with-12`)
+- [x] First full runs with Airspace: 5 of 6 finished runs passed. The failed one showed a gap in our rules. It is fixed, and run `with-13` proves it
+- [ ] A full run where a person presses **Accept** (`with-14` and `with-15` are waiting. `with-10` to `with-12` got stuck on a mistake of ours, now fixed)
 - [x] At least 5 runs with Airspace, all in `airspace/docs/trial-results.md`
 - [x] A run with three agents without Airspace: broken in two places, both found by the rehearsal
 - [x] A run with three agents with Airspace: passed
@@ -188,7 +188,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 
 ## 7. Product checklist
 
-**Built and tested offline (132 tests pass)**
+**Built and tested offline (148 tests pass)**
 
 - [x] Contract names, verdict rules, right of way, agreements, landing check
 - [x] Compatible changes: old calls keep working, so no hold
@@ -202,6 +202,8 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Storage that loses nothing when agents write at once
 - [x] Page, panel, "Connect your agent" tab, logo. Both screens have automatic tests
 - [x] A person can withdraw a stuck plan
+- [x] "What happened" on the page, and three Rovo buttons: ask why, help me decide, summary
+- [x] Live view of all agents side by side, and a replay of real runs
 - [x] `npm run proof` shows the break and the fix with real git merges
 
 **Proven on the live site**
@@ -213,7 +215,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Account ids stay out of every reply
 - [x] Compatible change gets a caution, and a broken harmless promise does not land
 - [x] The new version on screen: landing order and icon
-- [ ] **Withdraw plan** in the panel
+- [ ] **Withdraw plan** in the panel, "What happened" and the Rovo buttons
 - [x] `finish-plan` against an accepted agreement: broken refused, kept landed, and the other side waited its turn
 - [ ] Screens in light and dark mode, a narrow window, keyboard only
 - [ ] Two different people get two different owners

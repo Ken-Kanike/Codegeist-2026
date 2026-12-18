@@ -25,7 +25,13 @@ Types are in `src/frontend/shared.ts` and `src/core/types.ts`. Need a field that
 
 `getBoard` gives each plan a verdict but not the reasons. For reasons, call `getPlan` for that work item.
 
-`getBoard` also gives `landingOrder`: `steps` (work item, step number, what it waits for), `circular` (work that waits in a circle) and `undecided` (work that waits for Accept or Reject). The page shows it only when the order matters. `getPlan` gives `landAfter`, the work items that must land first.
+`getBoard` also gives `landingOrder`: `steps` (work item, step number, what it waits for), `circular` (work that waits in a circle) and `undecided` (work that waits for Accept or Reject). The page shows it only when the order matters. `timeline` lists what happened, oldest first. The page shows it newest first. `getPlan` gives `landAfter`, the work items that must land first.
+
+## Rovo buttons
+
+`AskRovo` opens Rovo chat with a question. It shows nothing on a site without Rovo. Used for **Ask Rovo why** (each plan on hold), **Help me decide** (agreement card) and **Give me a summary** (top of the page).
+
+In an `Inline`, never put two `Text` side by side: the second one is drawn lower. Use one `Text`, or wrap one in a `Box`.
 
 ## Colours
 
