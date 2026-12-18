@@ -26,7 +26,7 @@ Buyer: engineering or platform managers on Jira Cloud.
 
 1. Codex takes **PAY-14, refund report**. It files a plan: "I rely on `calculateRefund`". Verdict: **clear**.
 2. Claude Code takes **PAY-12, partial refunds**. Its plan changes `calculateRefund`. Verdict: **hold**. "PAY-14 relies on this today."
-3. Claude proposes the new signature. A yellow card appears in Jira.
+3. Claude proposes the new signature. A card marked "Agreement needed" appears in Jira.
 4. A person presses **Accept**. Both verdicts become **clear**, and each agent gets the agreed signature.
 5. Both finish. The landing check confirms PAY-12 delivered exactly what was agreed. PAY-14 lands after it.
 6. The merge is clean and the tests pass. The same two tasks without Airspace: clean merge, failing tests.

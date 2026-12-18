@@ -39,9 +39,9 @@ The deployed build passed typecheck, 53 tests, the Git merge proof and Forge lin
 
 Before sign-off on 2.12.0, capture the following on the demo site.
 
-1. Open the [dashboard](https://one-atlas-u9t4a.atlassian.net/jira/software/projects/PLAT/apps/eb2f16bb-7b70-4ad4-8b74-440f247c69a1/d52d61b3-35b6-4552-9a64-91188beb131a). Load sample data. Check the 2 / 1 / 1 counts and the Before and After signatures. Take a screenshot before accepting.
+1. Open the dashboard. Load sample data. Check the 2 / 1 / 1 counts and the Before and After signatures. Take a screenshot before accepting.
 2. Accept with the keyboard. Check the success message, 2 / 0 / 0 counts and two Clear verdicts. Confirm refresh from a second session and inspect the connection instructions.
-3. Open [PLAT-1](https://one-atlas-u9t4a.atlassian.net/browse/PLAT-1) and select Airspace from the work item apps. Check a real planned item and an unplanned item. Capture the panel. Repeat layout checks in light and dark mode at wide and narrow widths.
+3. Open PLAT-1 and select Airspace from the work item apps. Check a real planned item and an unplanned item. Capture the panel. Repeat layout checks in light and dark mode at wide and narrow widths.
 4. Coordinate the two-user ownership and hidden-item checks with Junaid, then rehearse the Codex and Claude Code story in section 7 of DHRUV.md. Cursor sign-in remains unverified.
 
 The logo, recording, judge walkthrough and submission are separate outstanding deliverables. Junaid owns the shared status checklist and release.

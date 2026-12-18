@@ -3,7 +3,7 @@
 This is the one page that keeps us on target: what we build, why, how, and what is done.
 If another document disagrees with this page about the goal or the status, this page wins.
 
-**Last updated:** December 17, 2026. **Submission closes:** Tuesday, December 22, 2026, 20:00 UTC. **We submit:** Monday, December 21.
+**Last updated:** December 18, 2026. **Submission closes:** Tuesday, December 22, 2026, 20:00 UTC. **We submit:** Monday, December 21.
 
 **How to use the tick marks**
 
@@ -134,7 +134,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 | Option | Cost | State | Use it for |
 |---|---|---|---|
 | Claude Code sessions on Junaid's computer | Already paid for, counts toward his plan limits | **Works with Airspace today** | Most runs |
-| Codex on Dhruv's computer | Already paid for | Not connected yet | The two-vendor story in the video |
+| Codex on Dhruv's computer | Already paid for | Connected, reads plans | The two-vendor story in the video |
 | OpenCode with a free DeepSeek model, on Junaid's computer | Free model | Runs on demo code. Airspace sign-in not done yet | Worker C, first choice |
 | Gemini API, free tier | Free for some models. Google may use free-tier content to improve its products | Not tried | Backup for worker C |
 | Groq API | The only limits we could read are about 8,000 tokens a minute. We could not confirm the free plan's own limits | Not tried | Backup only. That is tight for an agent that reads code |
@@ -161,11 +161,11 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [ ] One full run with Airspace: plan, hold, accept, build, landing check, merge, tests
 - [x] One full run without Airspace, same tasks: both passed alone, git merged cleanly, the merged tests failed
 - [ ] At least 5 runs of each kind, all recorded in `airspace/docs/trial-results.md`. Without Airspace: 5 of 5 broke after a clean merge. With Airspace: 3 started, none finished
-- [ ] Fix what these runs showed: in 2 of the 3 runs with Airspace, the first worker landed code for the old shape while the other was on hold
+- [ ] Fix what these runs showed: in 2 of the 3 runs with Airspace, the first worker landed code for the old shape while the other was on hold. The rule is fixed and tested offline. A crew run must confirm it
 
 **Level 2: two vendors (Junaid and Dhruv)**
 
-- [ ] Codex connects to Airspace
+- [x] Codex connects to Airspace and reads plans (Dhruv, December 18). Filing a plan is still to try
 - [ ] One full run with Claude Code and Codex, recorded for the video
 
 **Level 3: a third agent on a free key (optional)**
@@ -188,13 +188,13 @@ Start only when level 2 is done. Stop if it does not work after half a day.
 - [x] Claude Code connected to Airspace
 - [x] GitHub repository, rules for both AIs, guide for Dhruv
 - [x] Dhruv invited
-- [ ] Dhruv's own site runs the app
-- [ ] Dhruv's Codex connected to Airspace
+- [x] Dhruv's own site runs the app
+- [x] Dhruv's Codex connected to Airspace
 - [ ] Age and country rules checked for both of us ([rules](https://codegeist2026.devpost.com/rules))
 
 ## 7. Product checklist
 
-**Core: built and tested offline (53 tests pass)**
+**Core: built and tested offline (56 tests pass)**
 
 - [x] Contract names and cleaning
 - [x] Verdict rules and right of way
@@ -219,6 +219,7 @@ Start only when level 2 is done. Stop if it does not work after half a day.
 **Screens (Dhruv)**
 
 - [x] Starter page and panel
+- [x] Screens for page tasks 1 to 7 and the panel merged (pull request 1). The items below stay open until checked in Jira: light, dark, narrow, keyboard
 - [ ] Page tasks 1 to 3: counts, agreement card, readable names
 - [ ] Page tasks 4 to 7: reasons, sample data, "Connect your agent" tab, refresh
 - [ ] Finished panel
@@ -279,6 +280,7 @@ Marketplace listing, code hosting, automatic merging, verdicts made by AI, block
 | Codex is Dhruv's part only | Junaid | Dec 17 | ✅ Decided |
 | Real agents, starting with our own local sessions | Junaid | Dec 17 | ✅ Decided |
 | Folder outside the repository for crew runs | Junaid | Dec 17 | ✅ `Desktop/airspace-crew-runs` |
+| No landing while a proposal on a relied-on contract is undecided | Junaid | Dec 18 | ✅ Built. Junaid can still reverse it |
 | Add a third agent on a free key | Junaid | Sat | Open |
 | Production release and sharing | Junaid | Sun | Open |
 | How judges and users get the code and the scanner | Junaid | Mon | Open |

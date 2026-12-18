@@ -4,6 +4,13 @@ The goal and the status checklist are in the [master plan](../../PLAN.md). This 
 
 Closes Tuesday, December 22, 2026, 20:00 UTC. Build Friday to Sunday, submit Monday, keep Tuesday spare.
 
+## Update: December 18
+
+- Dhruv's pull request 1 is merged: page tasks 1 to 7, the panel and the agent setup tab. Looks in light and dark mode, a narrow window and keyboard use are still to check in Jira.
+- The problem found on December 17 is fixed with tests: a plan cannot land while a proposal on something it relies on is undecided. Still to confirm in a crew run.
+- The page now refreshes without flicker, and the panel shows landed work as landed.
+- These changes are not deployed to Junaid's site yet.
+
 ## Where we stopped: December 17, end of day
 
 **Done:** setup, live checks 1, 2, 3, 4, 6 and 9, two fixes (no account ids in replies, an honest message when a plan lands without a scan), the text for the "Connect your agent" tab, and a draft of the judge instructions. The development version on Junaid's site has both fixes.

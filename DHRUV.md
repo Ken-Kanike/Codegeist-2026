@@ -106,7 +106,7 @@ Your environment is separate from Junaid's, so you cannot break his as long as y
 
 1. Open your site, then **Spaces**, then **Platform Development**. Any space with "software" in its type works.
 2. Look for **Airspace** in the row of tabs. If it is not there, click **More** at the end of the row.
-3. Press **Load sample data**. Expect `SAMPLE-12` on hold, `SAMPLE-14` on caution, and a yellow card.
+3. Press **Load sample data**. Expect `SAMPLE-12` on hold, `SAMPLE-14` on caution, and a card marked **Agreement needed**.
 4. Press **Accept**. Both turn clear.
 
 **See the panel:** open a work item such as `/browse/PLAT-1` on your site. Click the hexagon icon under the title and choose **Airspace**.

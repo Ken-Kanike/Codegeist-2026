@@ -11,7 +11,7 @@ You need a Jira Cloud site where you are an admin.
 3. Press **Load sample data**. Two sample work items appear:
    - `SAMPLE-14` relies on the function `calculateRefund`.
    - `SAMPLE-12` wants to change that function, so it is on **hold**.
-4. Press **Accept** on the yellow card. Both become **clear**, because both sides now build against the same new shape.
+4. Press **Accept** on the card marked **Agreement needed**. Both become **clear**, because both sides now build against the same new shape.
 5. Optional: press **Load sample data** again, open **Ask Rovo**, choose the **Airspace Controller** agent, and ask: "Why is SAMPLE-12 on hold in the repository sample/payments?"
 
 Sample data stays inside Airspace. It does not create or change any Jira work item.
