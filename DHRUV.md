@@ -190,7 +190,7 @@ Then open the pull request that GitHub offers you. Junaid merges it.
 
 ## Part 7: look at the competitors
 
-About 1 hour. Open [gaps and ideas](research/08-gaps-and-ideas.md). The first points are there already. Check them and go further.
+About 1 hour. Open [gaps and ideas](research/08-gaps-and-ideas.md). All links are there under [links to study](research/08-gaps-and-ideas.md#links-to-study), and the first points too. Check them and go further.
 
 - [ ] Open the demo, the video and the README of each project in the list. Try what can be tried without an account
 - [ ] Look through the [Codegeist project gallery](https://codegeist.devpost.com/project-gallery) for projects we have missed. It may stay closed until the contest ends
