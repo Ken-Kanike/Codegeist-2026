@@ -4,7 +4,7 @@
 
 You need a Jira Cloud site where you are an admin.
 
-1. Install Airspace: _(install link follows with the production release)_
+1. Open the install link from our Devpost submission, choose your site and install Airspace. The link is for judges while the contest runs.
 2. Open any software space. Choose **Airspace** in the row of tabs, or under **More**.
 3. Press **Load sample data**. Two sample work items appear:
    - `SAMPLE-14` relies on the function `calculateRefund`.
