@@ -65,8 +65,17 @@ export async function open(load: () => Promise<unknown>, workItem?: string) {
     },
   });
   await load();
-  const settle = (ms = 250) => new Promise((r) => setTimeout(r, ms));
-  await settle(500);
+  const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  /** Waits a given time, or until the screen has loaded and stayed the same for a moment. A busy computer may need longer. */
+  const settle = async (ms?: number) => {
+    if (ms) return void (await pause(ms));
+    for (let quiet = 0, seen = -1, tries = 0; quiet < 4 && tries < 160; tries++) {
+      await pause(50);
+      quiet = frames.length === seen && !/Loading/.test(textOf(tree(doc))) ? quiet + 1 : 0;
+      seen = frames.length;
+    }
+  };
+  await settle();
   return {
     backend, frames, settle,
     text: () => textOf(tree(doc)),

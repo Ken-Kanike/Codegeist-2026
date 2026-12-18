@@ -148,7 +148,9 @@ function compare(board: Board, mine: Plan, theirs: Plan): Finding[] {
           : state.departed
             ? `Your plan no longer matches the agreed shape "${state.agreement!.shape}". ${theirs.workItem} is building against it. Go back to it, or propose a new agreement.`
             : isBreaking(change)
-              ? `${theirs.workItem} relies on this today. Propose an agreement on the new shape before you change it.`
+              ? holdIfLater(change.since, reliance.since) === 'hold'
+                ? `${theirs.workItem} relies on this today. Propose an agreement on the new shape before you change it.`
+                : `${theirs.workItem} relies on this too, but you were first. Go ahead and deliver exactly the shape in your plan. ${theirs.workItem} waits for it.`
               : `${theirs.workItem} relies on this. Its calls keep working with your new shape. Deliver exactly that shape, and do not change what existing calls do.`,
         ...(state.agreement ? { agreementId: state.agreement.id } : {}),
       });
