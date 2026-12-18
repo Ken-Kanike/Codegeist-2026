@@ -19,6 +19,7 @@ import ForgeReconciler, {
   Text,
   xcss,
 } from '@forge/react';
+import { ConnectAgent } from './connect-agent';
 import { ContractList } from './contract-name';
 import { BoardView, LOZENGE, call } from './shared';
 import { AgreementCard } from './agreement-card';
@@ -194,10 +195,7 @@ const App = () => {
         <WorkInProgress onConnect={() => setTab(1)} />
       </TabPanel>
       <TabPanel>
-        <Stack space="space.100">
-          <Heading as="h3">Step 1. Switch the tools on (once, by a site admin)</Heading>
-          <Text>In Atlassian Administration, open Apps &gt; Sites &gt; your site &gt; Connected apps &gt; airspace. Under Details &gt; Tools, choose Enable tools.</Text>
-        </Stack>
+        <ConnectAgent />
       </TabPanel>
     </Tabs>
   );
