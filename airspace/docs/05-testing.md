@@ -2,7 +2,7 @@
 
 ## Automatic
 
-`npm run verify` runs all of these. State on December 18, 2026: 128 tests pass, proof holds.
+`npm run verify` runs all of these. State on December 18, 2026: 132 tests pass, proof holds.
 
 | File | Covers |
 |---|---|

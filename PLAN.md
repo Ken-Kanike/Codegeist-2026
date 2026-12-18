@@ -163,10 +163,11 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Runner tested from start to end with real git. In those tests a stand-in replaces the AI
 - [x] Six finished runs without Airspace: 6 of 6 broke after a clean merge. The rehearsal found the cause in all six ([results](airspace/docs/trial-results.md))
 - [x] Codex connects to Airspace and reads plans (Dhruv)
-- [ ] First full run with Airspace: plan, hold, accept, build, landing check, merge, tests
-- [ ] At least 5 runs with Airspace, all in `airspace/docs/trial-results.md`
+- [x] First full runs with Airspace: 4 of 5 passed. In the fifth, agents found a gap in our rules, now fixed
+- [ ] A full run where a person presses **Accept** (three are waiting: `with-10`, `with-11`, `with-12`)
+- [x] At least 5 runs with Airspace, all in `airspace/docs/trial-results.md`
 - [x] A run with three agents without Airspace: broken in two places, both found by the rehearsal
-- [ ] A run with three agents with Airspace
+- [x] A run with three agents with Airspace: passed
 - [ ] A run with two vendors: OpenCode after Junaid's yes, or Codex with Dhruv
 
 ## 6. Setup checklist
@@ -187,7 +188,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 
 ## 7. Product checklist
 
-**Built and tested offline (128 tests pass)**
+**Built and tested offline (132 tests pass)**
 
 - [x] Contract names, verdict rules, right of way, agreements, landing check
 - [x] Compatible changes: old calls keep working, so no hold
@@ -211,8 +212,9 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] `list-plans`, `file-plan`, `check-plan` and `propose-agreement` work from Claude Code
 - [x] Account ids stay out of every reply
 - [x] Compatible change gets a caution, and a broken harmless promise does not land
-- [ ] The new version on screen: landing order, withdraw, icon
-- [ ] `finish-plan` against an accepted agreement, kept and broken
+- [x] The new version on screen: landing order and icon
+- [ ] **Withdraw plan** in the panel
+- [x] `finish-plan` against an accepted agreement: broken refused, kept landed, and the other side waited its turn
 - [ ] Screens in light and dark mode, a narrow window, keyboard only
 - [ ] Two different people get two different owners
 - [ ] A hidden work item never shows its key

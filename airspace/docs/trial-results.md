@@ -5,24 +5,35 @@ Real AI agents, the same tasks, with and without Airspace. Made by `node demo/cr
 **Read this first.** The sample is small, and the tasks were designed to clash. This is not a general rate.
 
 - Without Airspace: 0 of 6 finished runs passed all tests after the merge. 1 more did not finish.
-- With Airspace: no finished runs yet. 4 did not finish.
+- With Airspace: 4 of 5 finished runs passed all tests after the merge. 7 more did not finish.
 
-| Run | Airspace | Agents | Date | Passed alone | Merge | Merged tests |
-|---|---|---|---|---|---|---|
-| without-1 | Without | Claude Code, Claude Code | 2026-12-17 | 2 of 2 | clean | **fail** |
-| without-2 | Without | Claude Code, Claude Code | 2026-12-17 | 2 of 2 | clean | **fail** |
-| without-3 | Without | Claude Code, Claude Code | 2026-12-17 | 2 of 2 | clean | **fail** |
-| without-4 | Without | Claude Code, Claude Code | 2026-12-17 | 2 of 2 | clean | **fail** |
-| without-5 | Without | Claude Code, Claude Code | 2026-12-17 | 2 of 2 | clean | **fail** |
-| without-6 | Without | Claude Code, Claude Code, OpenCode | 2026-12-18 |  |  | not finished |
-| without-7 | Without | Claude Code, Claude Code, Claude Code | 2026-12-18 | 3 of 3 | clean | **fail** |
-| with-1 | With | Claude Code, Claude Code | 2026-12-17 |  |  | not finished |
-| with-2 | With | Claude Code, Claude Code | 2026-12-17 |  |  | not finished |
-| with-3 | With | Claude Code, Claude Code | 2026-12-17 |  |  | not finished |
-| with-4 | With | Claude Code, Claude Code | unknown |  |  | not finished |
+| Run | Airspace | Agents | Start | Date | Passed alone | Merge | Merged tests |
+|---|---|---|---|---|---|---|---|
+| without-1 | Without | Claude Code, Claude Code | together | 2026-12-17 | 2 of 2 | clean | **fail** |
+| without-2 | Without | Claude Code, Claude Code | together | 2026-12-17 | 2 of 2 | clean | **fail** |
+| without-3 | Without | Claude Code, Claude Code | together | 2026-12-17 | 2 of 2 | clean | **fail** |
+| without-4 | Without | Claude Code, Claude Code | together | 2026-12-17 | 2 of 2 | clean | **fail** |
+| without-5 | Without | Claude Code, Claude Code | together | 2026-12-17 | 2 of 2 | clean | **fail** |
+| without-6 | Without | Claude Code, Claude Code, OpenCode | together | 2026-12-18 |  |  | not finished |
+| without-7 | Without | Claude Code, Claude Code, Claude Code | together | 2026-12-18 | 3 of 3 | clean | **fail** |
+| with-1 | With | Claude Code, Claude Code | together | 2026-12-17 |  |  | not finished |
+| with-2 | With | Claude Code, Claude Code | together | 2026-12-17 |  |  | not finished |
+| with-3 | With | Claude Code, Claude Code | together | 2026-12-17 |  |  | not finished |
+| with-4 | With | Claude Code, Claude Code | together | unknown |  |  | not finished |
+| with-5 | With | Claude Code, Claude Code | together | 2026-12-18 | 2 of 2 | clean | pass |
+| with-6 | With | Claude Code, Claude Code | together | 2026-12-18 | 2 of 2 | clean | pass |
+| with-7 | With | Claude Code, Claude Code, Claude Code | together | 2026-12-18 | 3 of 3 | clean | pass |
+| with-8 | With | Claude Code, Claude Code | together | 2026-12-18 | 2 of 2 | clean | pass |
+| with-9 | With | Claude Code, Claude Code | change later | 2026-12-18 | 2 of 2 | clean | **fail** |
+| with-10 | With | Claude Code, Claude Code | change later | 2026-12-18 |  |  | not finished |
+| with-11 | With | Claude Code, Claude Code | change later | 2026-12-18 |  |  | not finished |
+| with-12 | With | Claude Code, Claude Code | change later | 2026-12-18 |  |  | not finished |
 
 **Notes**
 
+- with-9: Both agents landed, and the merged tests failed. PLAT-1 landed code for the old shape just before PLAT-2 proposed the new one, and Airspace did not tell PLAT-2 about it. Fixed afterwards on December 18: a breaking change no longer lands until it takes on the landed code that uses it. The run still counts.
 - without-6: PLAT-3 (OpenCode) did not do its task. It started in the wrong folder because of a mistake in the runner, fixed on December 18. So the run does not count.
+
+"Change later" means that the agent that changes the shared function started 10 seconds after the others.
 
 With Airspace, "passed alone" is measured when a work item lands. Work that waited already contains the change it waited for.
