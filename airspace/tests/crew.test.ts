@@ -53,9 +53,11 @@ describe('crew runner', () => {
   }, 60_000);
 
   it('lists every run, also one that stopped half way', () => {
-    crew('start', path.join(folder, 'with-2'), '--with');
+    crew('start', path.join(folder, 'with-2'), '--with', '--change-later');
     const text = crew('summary', folder);
     expect(text).toContain('Without Airspace: 0 of 1 finished runs');
+    expect(text).toContain('| with-1 | With | Claude Code, Claude Code | together |');
+    expect(text).toContain('| with-2 | With | Claude Code, Claude Code | change later |');
     expect(text).toContain('With Airspace: 1 of 1 finished runs passed all tests after the merge. 1 more did not finish.');
   }, 60_000);
 

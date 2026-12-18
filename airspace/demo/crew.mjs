@@ -7,6 +7,7 @@
  *   node demo/crew.mjs summary <folder of runs>   one table of every run, good or bad
  *
  *   --agents claude,opencode,codex                who does the tasks. Two or three names. Default: claude,claude
+ *   --change-later                                the agent that changes shared code starts 10 seconds after the others
  *
  * Use a new folder outside this repository for every run. Inside it, agents would read our project rules.
  * The result is whatever happens. It is saved in <folder>/result.json, good or bad.
@@ -23,6 +24,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.join(here, '..');
 const MAX_ROUNDS = 4;
 const TIME_LIMIT = 15 * 60_000;
+const LATER = process.env.CREW_FAKE_AGENT ? 0.5 : 10; // seconds
 
 // Work item keys must exist on the Jira site you are signed in to.
 const TASKS = [
@@ -139,13 +141,17 @@ function setUp(run, airspace, names) {
   return workers;
 }
 
-async function start(run, airspace, names) {
+async function start(run, airspace, names, changeLater = false) {
   const workers = setUp(run, airspace, names);
-  const state = { airspace, repo: `crew/${path.basename(run)}`, workers, startedAt: new Date().toISOString(), sessions: {}, rounds: [], merges: [] };
+  const state = { airspace, changeLater, repo: `crew/${path.basename(run)}`, workers, startedAt: new Date().toISOString(), sessions: {}, rounds: [], merges: [] };
   save(run, 'state.json', state);
-  console.log(`${workers.map((w) => `${w.key}: ${agents[w.agent].name}`).join(', ')}. Working at the same time...`);
+  console.log(`${workers.map((w) => `${w.key}: ${agents[w.agent].name}`).join(', ')}. Working at the same time${changeLater ? `, the shared change ${LATER} seconds later` : ''}...`);
   const prompt = (w) => `Jira work item ${w.key}: ${w.task}\n\nWork only in this folder. Run the tests with \`npm test\`. Do not commit.`;
-  state.rounds.push(...(await Promise.all(workers.map((w) => work(run, state, w, prompt(w), 1)))));
+  const begin = async (w) => {
+    if (changeLater && w.changesShared) await new Promise((r) => setTimeout(r, LATER * 1000));
+    return work(run, state, w, prompt(w), 1);
+  };
+  state.rounds.push(...(await Promise.all(workers.map(begin))));
   report(state.rounds);
   stopIfOutside(run, state, state.rounds);
   // With Airspace, only work that passed the landing check is merged. Without it, everything is, as usual.
@@ -271,7 +277,7 @@ export function summarize(folder) {
       return {
         name: d.name, airspace, complete, pass: complete && result.mergedTestsPass,
         cells: [
-          d.name, airspace ? 'With' : 'Without', used.map((a) => agents[a].name).join(', '), (state?.startedAt ?? '').slice(0, 10) || 'unknown',
+          d.name, airspace ? 'With' : 'Without', used.map((a) => agents[a].name).join(', '), state?.changeLater ? 'change later' : 'together', (state?.startedAt ?? '').slice(0, 10) || 'unknown',
           complete ? `${alone.filter(Boolean).length} of ${alone.length}` : '', complete ? (result.mergeClean ? 'clean' : 'conflict') : '',
           complete ? (result.mergedTestsPass ? 'pass' : '**fail**') : 'not finished',
         ],
@@ -291,9 +297,10 @@ export function summarize(folder) {
     'Real AI agents, the same tasks, with and without Airspace. Made by `node demo/crew.mjs summary`. Do not edit by hand.', '',
     '**Read this first.** The sample is small, and the tasks were designed to clash. This is not a general rate.', '',
     total(false), total(true), '',
-    '| Run | Airspace | Agents | Date | Passed alone | Merge | Merged tests |', '|---|---|---|---|---|---|---|',
+    '| Run | Airspace | Agents | Start | Date | Passed alone | Merge | Merged tests |', '|---|---|---|---|---|---|---|---|',
     ...rows.map((r) => `| ${r.cells.join(' | ')} |`), '',
     ...(notes.length ? ['**Notes**', '', ...notes, ''] : []),
+    '"Change later" means that the agent that changes the shared function started 10 seconds after the others.', '',
     'With Airspace, "passed alone" is measured when a work item lands. Work that waited already contains the change it waited for.', '',
   ].join('\n');
 }
@@ -307,7 +314,7 @@ async function main([command, folder, ...flags]) {
     if (unknown !== undefined || names.length < 2 || names.length > TASKS.length) throw new Error(`--agents needs two or three of: ${Object.keys(agents).join(', ')}.`);
     const outside = names.filter((n) => agents[n].outsideModel);
     if (outside.length && process.env.CREW_ALLOW_OUTSIDE_MODELS !== 'yes') throw new Error(`${outside.join(', ')} sends what it reads to another company. Off by default. Only the person who owns the code may set CREW_ALLOW_OUTSIDE_MODELS=yes.`);
-    const state = await start(run, mode === '--with', names);
+    const state = await start(run, mode === '--with', names, flags.includes('--change-later'));
     if (!state.airspace) return conclude(run, state);
     if (command === 'run' && (await proceed(run, state, () => askPerson(state)))) return conclude(run, state);
     if (command === 'start') tellPerson(state);
