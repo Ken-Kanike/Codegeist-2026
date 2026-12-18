@@ -2,7 +2,7 @@
 
 --voice local uses the voice built into Windows. --voice edge sends the text in script.json to Microsoft: ask first.
 """
-import argparse, json, pathlib, subprocess, sys, wave
+import argparse, array, json, pathlib, subprocess, sys, wave
 from concurrent.futures import ProcessPoolExecutor
 here = pathlib.Path(__file__).parent.resolve()
 out = here / 'out'
@@ -75,7 +75,13 @@ if __name__ == '__main__':
     rate = 48000; track = bytearray(int(total * rate) * 2)
     for b, _, _, f in lines:
         with wave.open(str(f)) as w: sound = w.readframes(w.getnframes())
-        at = int(b * rate) * 2; track[at:at + len(sound)] = sound
-    with wave.open(str(out / 'voice.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(bytes(track))
-    ff('-framerate', a.fps, '-i', pics / '%05d.jpg', '-i', out / 'voice.wav', '-af', 'loudnorm=I=-16:TP=-1.5', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out / f'airspace-{a.voice}.mp4')
+        at = int(b * rate) * 2
+        track[at:at + len(sound)] = sound
+    samples = array.array('h', bytes(track)); gain = 30000 / max(map(abs, samples))
+    track = array.array('h', (int(x * gain) for x in samples)).tobytes()
+    with wave.open(str(out / 'voice.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(track)
+    # 128k on purpose: the AAC encoder of ffmpeg 9.1 hangs on this voice at 192k.
+    ff('-i', out / 'voice.wav', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', out / 'voice.m4a')
+    ff('-framerate', a.fps, '-i', pics / '%05d.jpg', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-tune', 'animation', '-pix_fmt', 'yuv420p', out / 'picture.mp4')
+    ff('-i', out / 'picture.mp4', '-i', out / 'voice.m4a', '-c', 'copy', '-movflags', '+faststart', out / f'airspace-{a.voice}.mp4')
     print(out / f'airspace-{a.voice}.mp4')
