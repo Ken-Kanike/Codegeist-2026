@@ -18,7 +18,9 @@ Team: Junaid and Dhruv. Closes **Tuesday, December 22, 2026, 20:00 UTC**. We sub
 
 | Folder | What is in it |
 |---|---|
-| `airspace/` | The app, its tests, the demo and all build documents |
+| `airspace/` | The app, its tests, the demo, the website and all build documents. Copied to the public repository [Airspace](https://github.com/Ken-Kanike/Airspace) |
+| `tools/` | `publish.mjs`: makes that copy |
+| `video/` | Makes the demo video from real runs |
 | `research/` | Background: [Atlassian](research/01-atlassian-primer.md), [strategy](research/02-hackathon-strategy.md), [problem statements](research/03-problem-statements.md), [setup](research/04-setup-guide.md), [evidence](research/05-evidence-agent-collisions.md), [rivals](research/06-rivals-and-angle.md), [platform facts](research/07-platform-facts.md) |
 
 ## Status

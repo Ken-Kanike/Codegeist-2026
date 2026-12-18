@@ -28,7 +28,7 @@ Closes Tuesday, December 22, 2026, 20:00 UTC. Build Friday to Sunday, submit Mon
 - **Problem found:** in 2 of those 3 runs, the agent with right of way landed code that uses the old shape, while the other was still on hold. If the new shape is accepted afterwards, the landed code breaks. Decide first whether a plan may land while an open proposal touches what it relies on. Any rule change needs a test.
 - Landing check on the live site: a plan on hold was refused, and real scans landed. Comparing a scan with an accepted agreement is still to do.
 
-The raw runs are on Junaid's computer in `Desktop/airspace-crew-runs`. These test plans expire after 8 hours, so start the runs with Airspace again.
+The raw runs are on Junaid's computer in `Desktop/Codegeist Main/airspace-crew-runs`. These test plans expire after 8 hours, so start the runs with Airspace again.
 
 **Next session, in this order:**
 

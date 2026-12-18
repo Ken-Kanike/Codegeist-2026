@@ -252,7 +252,7 @@ Task details, live check results and risks: [build plan](airspace/docs/03-build-
 
 ## 9. Not building
 
-Marketplace listing, code hosting, automatic merging, verdicts made by AI, blocking Jira workflows, Confluence, agents that edit the same Jira page, a chat between agents, agents hosted in the cloud.
+Marketplace listing before the contest ends (it switches the install link off), code hosting, automatic merging, verdicts made by AI, blocking Jira workflows, Confluence, agents that edit the same Jira page, a chat between agents, agents hosted in the cloud.
 
 **If time runs short, drop in this order:** the run with three agents, the run with two vendors, then the number of trial runs. If only one run exists, we call it one run.
 
@@ -267,11 +267,11 @@ Marketplace listing, code hosting, automatic merging, verdicts made by AI, block
 | Codex is Dhruv's part only | Junaid | Dec 17 | ✅ Decided |
 | All code first, then testing, then Dhruv's presentation work | Junaid | Dec 18 | ✅ Decided |
 | Real agents, starting with our own local sessions | Junaid | Dec 17 | ✅ Decided |
-| Folder outside the repository for crew runs | Junaid | Dec 17 | ✅ `Desktop/airspace-crew-runs` |
+| Folder outside the repository for crew runs | Junaid | Dec 17 | ✅ `airspace-crew-runs`, now next to this repository in `Desktop/Codegeist Main` |
 | No landing while a proposal on a relied-on contract is undecided | Junaid | Dec 18 | ✅ Built. Junaid can still reverse it |
 | Run OpenCode with its free model again | Junaid | Sat | Open |
 | Production release and sharing | Junaid | Sun | Open |
-| How judges and users get the code and the scanner | Junaid | Dec 18 | ✅ A new public repository with only the `airspace` folder. The copy is ready: `git archive HEAD:airspace` leaves our work notes out. Not published yet |
+| How judges and users get the code and the scanner | Junaid | Dec 18 | ✅ The public repository [Airspace](https://github.com/Ken-Kanike/Airspace), a copy of `airspace/` made by `tools/publish.mjs`, without our work notes |
 | No more click testing by Junaid | Junaid | Dec 18 | ✅ The two-person checks stay covered by automatic tests only, unless a second account turns up |
 
 ## 11. How we know we succeeded

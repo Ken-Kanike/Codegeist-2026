@@ -9,6 +9,7 @@ Read this first. It applies to Claude Code (Junaid) and Codex (Dhruv).
 - An agent files a plan before coding, gets **clear / caution / hold**, agrees on the new shape, and proves at the end that the code kept it.
 - The goal, the agent crew and the status checklist are in `PLAN.md`. Read it before you start new work.
 - The app is in `airspace/`. Background reading is in `research/`.
+- There are two repositories, see [Two repositories](#two-repositories).
 - Submission closes **Tuesday, December 22, 2026, 20:00 UTC**. We aim to submit on Monday.
 
 ## Who owns what
@@ -80,6 +81,21 @@ On Windows, run every `forge` command in PowerShell, never in Git Bash. In Git B
 9. Every bug fix and rule change in `src/core/` needs a test.
 10. Check Forge APIs with the `forge` MCP server or the official docs. Do not guess a module, prop or scope.
 11. Keep it small. Build what `airspace/docs/` asks for and nothing more.
+
+## Two repositories
+
+| Folder in `Desktop/Codegeist Main` | GitHub | Who sees it | Edit here? |
+|---|---|---|---|
+| `Codegeist 2026` | `Ken-Kanike/Codegeist-2026` | Only us | Yes. All work happens here |
+| `Airspace` | `Ken-Kanike/Airspace` | Everyone | No. It is a copy of `airspace/` |
+
+To update the public one: commit here, run `node tools/publish.mjs`, read the list of changes, then commit and push in `Airspace`.
+The script leaves out our notes (listed in `airspace/.gitattributes`) and stops if a line looks private. A fix someone makes in
+the public repository must be brought back here first, or the next copy overwrites it.
+
+In the public repository, a push to `main` runs the tests and updates the website. A tag such as `v1.0.1` makes a release with the
+scanner. Raise the version in `airspace/package.json`, `package-lock.json` and `airspace/cli/package.json` first, and the
+`cli@v...` examples in `airspace/cli/README.md` and `airspace/site/index.html`.
 
 ## Words we use
 
