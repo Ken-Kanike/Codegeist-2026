@@ -1,19 +1,28 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import ForgeReconciler, {
+  Box,
   Button,
   ButtonGroup,
   Code,
   DynamicTable,
   EmptyState,
   Heading,
+  Inline,
   Lozenge,
   SectionMessage,
   Select,
   Spinner,
   Stack,
   Text,
+  xcss,
 } from '@forge/react';
 import { BoardView, LOZENGE, call } from './shared';
+
+const summaryCardStyles = xcss({
+  flexGrow: 1,
+  width: '10rem',
+  borderRadius: 'radius.small',
+});
 
 /**
  * Starter version: correct data and working buttons, plain layout.
@@ -68,6 +77,12 @@ const App = () => {
   if (!repos && !error) return <Spinner label="Loading Airspace" />;
 
   const proposed = board?.agreements.filter((a) => a.status === 'proposed') ?? [];
+  const activePlans = board?.plans.filter((p) => p.status === 'active') ?? [];
+  const summary = [
+    { label: 'In progress', count: activePlans.length },
+    { label: 'On hold', count: activePlans.filter((p) => p.verdict === 'hold').length },
+    { label: 'Agreements needed', count: proposed.length },
+  ];
 
   return (
     <Stack space="space.300">
@@ -88,6 +103,18 @@ const App = () => {
           value={repo ? { label: repo, value: repo } : undefined}
           onChange={(option: { value: string }) => void run(() => show(option.value))}
         />
+      )}
+      {board && (
+        <Inline space="space.200" shouldWrap alignBlock="stretch">
+          {summary.map(({ label, count }) => (
+            <Box key={label} backgroundColor="elevation.surface.sunken" padding="space.200" xcss={summaryCardStyles}>
+              <Stack space="space.050">
+                <Heading as="div" size="xlarge">{String(count)}</Heading>
+                <Text color="color.text.subtle">{label}</Text>
+              </Stack>
+            </Box>
+          ))}
+        </Inline>
       )}
       {proposed.map((a) => (
         <SectionMessage key={a.id} appearance="warning" title={`Agreement needed: ${a.parties.join(' and ')}`}>
