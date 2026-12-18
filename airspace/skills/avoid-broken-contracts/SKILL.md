@@ -57,6 +57,8 @@ updated lists first. Entries you already had keep their place in line.
 3. Call `finish-plan` with the `changes` text it prints as `actualChanges`, and `scanned` set to true.
 4. If it does not land, fix each blocking item and call it again. Never edit the scanner output to make it pass.
    If it waits for a person to decide a proposed shape, tell the user and stop. Do not merge.
+   **outdated** means other work landed since you filed. Bring the main branch into yours. Adapt the code, also the calls
+   in files that other work added. Run the tests, call `file-plan` again with every file you now change, then finish.
 
 If other finished branches wait to be merged too, commit your work and rehearse the merge first:
 `node <airspace>/cli/airspace.mjs rehearse --base <main branch> --branches <yours>,<others>`. It merges them in a throwaway

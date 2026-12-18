@@ -131,9 +131,12 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
         );
         return { board: finished.board, result: finished };
       });
+      const blockedBy = (...kinds: string[]) => report.items.some((i) => i.blocking && kinds.includes(i.result));
       const next = !report.landed
-        ? report.items.some((i) => i.blocking && i.result !== 'waiting')
+        ? blockedBy('broken', 'missing', 'undeclared')
           ? 'Not landed. Fix every blocking item, then call finish-plan again.'
+          : blockedBy('outdated')
+            ? 'Not landed. Other work has landed since you filed. Bring it into your branch, adapt and test, call file-plan again, then finish-plan. If you cannot update the branch, tell the user and stop.'
           : report.items.some((i) => i.blocking)
             ? 'Not landed yet. Your code may be fine, but it has to wait. Tell the user what it waits for, and stop.'
             : 'Not landed. The code breaks other work in progress. Read the hold, then propose an agreement or change the code.'

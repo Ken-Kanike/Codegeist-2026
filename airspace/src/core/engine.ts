@@ -132,8 +132,12 @@ function compare(board: Board, mine: Plan, theirs: Plan): Finding[] {
         ...(agreement ? { agreementId: agreement.id } : {}),
       });
     }
-    for (const reliance of landed ? [] : theirs.reliesOn) {
+    for (const reliance of theirs.reliesOn) {
       if (change.kind === 'add' || !contractsMatch(change.contract, reliance.contract)) continue;
+      if (landed) {
+        if (isBreaking(change)) add({ type: 'breaks-other', level: 'caution', subject: change.contract, brief: usedByLanded(theirs, change) });
+        continue;
+      }
       const state = agreementState(board, change);
       add({
         type: 'breaks-other',
@@ -178,7 +182,7 @@ function compare(board: Board, mine: Plan, theirs: Plan): Finding[] {
           ? `Agreed shape: "${state.agreement!.shape}". Build against it now, even though your branch still has the old one. ${
               landed ? `${theirs.workItem} has landed, so update your branch.` : `Merge after ${theirs.workItem}.`
             }`
-          : `${describe(theirs, other)}${other.kind === 'signature' && !isBreaking(other) ? ' Calls written for the old shape keep working.' : ''}`,
+          : `${describe(theirs, other)}${other.kind === 'signature' && !isBreaking(other) ? ' Calls written for the old shape keep working.' : ''}${landed && isBreaking(other) ? ' Update your branch, build against the new shape, and file your plan again.' : ''}`,
         ...(state.agreement ? { agreementId: state.agreement.id } : {}),
       });
     }
@@ -208,6 +212,16 @@ function compare(board: Board, mine: Plan, theirs: Plan): Finding[] {
     }
   }
   return found;
+}
+
+/** The files of landed work that may call this contract, without the file the contract itself is in. */
+const callersOf = (landed: Plan, change: Change) => landed.files.filter((f) => !change.contract.startsWith(`code:${f}#`));
+
+function usedByLanded(landed: Plan, change: Change): string {
+  const files = callersOf(landed, change);
+  return `${landed.workItem} has landed code that uses the old shape. Update your branch and change its calls too.${
+    files.length ? ` File your plan again with the files you change there: ${files.join(', ')}.` : ''
+  }`;
 }
 
 function describe(plan: Plan, change: Change): string {
@@ -255,7 +269,11 @@ export function proposeAgreement(
     throw new AirspaceError(`The plan for ${input.workItem} does not mention ${input.contract}.`);
   }
   if (changers.length === 0) throw new AirspaceError(`No active plan changes ${input.contract}, so there is nothing to agree.`);
-  if (parties.length < 2) throw new AirspaceError(`No other active plan touches ${input.contract}. Carry on.`);
+  if (parties.length < 2) {
+    const mine = proposer.changes.find((c) => contractsMatch(c.contract, input.contract) && isBreaking(c));
+    const landed = mine && current.plans.find((p) => p.status === 'landed' && (p.landedAt ?? 0) > proposer.filedAt && p.reliesOn.some((r) => contractsMatch(r.contract, input.contract)));
+    throw new AirspaceError(`No other active plan touches ${input.contract}. ${landed ? usedByLanded(landed, mine) : 'Carry on.'}`);
+  }
 
   const agreement: Agreement = {
     id: input.id,
@@ -424,17 +442,35 @@ export function finishPlan(
     return real && !agreementFor(current, c.contract) ? { ...real, since: c.since } : c;
   };
   // Record undeclared changes on the plan so that every other plan sees them from now on.
-  const widened: Plan = {
-    ...plan,
-    updatedAt: now,
-    changes: [...plan.changes.map(asBuilt), ...undeclared.map((c) => ({ ...c, since: now }))],
-  };
+  const widened: Plan = { ...plan, changes: [...plan.changes.map(asBuilt), ...undeclared.map((c) => ({ ...c, since: now }))] };
+
+  // Work that landed since this plan was filed may not be in this branch yet. Filing again shows that it was dealt with.
+  for (const other of current.plans) {
+    if (other.status !== 'landed' || (other.landedAt ?? 0) <= plan.filedAt) continue;
+    for (const change of widened.changes.filter(isBreaking)) {
+      const files = callersOf(other, change);
+      if (!other.reliesOn.some((r) => contractsMatch(r.contract, change.contract)) || !files.length || files.some((f) => plan.files.includes(f))) continue;
+      items.push({ contract: change.contract, result: 'outdated', detail: usedByLanded(other, change), blocking: true });
+    }
+    for (const change of other.changes.filter(isBreaking)) {
+      if (!plan.reliesOn.some((r) => contractsMatch(r.contract, change.contract))) continue;
+      if ((other.landedAt ?? 0) < plan.updatedAt || agreementState(current, change).agreed) continue;
+      items.push({
+        contract: change.contract,
+        result: 'outdated',
+        detail: `${other.workItem} landed a new shape after you filed: "${change.after ?? 'removed'}". Update your branch, build against it, run the tests, then file your plan again.`,
+        blocking: true,
+      });
+    }
+  }
+
   const assessment = assess(current, widened, now);
   const landed = assessment.verdict !== 'hold' && !items.some((i) => i.blocking);
   const next: Plan = landed
     ? {
         ...widened,
         status: 'landed',
+        updatedAt: now,
         landedAt: now,
         changes: widened.changes.map((c) => {
           const real = actual?.find((a) => a.contract === c.contract);

@@ -120,7 +120,7 @@ modules:
       actionVerb: UPDATE
       description: >
         Call when the work is complete, before merging. Compares what the code really changed with the plan
-        and the agreements. Reports kept, broken, missing, undeclared or waiting.
+        and the agreements. Reports kept, broken, missing, undeclared, waiting or outdated.
       inputs:
         workItem:
           title: Work item

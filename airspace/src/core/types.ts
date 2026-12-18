@@ -81,7 +81,7 @@ export interface Assessment {
 
 export interface LandingItem {
   contract: string;
-  result: 'kept' | 'broken' | 'missing' | 'undeclared' | 'waiting';
+  result: 'kept' | 'broken' | 'missing' | 'undeclared' | 'waiting' | 'outdated';
   detail: string;
   blocking: boolean;
 }

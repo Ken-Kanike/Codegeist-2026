@@ -49,7 +49,8 @@ For each other live plan:
 | I rely on something they are still creating | caution |
 | Same file | caution, because git will show it |
 | Same name in another file | caution, "check whether you mean the same thing" |
-| They landed while I was working | caution, with the final shape |
+| They landed a change while I was working | caution, with the final shape |
+| They landed code that uses what I am about to break | caution, with their files |
 
 The verdict is the worst level found.
 
@@ -64,6 +65,15 @@ The verdict is the worst level found.
 **Merge rehearsal.** `airspace rehearse` merges real branches in a temporary git worktree. It compares type errors and broken imports with those of each branch alone, and reports only what the combination adds. With `--test` it also runs the tests.
 
 **Landing while a proposal is open.** A plan that relies on a contract cannot land while another active plan changes that contract and a proposed shape for it is still undecided. After a reject it can land. After an accept it waits for the change to land first. Otherwise code for the old shape could land just before a person accepts the new one.
+
+**Work that has already landed.** Two cases need care, because a branch may be older than the main branch:
+
+- You make a breaking change, and work that landed meanwhile still uses the old shape. Your change lands only after you file again and list one of that work's files. This shows that you took on its calls.
+- Work you rely on landed with a new shape after you filed. You land only after you file again.
+
+Both are an acknowledgement, not a proof. The tests and the merge rehearsal are the proof. Real agents found the first case in trial run `with-9`.
+
+A proposal closes by itself once the change has landed, or once only one side is still active.
 
 **Withdrawing a plan.** If an agent stops for good, its plan would hold others until it expires. A person with edit permission on the work item can withdraw it in the panel. There is no MCP tool for this, so an agent cannot remove a plan that is in its way. A landed plan cannot be withdrawn.
 

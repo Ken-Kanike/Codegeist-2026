@@ -221,10 +221,38 @@ describe('landing check', () => {
     expect(finish(decide(true), 'PAY-14', '', 12).report).toMatchObject({ landed: false, items: [{ detail: expect.stringMatching(/PAY-12 must land first/) }] });
   });
 
+  // Found by real agents in crew run with-9.
+  it('does not land a breaking change while code that already landed still uses the old shape', () => {
+    const b = finish(clash(), 'PAY-14', '', 5).board;
+    expect(verdict(b, 'PAY-12', 6)).toMatchObject({ verdict: 'caution', findings: [{ type: 'breaks-other', brief: expect.stringContaining('src/report.ts') }] });
+    expect(() => proposeAgreement(b, { id: 'x', workItem: 'PAY-12', ownerId: 'me', contract: CALC, shape: NEW, note: '' }, 6)).toThrow(/PAY-14 has landed code/);
+    const first = finish(b, 'PAY-12', CHANGE, 7);
+    expect(first.report).toMatchObject({ landed: false, items: [{ result: 'outdated', blocking: true }] });
+    // Trying again changes nothing. Taking on the calling file does.
+    expect(finish(first.board, 'PAY-12', CHANGE, 8).report.landed).toBe(false);
+    const refiled = file(first.board, 'PAY-12', 9, { changes: CHANGE, files: 'src/calc.ts\nsrc/report.ts' });
+    expect(finish(refiled, 'PAY-12', CHANGE, 10).report.landed).toBe(true);
+    // A change that keeps old calls working needs none of this.
+    const harmless = `${CALC} | signature | ${OLD} ==> refund(amount: number, note?: string): number`;
+    expect(finish(file(b, 'PAY-12', 6, { changes: harmless, files: 'src/calc.ts' }), 'PAY-12', harmless, 7).report.landed).toBe(true);
+  });
+
+  it('does not land work built before the shape it relies on changed, until it is filed again', () => {
+    const start = file(file(emptyBoard('a/b'), 'PAY-12', 1, { changes: CHANGE, files: 'src/calc.ts' }), 'PAY-14', 2, { reliesOn: CALC, files: 'src/report.ts' });
+    const b = finish(start, 'PAY-12', CHANGE, 3).board;
+    const first = finish(b, 'PAY-14', '', 4);
+    expect(first.report).toMatchObject({ landed: false, items: [{ result: 'outdated', detail: expect.stringContaining(NEW) }] });
+    expect(finish(first.board, 'PAY-14', '', 5).report.landed).toBe(false);
+    const refiled = file(first.board, 'PAY-14', 6, { reliesOn: CALC, files: 'src/report.ts' });
+    expect(finish(refiled, 'PAY-14', '', 7).report.landed).toBe(true);
+  });
+
   it('ignores an open proposal once nobody is still changing the contract', () => {
     const open = proposeAgreement(clash(), { id: 'x', workItem: 'PAY-12', ownerId: 'me', contract: CALC, shape: NEW, note: '' }, 3).board;
     const done = { ...open, plans: open.plans.map((p) => (p.workItem === 'PAY-12' ? { ...p, status: 'landed' as const, landedAt: 5 } : p)) };
-    expect(finish(done, 'PAY-14', '').report.landed).toBe(true);
+    // The proposal does not block any more. The shape that landed does, until PAY-14 is filed again.
+    expect(finish(done, 'PAY-14', '').report.items.map((i) => i.result)).toEqual(['outdated']);
+    expect(finish(file(done, 'PAY-14', 11, { reliesOn: CALC }), 'PAY-14', '', 12).report.landed).toBe(true);
   });
 
   it('warns work that was under way when a change landed, but not work that started later', () => {
