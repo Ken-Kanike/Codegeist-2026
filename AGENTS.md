@@ -13,12 +13,12 @@ Read this first. It applies to Claude Code (Junaid) and Codex (Dhruv).
 
 ## Who owns what
 
-Changed on December 18, 2026: Junaid finishes all the code. Dhruv makes the video and the submission.
+Changed on December 18, 2026: Junaid finishes all the code, the video and the texts. Dhruv is not available for more than posting them.
 
 | Area | Owner | Others |
 |---|---|---|
 | All code, tests, docs, the manifest and releases | Junaid | Ask before editing |
-| `airspace/docs/06-video-and-submission.md`, `airspace/media/` and the Devpost text | Dhruv | Junaid reviews facts |
+| `video/`, `airspace/media/`, `airspace/docs/06-video-and-submission.md` | Junaid | Dhruv posts the result on YouTube and Devpost |
 
 If a task needs a change in the other person's area, stop and tell your user exactly what is needed and why.
 

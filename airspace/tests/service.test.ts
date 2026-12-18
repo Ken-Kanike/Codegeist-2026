@@ -35,14 +35,14 @@ function setup(options: { hidden?: string[]; canEdit?: boolean } = {}) {
 describe('service', () => {
   it('runs the whole demo story', async () => {
     const { service } = setup();
-    await service.filePlan({ repo, workItem: 'PAY-14', reliesOn: CALC }, 'dhruv');
-    const held = await service.filePlan({ repo, workItem: 'PAY-12', changes: `${CALC} | signature | refund(a) ==> refund(o)` }, 'junaid');
+    await service.filePlan({ repo, workItem: 'PAY-14', reliesOn: CALC }, 'ben');
+    const held = await service.filePlan({ repo, workItem: 'PAY-12', changes: `${CALC} | signature | refund(a) ==> refund(o)` }, 'ana');
     expect(held.verdict).toBe('hold');
-    const { agreement } = await service.proposeAgreement({ repo, workItem: 'PAY-12', contract: CALC, shape: 'refund(o)' }, 'junaid');
+    const { agreement } = await service.proposeAgreement({ repo, workItem: 'PAY-12', contract: CALC, shape: 'refund(o)' }, 'ana');
     await service.decide({ repo, id: agreement.id, accept: true }, 'lead');
     expect((await service.checkPlan({ repo, workItem: 'PAY-12' })).verdict).toBe('clear');
-    expect((await service.finishPlan({ repo, workItem: 'PAY-12', actualChanges: `${CALC} | signature | refund(o)` }, 'junaid')).landed).toBe(true);
-    expect((await service.finishPlan({ repo, workItem: 'PAY-14', scanned: true }, 'dhruv')).landed).toBe(true);
+    expect((await service.finishPlan({ repo, workItem: 'PAY-12', actualChanges: `${CALC} | signature | refund(o)` }, 'ana')).landed).toBe(true);
+    expect((await service.finishPlan({ repo, workItem: 'PAY-14', scanned: true }, 'ben')).landed).toBe(true);
   });
 
   it('never reveals a work item the caller cannot see', async () => {
@@ -59,14 +59,14 @@ describe('service', () => {
   it('never returns account ids', async () => {
     const { service, boards } = setup();
     const replies: unknown[] = [];
-    replies.push(await service.filePlan({ repo, workItem: 'PAY-14', reliesOn: CALC }, 'acct-dhruv'));
-    replies.push(await service.filePlan({ repo, workItem: 'PAY-12', changes: `${CALC} | signature | refund(a) ==> refund(o)` }, 'acct-junaid'));
-    const proposed = await service.proposeAgreement({ repo, workItem: 'PAY-12', contract: CALC, shape: 'refund(o)' }, 'acct-junaid');
+    replies.push(await service.filePlan({ repo, workItem: 'PAY-14', reliesOn: CALC }, 'acct-ben'));
+    replies.push(await service.filePlan({ repo, workItem: 'PAY-12', changes: `${CALC} | signature | refund(a) ==> refund(o)` }, 'acct-ana'));
+    const proposed = await service.proposeAgreement({ repo, workItem: 'PAY-12', contract: CALC, shape: 'refund(o)' }, 'acct-ana');
     replies.push(proposed);
     replies.push(await service.decide({ repo, id: proposed.agreement.id, accept: true }, 'acct-lead'));
     replies.push(await service.checkPlan({ repo, workItem: 'PAY-12' }));
     replies.push(await service.listPlans({ repo }));
-    replies.push(await service.finishPlan({ repo, workItem: 'PAY-14', scanned: true }, 'acct-dhruv'));
+    replies.push(await service.finishPlan({ repo, workItem: 'PAY-14', scanned: true }, 'acct-ben'));
     expect(JSON.stringify(replies)).not.toContain('acct-');
     // The record of who decided is still kept.
     expect(boards.get(repo)?.agreements[0]?.decidedBy).toBe('acct-lead');

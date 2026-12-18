@@ -2,3 +2,4 @@
 /docs/03-build-plan.md export-ignore
 /docs/06-video-and-submission.md export-ignore
 /media/frontend-handoff.md export-ignore
+/.gitattributes export-ignore

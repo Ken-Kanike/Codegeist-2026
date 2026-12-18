@@ -1,42 +1,42 @@
-# Video and submission (Dhruv)
+# Video and submission
 
-## What you produce
+Claude prepares everything on this page. Dhruv posts it. Junaid approves it first.
 
-| Item | Detail | Due |
+## What we hand over
+
+| Item | Where | State |
 |---|---|---|
-| Demo video | Under 5 minutes, aim for 3. **Public** on YouTube, not unlisted | Mon Dec 21 |
-| Thumbnail | 1280 x 720, readable when small | Mon Dec 21 |
-| 4 to 6 screenshots | 3:2 ratio | Sun Dec 20 |
-| Logo | Done: `media/logo.svg` and `media/logo.png` | Done |
-| Devpost text | Draft below | Sun Dec 20 |
-| Testing instructions | Junaid writes, you follow them on a clean site to prove they work | Sun Dec 20 |
+| Demo video, about 2:10, with captions | `video/out/`, made by `python video/make.py` | Draft with a computer voice |
+| Caption file | `video/out/airspace.srt` | Made together with the video |
+| Thumbnail 1280 x 720 and screenshots 3:2 | `airspace/media/` | Ready |
+| Logo | `airspace/media/logo.png` | Ready |
+| Devpost text | Below | Ready, links missing |
+| Testing instructions | [For judges](07-judge-instructions.md) | Ready, install link missing |
 
-Read the [official rules](https://codegeist2026.devpost.com/rules) and the submission form on Friday. If they disagree with this page, they win. Tell Junaid.
+The [official rules](https://codegeist2026.devpost.com/rules) win over this page.
 
-## Video script (about 3 minutes)
+## What Dhruv does
 
-| Time | Picture | Words |
-|---|---|---|
-| 0:00 | Terminal: `npm run proof`, first row | "Two AI agents, working at the same time. Both finish. Both pass their tests. Put their work together, and it is broken." |
-| 0:15 | The two files side by side, one name highlighted | "One agent changed a function. The other was building on the old version. Neither knew about the other, and nothing warned them." |
-| 0:35 | Logo | "This is Airspace, for Jira. It lets agents agree before they build." |
-| 0:45 | Codex files PAY-14: clear | "Codex starts a refund report. It tells Airspace which function it relies on." |
-| 1:05 | Claude Code files PAY-12: hold | "Claude Code wants to change that function. Airspace says hold, and says why." |
-| 1:30 | Agreement card, press Accept | "Claude proposes the new shape. A person accepts it. Now both can keep going." |
-| 1:55 | Both agents finish, landing check | "Before merging, Airspace compares the real code with the promise." |
-| 2:15 | Merge, tests pass | "Same two tasks. This time it works." |
-| 2:30 | Rovo explains the hold | "Anyone can ask Rovo what is going on." |
-| 2:45 | Architecture picture | "The rules are fixed, so the same plans always get the same answer. Code stays on your machine. Everything runs on Atlassian." |
-| 3:00 | Logo and link | "Airspace. Agree before you build." |
+1. Upload the video to YouTube as **Public**, not unlisted. Upload the caption file too. Use the thumbnail.
+2. Fill in Devpost with the text below. Add the screenshots, the video link, the install link, the repository link and the app ID.
+3. Add both team members. Open the video and all links in a private browser window.
+4. Submit on Monday, December 21. Changes are allowed until Tuesday, 20:00 UTC.
 
-### Recording
+## How the video is made
 
-- Record real runs. You may cut waiting time. Put "waiting time cut" on screen when you do. Never stage a result.
-- 1920 x 1080, large fonts, notifications off, bookmarks bar hidden.
-- Check every frame for tokens, email addresses and private tabs.
-- Music only if it is clearly licensed for this use. No music is fine.
-- Add captions. Correct the automatic ones by hand.
-- Do not show other companies' logos beyond what appears naturally in the tools.
+The words are in `video/script.json`. The pictures come from real material only:
+
+| Part | Source |
+|---|---|
+| Agents side by side, without Airspace | The log of run `without-8` |
+| Agents side by side, with Airspace | The log of run `with-14`, marked as a replay |
+| Git history and test results | `git log` and `npm test` in the merged code of these two runs |
+| Jira and Rovo | Screenshots of the live site, taken by Junaid during run `with-14` |
+| Pull request check | Screenshot of the real run on GitHub, for a break we made on purpose |
+
+`node video/data.mjs <folder of runs>` reads the runs again. `python video/make.py --stills` makes one picture for each sentence, to check it quickly.
+
+Rules: never stage a result, say when it is a replay, show no email address, token or private tab, and use only the claims below.
 
 ## Claims we may use
 
@@ -71,16 +71,18 @@ Use these words or weaker ones. Nothing stronger.
 
 **How we built it.** Forge, with one `rovo:mcp` module exposing five tools, a Rovo agent, an open `SKILL.md`, UI Kit screens and Forge storage. Verdicts come from fixed, tested rules that read signatures and tell a breaking change from a harmless one. Airspace also works out a safe landing order for all plans. A local scanner for TypeScript, JavaScript and Python checks the finished code, checks pull requests, and rehearses merges in a throwaway copy. No outside servers and no AI keys.
 
-**Challenges.** _Draft from what really happened. Update after the trial._
+**Challenges.**
 
 - Our first rules held every signature change, also harmless ones such as a new optional parameter. Now Airspace reads both signatures and holds only what breaks old calls. When it cannot read one, it counts as breaking.
 - Real agents found a gap our tests had missed. In 2 of our first 3 runs with Airspace, one agent landed code for the old shape while the new shape was still waiting for a person. Now work cannot land until that is decided. Later, in run `with-9`, both agents landed and the merged tests failed, because the second one never heard about code that had landed a moment earlier. That run is in our results, and the rule that catches it is in the app. In run `with-13` the same thing happened again, and the rule caught it.
 - Three runs got stuck after a person had accepted. The agents had built exactly the agreed shape, but our check called it broken, because of one semicolon. The agents told us so in their reports. No test of ours had looked at that.
 - Two agents can file at the same instant. Each write is accepted only if nobody else wrote first. Otherwise Airspace judges again.
 
-**Accomplishments.** _Real ones only, for example the trial result._
+**Accomplishments.** We tested with real Claude Code sessions, each in its own copy of the code. Without Airspace, 0 of 7 finished runs passed all tests after the merge. With Airspace, 7 of 8 did. The sample is small and the tasks were designed to clash, so this is not a general rate. Seven more runs with Airspace did not finish, three of them because of our own mistake, which we fixed. Every run is in the repository, also the bad ones.
 
-**What we learned.** _Draft. Update the numbers from the trial results._
+In one of these runs the landing check refused the first try, because the code did not match the agreed shape. The agent read the reason, repaired the code and landed.
+
+**What we learned.**
 
 - Passing tests and a clean merge say little when agents work apart. In our 7 finished runs without Airspace, every agent passed its own tests, every merge was clean, and the merged tests failed every time. The sample is small and the tasks were designed to clash.
 - A promise is worth little without a check. A plan can promise a harmless change and the code can still break it, so Airspace judges the finished code and not the plan.
@@ -91,10 +93,10 @@ Use these words or weaker ones. Nothing stronger.
 
 - [ ] Video is public and plays in a private browser window
 - [ ] The installation link works on a site that never had the app
-- [ ] Dhruv followed the testing instructions with no help
+- [ ] The testing instructions work from start to end with the production version
 - [ ] App ID copied from the developer console
 - [ ] Team members added on Devpost
-- [ ] Judges can open the code (see task 18 in the build plan)
+- [ ] Judges can open the public repository
 - [ ] No token, email address or private note in the video, screenshots or repository
 - [ ] "Experience building with Forge" answered with specific, honest feedback
 - [ ] Submitted on Monday. Changes are still allowed until Tuesday 20:00 UTC

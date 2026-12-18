@@ -1,0 +1,114 @@
+<!doctype html><meta charset="utf-8"><title>Airspace video</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#0d1729;color:#eef3fb;font:32px/1.4 "Segoe UI",sans-serif}
+.scene{position:absolute;inset:0;padding:64px 80px 150px;display:none;flex-direction:column;gap:28px}
+h1{font-size:58px;line-height:1.15;font-weight:650;letter-spacing:-.5px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.tag{font-size:25px;color:#a9b8d0;border:2px solid #34476b;border-radius:99px;padding:8px 24px;white-space:nowrap}
+.cols{display:flex;gap:36px;flex:1;min-height:0}
+.col{flex:1;background:#14213a;border:2px solid #24365a;border-radius:20px;padding:28px 32px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.who{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:33px}
+.task{color:#a9b8d0;font-size:26px;margin:6px 0 16px;min-height:72px}
+.state{font-size:26px;font-weight:650;padding:4px 18px;border-radius:99px;background:#24365a}
+.log{font:26px/1.45 "Cascadia Mono",Consolas,monospace;flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;border-top:2px solid #24365a;padding-top:14px}
+.log div{padding-left:88px;text-indent:-88px}
+.log i{font-style:normal;color:#7185a6;display:inline-block;width:88px;text-indent:0}
+.dim{color:#8ea1c0}.green{color:#5fe0b7}.red{color:#ff8585}.yellow{color:#ffd06b}.b{font-weight:700}
+pre{font:30px/1.55 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap}
+.big{font-size:190px;font-weight:700;line-height:1;letter-spacing:-5px}
+.center{align-items:center;justify-content:center;text-align:center}
+.src{color:#a9b8d0;font-size:26px}
+.shot{flex:1;position:relative;overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 20px 70px #0008}
+.shot img{position:absolute;transform-origin:0 0;left:0;top:0}
+.ring{position:absolute;border:6px solid #ff9f1c;border-radius:14px;box-shadow:0 0 0 6px #ff9f1c33}
+.cap{position:absolute;left:0;right:0;bottom:38px;text-align:center;z-index:9}
+.cap span{background:#050b16e8;border-radius:14px;padding:12px 30px;font-size:36px;font-weight:500;display:inline-block;max-width:1640px}
+.card{background:#14213a;border:2px solid #24365a;border-radius:20px;padding:40px}
+.bar{height:60px;border-radius:10px;background:#24365a;overflow:hidden;display:flex;gap:6px}
+.bar b{flex:1}
+</style>
+<div id="root"></div><div class="cap"><span id="cap"></span></div>
+<script>
+let scenes=[],total=0;
+const $=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
+const esc=(s)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ease=(x)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+const show=(el,t,at,len=.45)=>{const p=ease((t-at)/len);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*18}px)`};
+const clock=(s)=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const TASK={'PLAT-1':'Add up refunds in a report, using calculateRefund.','PLAT-2':'Partial refunds: calculateRefund takes an amount and a reason.'};
+const logo=(n)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#1B2A4A"/><g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 5.2C9 5.2 8.4 9.9 12.6 9.9H19.4" stroke="#fff"/><path d="M4.6 18.8C9 18.8 8.4 14.1 12.6 14.1H19.4" stroke="#4CC9A6"/></g></svg>`;
+
+// Steps of a real run. `marks` ties a real moment to the sentence that talks about it.
+function replay(title,tag,run,round,marks,from=0){
+  const steps=run.steps.filter(s=>s.round===round);
+  const t0=steps[0].at;
+  const el=$(`<div class="scene"><div class="top"><h1>${title}</h1><span class="tag">${tag}</span></div><div class="cols">${['PLAT-1','PLAT-2'].map(k=>`<div class="col" data-k="${k}"><div class="who"><span>${k} &nbsp;<span class="dim">AI agent</span></span><span class="state"></span></div><div class="task">${TASK[k]}</div><div class="log"></div></div>`).join('')}</div></div>`);
+  return {el,f(t,d,s){
+    const pts=[[0,0],...marks.map(([line,test])=>[s.at[line]+.35,steps.find(test).at-t0]),[d-.5,steps.at(-1).at-t0+.01]].sort((a,b)=>a[0]-b[0]);
+    let now=pts.at(-1)[1];
+    for(let i=1;i<pts.length;i++)if(t<pts[i][0]){const[a,b]=[pts[i-1],pts[i]];now=a[1]+(b[1]-a[1])*Math.max(0,(t-a[0])/(b[0]-a[0]||1));break}
+    for(const c of el.querySelectorAll('.col')){
+      const mine=steps.filter(x=>x.key===c.dataset.k&&x.at-t0<=now+.001);
+      c.querySelector('.log').innerHTML=mine.slice(-14).map(x=>`<div class="${x.colour} ${x.bold?'b':''}"><i>${clock(x.at-t0)}</i>${esc(x.text)}</div>`).join('');
+      let st=mine.length?'Works':'Starts',col='';
+      if(round===2&&!mine.length)st='Waits for its turn';
+      for(const x of mine){if(/^HOLD/.test(x.text)){st='On hold';col='red'}else if(/^Waits for a person|^NOT LANDED/.test(x.text)){st=round===2?'Refused':'Waits for a person';col='yellow'}else if(/^Edits/.test(x.text)&&st==='Refused'){st='Repairs it';col=''}else if(x.text==='LANDED'){st='Landed';col='green'}else if(/^Stops/.test(x.text)&&st==='Works'){st='Done, tests pass';col='green'}}
+      const b=c.querySelector('.state');b.textContent=st;b.className='state '+col;
+    }}};
+}
+// A real screenshot. The camera moves between frames given as [sentence, x, y, width] in picture pixels.
+function shot(title,src,w,h,cams,rings=[]){
+  const el=$(`<div class="scene"><div class="top"><h1>${title}</h1><span class="tag">Live Jira site, same run</span></div><div class="shot"><img src="shots/${src}.png" width="${w}" height="${h}">${rings.map(()=>'<div class="ring"></div>').join('')}</div></div>`);
+  return {el,f(t,d,s){
+    const box=el.querySelector('.shot'),W=1760,H=box.clientHeight||760;
+    let c=cams[0].slice(1);
+    for(const k of cams.slice(1)){const p=ease((t-s.at[k[0]])/1.1);c=c.map((v,i)=>v+(k[i+1]-v)*p)}
+    const z=W/c[2];el.querySelector('img').style.transform=`translate(${-c[0]*z}px,${-c[1]*z}px) scale(${z})`;
+    el.querySelectorAll('.ring').forEach((r,i)=>{const[l,delay,x,y,rw,rh]=rings[i];r.style.opacity=ease((t-s.at[l]-delay)/.4);Object.assign(r.style,{left:(x-c[0])*z+'px',top:(y-c[1])*z+'px',width:rw*z+'px',height:rh*z+'px'})});
+  }};
+}
+function tests(title,run,good){
+  const el=$(`<div class="scene"><h1>${title}</h1><div class="cols"><div class="col" style="flex:.8"><div class="task" style="min-height:0">git log, after the merge</div><pre>${run.log.map(esc).join('\n')}</pre></div><div class="col"><div class="task" style="min-height:0">All tests, on the merged code</div><pre class="t">${run.tests.map(l=>`<div class="${/^not ok|error:|fail [1-9]/.test(l)?'red b':/^ok/.test(l)?'green':'dim'}">${esc(l)}</div>`).join('')}</pre></div></div></div>`);
+  return {el,f(t,d,s){const c=el.querySelectorAll('.col');show(c[0],t,0);show(c[1],t,good?.5:s.at[1]-.6);[...el.querySelectorAll('.t div')].forEach((x,i)=>x.style.opacity=ease((t-(good?.8:s.at[1]-.3)-i*.16)/.2))}};
+}
+const list=(el,sel,at)=>({el,f(t,d,s){el.querySelectorAll(sel).forEach((x,i)=>show(x,t,at(i,s)))}});
+
+const make={
+ blind:(D)=>replay('Without Airspace','Replay of a real run',D['without-8'],1,[[2,x=>x.text==='Its tests pass']]),
+ broken:(D)=>tests('A clean merge',D['without-8'],false),
+ why:()=>list($(`<div class="scene"><h1>Different files. One broken promise.</h1><div class="cols"><div class="col p"><div class="who">PLAT-2 changed this</div><div class="task" style="min-height:0">src/refunds/calc.ts</div><pre><span class="red">- calculateRefund(
+-   order: Order,
+-   amount: number
+- ): number</span>
+
+<span class="green">+ calculateRefund(
++   order: Order,
++   options: RefundOptions
++ ): number</span></pre></div><div class="col p"><div class="who">PLAT-1 still calls it like this</div><div class="task" style="min-height:0">src/reports/refunds.ts</div><pre>requests.reduce((sum, r) =>
+  sum + calculateRefund(
+    r.order,
+    <span class="red b">r.amount</span>
+  ), 0);</pre><pre class="red b p" style="margin-top:44px">A refund reason is required</pre></div></div></div>`),'.p',(i,s)=>[0,s.at[1],s.at[2]][i]),
+ study:()=>list($(`<div class="scene center"><h1 class="p dim">One agent uses what another one is changing</h1><div class="big red p">105 of 108</div><h1 class="p">runs broke after a clean merge</h1><div class="src p">Tasks built to test exactly this case. "Passes Alone, Fails Together", arXiv 2609.25396</div></div>`),'.p',(i,s)=>i?s.at[1]+i*.35-.5:0),
+ logo:()=>list($(`<div class="scene center"><div class="p">${logo(230)}</div><h1 class="p" style="font-size:104px">Airspace for Jira</h1><h1 class="p green">Agree before you build</h1></div>`),'.p',(i,s)=>[0,.3,s.at[1]][i]),
+ plan:(D)=>replay('With Airspace','Replay of a real run, waiting time cut',D['with-14'],1,[[2,x=>x.text==='CLEAR'],[3,x=>/^HOLD/.test(x.text)],[4,x=>/^Waits for a person/.test(x.text)]]),
+ hold:()=>shot('The team sees it in Jira','hold',1595,742,[[0,20,60,1110],[1,1150,120,445]],[[0,1,28,262,1085,130],[1,.9,1185,186,385,104]]),
+ decide:()=>shot('Rovo explains. A person decides.','decide',900,711,[[0,455,222,445],[1,0,480,455]],[[1,.9,318,612,80,42]]),
+ accepted:()=>shot('Accepted: both can go on','accepted',1587,678,[[0,0,0,1587],[1,20,300,900]],[[0,.6,36,176,1515,58],[1,.9,34,312,220,86]]),
+ history:()=>shot('What happened','history',986,225,[[0,0,-60,986]]),
+ finish:(D)=>replay('The promise is checked','Replay, faster than real time',D['with-14'],2,[[2,x=>/^NOT LANDED/.test(x.text)],[3,x=>x.text==='LANDED']]),
+ works:(D)=>tests('Same two tasks, merged',D['with-14'],true),
+ results:()=>{const row=(n,k,c)=>`<div class="card p" style="flex:1"><h1>${n}</h1><div class="big ${c}" style="font-size:150px;margin:34px 0">${k[0]} of ${k[1]}</div><div class="bar">${Array.from({length:k[1]},(_,i)=>`<b style="background:${i<k[0]?'#4CC9A6':'#e45b5b'}"></b>`).join('')}</div><div style="margin-top:24px">finished runs passed all tests after the merge</div></div>`;
+  return list($(`<div class="scene" style="justify-content:center"><h1>Real agents, the same tasks</h1><div class="cols" style="flex:none">${row('Without Airspace',[0,7],'red')}${row('With Airspace',[7,8],'green')}</div><div class="src">Real Claude Code agents. Small sample, tasks designed to clash. Unfinished runs are not counted here: 1 without, 7 with. Every run is published.</div></div>`),'.p',(i,s)=>s.at[i+1]-.2)},
+ pr:()=>{const s=shot('Also on every pull request','pr',611,310,[[0,0,0,611]],[[0,2,15,236,480,30]]);s.el.querySelector('.tag').textContent='Live GitHub run, broken on purpose';s.el.querySelector('.shot').style.background='#0d1117';return s},
+ how:()=>list($(`<div class="scene" style="justify-content:center"><h1>Built to be trusted</h1><div class="cols" style="flex:none">${[['Fixed rules decide','Never AI. The same plans always get the same verdict. Rovo only explains.'],['Code stays with you','The scanner runs on your machine. Only names and signatures are sent.'],['Runs on Atlassian','Forge, Rovo and five MCP tools. No outside server, no API key.']].map(([a,b])=>`<div class="card p" style="flex:1"><h1 style="font-size:44px;color:#5fe0b7">${a}</h1><div style="margin-top:18px">${b}</div></div>`).join('')}</div></div>`),'.p',(i,s)=>s.at[i]),
+ end:()=>list($(`<div class="scene center"><div class="p">${logo(200)}</div><h1 class="p" style="font-size:104px">Airspace for Jira</h1><h1 class="p green">Agree before you build</h1><div class="src p">Codegeist 2026 &nbsp;|&nbsp; Apps for Software Teams</div></div>`),'.p',(i)=>i*.25),
+};
+window.setup=(timing,D)=>{for(const s of timing){const m=make[s.id](D);document.getElementById('root').append(m.el);scenes.push({...s,...m})}return Promise.all([...document.images].map(i=>i.decode()))};
+window.seek=(T)=>{const s=scenes.findLast(x=>T>=x.start)??scenes[0],t=T-s.start;
+ for(const x of scenes)x.el.style.display=x===s?'flex':'none';
+ s.f(t,s.len,s);s.el.style.opacity=Math.min(ease(t/.3),ease((s.len-t)/.25));
+ const i=s.at.findLastIndex(a=>t>=a-.05),c=document.getElementById('cap');const on=i>=0&&t<s.at[i]+s.dur[i]+.35;
+ c.textContent=on?s.say[i]:'';c.style.visibility=on?'visible':'hidden'};
+</script>

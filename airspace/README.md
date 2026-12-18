@@ -6,6 +6,8 @@ Before an AI agent starts a Jira work item, it tells Airspace what it will chang
 
 An Atlassian Forge app for Jira. Works with Claude Code, Codex, Rovo and other tools that speak MCP, and with people too. Built for Codegeist 2026.
 
+![Airspace in Jira: one plan is on hold, with the reason](media/2-hold-in-jira.png)
+
 ## The problem
 
 Teams now run several AI agents at once. Each agent sees only its own task, so they collide in four ways:
@@ -51,6 +53,8 @@ The sample is small, and the tasks were designed to clash, so this is not a gene
 3. **Agree.** One side proposes the exact new shape. A person accepts it in Jira. Both keep working.
 4. **Order.** With many agents at work, Airspace works out which work has to land first, and names work that waits in a circle.
 5. **Check.** Before merging, a scanner compares the real code with the agreement. Broken promises do not land.
+
+![After a person accepts, both plans are clear and the landing order turns around](media/3-accepted.png)
 
 ## Design choices
 

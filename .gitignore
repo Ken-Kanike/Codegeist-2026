@@ -5,3 +5,7 @@
 
 node_modules/
 .DS_Store
+
+# Made by video/make.py
+video/out/
+__pycache__/

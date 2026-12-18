@@ -242,7 +242,8 @@ Changed on December 18: first all the code, then testing, then the video. Dhruv 
 
 **Phase 3, Sunday and Monday: presentation (Claude prepares, Dhruv posts)**
 
-- [ ] Record, edit, upload the video. Devpost text and screenshots
+- [x] Video draft from real runs (`video/`), thumbnail, gallery pictures and Devpost text
+- [ ] Final voice for the video, then upload it
 - [ ] Both: final checks, then **submit on Monday**
 
 **Tuesday, December 22:** spare day only. Closes 20:00 UTC.
@@ -270,8 +271,8 @@ Marketplace listing, code hosting, automatic merging, verdicts made by AI, block
 | No landing while a proposal on a relied-on contract is undecided | Junaid | Dec 18 | ✅ Built. Junaid can still reverse it |
 | Run OpenCode with its free model again | Junaid | Sat | Open |
 | Production release and sharing | Junaid | Sun | Open |
-| How judges and users get the code and the scanner | Junaid | Dec 18 | ✅ A new public repository with only the `airspace` folder. Not created yet |
-| Two-person check without Dhruv, who is not available | Junaid | Dec 18 | ✅ Junaid does it with a second account |
+| How judges and users get the code and the scanner | Junaid | Dec 18 | ✅ A new public repository with only the `airspace` folder. The copy is ready: `git archive HEAD:airspace` leaves our work notes out. Not published yet |
+| No more click testing by Junaid | Junaid | Dec 18 | ✅ The two-person checks stay covered by automatic tests only, unless a second account turns up |
 
 ## 11. How we know we succeeded
 

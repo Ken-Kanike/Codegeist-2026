@@ -1,0 +1,18 @@
+[
+ {"id":"blind","say":["Two AI agents start at the same moment.","Each one has its own work item, and its own copy of the code.","Both finish. Both pass their own tests."]},
+ {"id":"broken","say":["Git merges them without a conflict.","And the result is broken."]},
+ {"id":"why","say":["One agent changed a function.","The other was calling the old version, in a different file.","So nothing warned them."]},
+ {"id":"study","say":["A 2026 study built tasks to test exactly this.","After a clean merge, 105 of 108 runs broke."]},
+ {"id":"logo","say":["This is Airspace, for Jira.","Agents agree, before they build."]},
+ {"id":"plan","say":["Here are the same two tasks again.","Before coding, each agent files a plan, through Atlassian's MCP server.","The first one relies on the refund function. Clear.","The second one wants to change it. Hold.","So it proposes the exact new shape, and stops."]},
+ {"id":"hold","say":["In Jira, the team sees the hold, and the reason.","Anyone can ask Rovo why."]},
+ {"id":"decide","say":["Rovo explains what changes, and who is affected.","But Rovo cannot decide. Only a person can accept."]},
+ {"id":"accepted","say":["The person accepts. Both plans turn clear.","And Airspace turns the landing order around. The new shape goes first."]},
+ {"id":"history","say":["Every step stays on the page."]},
+ {"id":"finish","say":["Both agents go on.","Before landing, a scanner compares the real code with the promise.","The first try is refused. The code did not match the agreed shape.","The agent repairs it, and lands. Then the other one lands too."]},
+ {"id":"works","say":["Merged again. This time, every test passes."]},
+ {"id":"results","say":["We ran this again and again, with real agents.","Without Airspace, none of the 7 finished runs worked.","With Airspace, 7 of 8 did."]},
+ {"id":"pr","say":["The same scanner also checks pull requests, and names the files that would break."]},
+ {"id":"how","say":["The rules are fixed, so the same plans always get the same answer.","Your code stays on your machine.","And the app runs fully on Atlassian."]},
+ {"id":"end","say":["Airspace. Agree before you build."]}
+]

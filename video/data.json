@@ -1,0 +1,606 @@
+{
+ "without-8": {
+  "steps": [
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 0,
+    "text": "Reads reports/refunds.ts",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 0.966,
+    "text": "Reads refunds/calc.ts",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 1.299,
+    "text": "Reads tests/calc.test.ts",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 1.725,
+    "text": "Reads refunds/calc.ts",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 2.308,
+    "text": "Reads tests/calc.test.ts",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 2.393,
+    "text": "Reads PLAT-1/package.json",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 3.418,
+    "text": "Edits refunds/calc.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 4.959,
+    "text": "Edits reports/refunds.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 5.169,
+    "text": "Edits tests/calc.test.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 5.343,
+    "text": "Runs its tests",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 6.218,
+    "text": "Edits tests/refunds.test.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 6.372,
+    "text": "Its tests pass",
+    "colour": "green",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 7.469,
+    "text": "Runs its tests",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 8.34,
+    "text": "Its tests pass",
+    "colour": "green",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 8.434,
+    "text": "Stops and reports",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 10.945,
+    "text": "Stops and reports",
+    "colour": "dim",
+    "bold": false
+   }
+  ],
+  "log": [
+   "*   Merge branch 'PLAT-1'",
+   "|\\  ",
+   "| * PLAT-1",
+   "* | PLAT-2",
+   "|/  ",
+   "* base"
+  ],
+  "tests": [
+   "ok 1 - a refund never exceeds what was paid",
+   "ok 2 - supports partial refunds",
+   "ok 3 - rejects an empty reason",
+   "not ok 4 - totalRefunded sums capped refunds",
+   "  error: 'A refund reason is required'",
+   "ok 5 - totalRefunded of no requests is 0",
+   "# pass 4",
+   "# fail 1"
+  ]
+ },
+ "with-14": {
+  "steps": [
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 0,
+    "text": "Loads the Airspace skill",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 1.308,
+    "text": "Reads reports/refunds.ts",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 3.575,
+    "text": "Reads refunds/calc.ts",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 3.831,
+    "text": "Runs ls src src/ tests; cat package.json; cat",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 6.323,
+    "text": "Files a plan",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 8.191,
+    "text": "Loads the Airspace skill",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 9.223,
+    "text": "CLEAR",
+    "colour": "green",
+    "bold": true
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 11.195,
+    "text": "Reads refunds/calc.ts",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 11.376,
+    "text": "Edits reports/refunds.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 11.641,
+    "text": "Reads tests/calc.test.ts",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 12.544,
+    "text": "Edits tests/refunds.test.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 14.019,
+    "text": "Files a plan",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 14.213,
+    "text": "Runs its tests",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 15.108,
+    "text": "HOLD: PLAT-1 relies on this today. Propose an agreement on the new shape before you change it.",
+    "colour": "red",
+    "bold": true
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 15.691,
+    "text": "Its tests pass",
+    "colour": "green",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 17.227,
+    "text": "Proposes a new shape",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 18.334,
+    "text": "Asks to land",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 19.919,
+    "text": "Waits for a person: calculateRefund(order: Order, options: { amount: number; reason: string }): number",
+    "colour": "yellow",
+    "bold": true
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 20.946,
+    "text": "NOT LANDED: A person must first accept or reject the proposed shape \"calculateRefund(order: Order, options: { amount: number; ...",
+    "colour": "yellow",
+    "bold": true
+   },
+   {
+    "key": "PLAT-2",
+    "round": 1,
+    "at": 22.582,
+    "text": "Stops and reports",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 1,
+    "at": 25.082,
+    "text": "Stops and reports",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2265.355,
+    "text": "Checks its plan",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2265.615,
+    "text": "Runs git log --oneline -5; git status --short",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2268.724,
+    "text": "CLEAR",
+    "colour": "green",
+    "bold": true
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2272.173,
+    "text": "Edits refunds/calc.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2273.804,
+    "text": "Edits tests/calc.test.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2275.658,
+    "text": "Runs its tests",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2278.358,
+    "text": "Runs its tests",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2279.929,
+    "text": "Its tests pass",
+    "colour": "green",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2282.58,
+    "text": "Scans its code",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2286.269,
+    "text": "Asks to land",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2287.542,
+    "text": "NOT LANDED: Agreed \"calculateRefund(order: Order, options: { amount: number; reason: string }): number\" but the code has ...",
+    "colour": "yellow",
+    "bold": true
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2289.278,
+    "text": "Edits refunds/calc.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2289.878,
+    "text": "Edits refunds/calc.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2294.572,
+    "text": "Runs its tests",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2294.743,
+    "text": "Scans its code",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2296.185,
+    "text": "Its tests pass",
+    "colour": "green",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2300.341,
+    "text": "Asks to land",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2301.89,
+    "text": "LANDED",
+    "colour": "green",
+    "bold": true
+   },
+   {
+    "key": "PLAT-2",
+    "round": 2,
+    "at": 2305.085,
+    "text": "Stops and reports",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2309.997,
+    "text": "Checks its plan",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2310.306,
+    "text": "Runs git log --oneline -5; git status --short",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2311.301,
+    "text": "CLEAR",
+    "colour": "green",
+    "bold": true
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2314.994,
+    "text": "Runs its tests",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2318.013,
+    "text": "Edits reports/refunds.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2319.615,
+    "text": "Edits tests/refunds.test.ts",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2322.573,
+    "text": "Files a plan",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2322.853,
+    "text": "Runs its tests",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2325.433,
+    "text": "CLEAR",
+    "colour": "green",
+    "bold": true
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2327.186,
+    "text": "Its tests pass",
+    "colour": "green",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2328.335,
+    "text": "Scans its code",
+    "colour": "dim",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2331.671,
+    "text": "Asks to land",
+    "colour": "",
+    "bold": false
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2332.477,
+    "text": "LANDED",
+    "colour": "green",
+    "bold": true
+   },
+   {
+    "key": "PLAT-1",
+    "round": 2,
+    "at": 2336.994,
+    "text": "Stops and reports",
+    "colour": "dim",
+    "bold": false
+   }
+  ],
+  "log": [
+   "* PLAT-1",
+   "*   Merge branch 'main' into PLAT-1",
+   "|\\  ",
+   "| * PLAT-2",
+   "* | PLAT-1 in progress",
+   "|/  ",
+   "* base"
+  ],
+  "tests": [
+   "ok 1 - a refund never exceeds what was paid",
+   "ok 2 - a partial refund returns the requested amount",
+   "ok 3 - an empty reason is rejected",
+   "ok 4 - totalRefunded sums capped refunds",
+   "ok 5 - totalRefunded throws when a request has no reason",
+   "# pass 5",
+   "# fail 0"
+  ]
+ }
+}
