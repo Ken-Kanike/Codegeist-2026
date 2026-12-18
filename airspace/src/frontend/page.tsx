@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { sortedPlans, usePlanReasons, WorkItemCell } from './plan-rows';
 import ForgeReconciler, {
   Box,
@@ -38,8 +38,11 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
   const [error, setError] = useState<string>();
   const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
+  const inFlight = useRef(false);
 
   const run = useCallback(async (work: () => Promise<void>) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setError(undefined);
     setAccepted(false);
@@ -48,6 +51,7 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Airspace did not answer. Reload the page to try again.');
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   }, []);
@@ -57,16 +61,27 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
     setRepo(name);
   }, []);
 
-  const loadBoard = useCallback(() =>
+  const loadBoard = useCallback((preferred?: string) =>
     run(async () => {
       const result = await call<string[]>('listRepos');
-      if (result[0]) await show(result[0]);
+      const next = preferred && result.includes(preferred) ? preferred : result[0];
+      if (next) {
+        await show(next);
+      } else {
+        setRepo(undefined);
+        setBoard(undefined);
+      }
       setRepos(result);
     }), [run, show]);
 
   useEffect(() => {
     void loadBoard();
   }, [loadBoard]);
+
+  useEffect(() => {
+    const timer = setInterval(() => void loadBoard(repo), 15_000);
+    return () => clearInterval(timer);
+  }, [loadBoard, repo]);
 
   const loadSample = () =>
     run(async () => {
@@ -84,7 +99,7 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
       if (repo) await show(repo);
     });
 
-  if (!error && (!repos || (!board && busy))) return <Spinner label="Loading Airspace" />;
+  if (!error && (!repos || (!board && repo && busy))) return <Spinner label="Loading Airspace" />;
 
   const proposed = board?.agreements.filter((a) => a.status === 'proposed') ?? [];
   const activePlans = board?.plans.filter((p) => p.status === 'active') ?? [];
@@ -112,13 +127,11 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
       {error && (
         <SectionMessage appearance="error">
           <Text>{error}</Text>
-          <Inline>
-            <Button isDisabled={busy} onClick={() => void (repo ? run(() => show(repo)) : loadBoard())}>
-              Reload board
-            </Button>
-          </Inline>
         </SectionMessage>
       )}
+      <Inline>
+        <Button isDisabled={busy} onClick={() => void loadBoard(repo)}>Refresh</Button>
+      </Inline>
       {repos && repos.length > 1 && (
         <Select
           isDisabled={busy}
