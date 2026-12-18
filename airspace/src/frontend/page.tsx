@@ -10,6 +10,10 @@ import ForgeReconciler, {
   Lozenge,
   SectionMessage,
   Select,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
   Spinner,
   Stack,
   Text,
@@ -25,21 +29,19 @@ const summaryCardStyles = xcss({
   borderRadius: 'radius.small',
 });
 
-/**
- * Starter version: correct data and working buttons, plain layout.
- * docs/04-frontend-guide.md describes the finished design.
- */
-const App = () => {
+const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
   const [repos, setRepos] = useState<string[]>();
   const [repo, setRepo] = useState<string>();
   const [board, setBoard] = useState<BoardView>();
   const reasons = usePlanReasons(board);
   const [error, setError] = useState<string>();
+  const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const run = useCallback(async (work: () => Promise<void>) => {
     setBusy(true);
     setError(undefined);
+    setAccepted(false);
     try {
       await work();
     } catch (e) {
@@ -54,13 +56,16 @@ const App = () => {
     setRepo(name);
   }, []);
 
-  useEffect(() => {
-    void run(async () => {
+  const loadBoard = useCallback(() =>
+    run(async () => {
       const result = await call<string[]>('listRepos');
-      setRepos(result);
       if (result[0]) await show(result[0]);
-    });
-  }, [run, show]);
+      setRepos(result);
+    }), [run, show]);
+
+  useEffect(() => {
+    void loadBoard();
+  }, [loadBoard]);
 
   const loadSample = () =>
     run(async () => {
@@ -73,10 +78,12 @@ const App = () => {
   const decide = (id: string, accept: boolean) =>
     run(async () => {
       await call('decideAgreement', { repo, id, accept });
+      setAccepted(accept);
+      setBoard(undefined);
       if (repo) await show(repo);
     });
 
-  if (!repos && !error) return <Spinner label="Loading Airspace" />;
+  if (!error && (!repos || (!board && busy))) return <Spinner label="Loading Airspace" />;
 
   const proposed = board?.agreements.filter((a) => a.status === 'proposed') ?? [];
   const activePlans = board?.plans.filter((p) => p.status === 'active') ?? [];
@@ -86,27 +93,49 @@ const App = () => {
     { label: 'Agreements needed', count: proposed.length },
   ];
 
+  const empty = !board || (!board.plans.length && !board.hiddenPlans && !proposed.length);
+  const sample = board?.plans.some((plan) => plan.sample);
+  const sampleButton = (
+    <Button appearance={empty ? 'primary' : 'default'} isDisabled={busy} onClick={() => void loadSample()}>
+      Load sample data
+    </Button>
+  );
+
   return (
-    <Stack space="space.300">
+    <Stack grow="fill" space="space.300">
+      {accepted && (
+        <SectionMessage appearance="success">
+          <Text>Agreement accepted.</Text>
+        </SectionMessage>
+      )}
       {error && (
         <SectionMessage appearance="error">
           <Text>{error}</Text>
+          <Inline>
+            <Button isDisabled={busy} onClick={() => void (repo ? run(() => show(repo)) : loadBoard())}>
+              Reload board
+            </Button>
+          </Inline>
         </SectionMessage>
-      )}
-      {!board && (
-        <EmptyState
-          header="No work in progress yet"
-          description="Connect an AI coding tool, or load sample data to see how Airspace works."
-        />
       )}
       {repos && repos.length > 1 && (
         <Select
+          isDisabled={busy}
           options={repos.map((r) => ({ label: r, value: r }))}
           value={repo ? { label: repo, value: repo } : undefined}
           onChange={(option: { value: string }) => void run(() => show(option.value))}
         />
       )}
-      {board && (
+      {empty && !error && (
+        <EmptyState
+          header="No work in progress yet"
+          description="Airspace flags changes that could break another agent’s work before coding starts."
+          primaryAction={sampleButton}
+          secondaryAction={<Button appearance="subtle" onClick={onConnect}>Connect your agent</Button>}
+        />
+      )}
+      {sample && <Inline><Lozenge appearance="inprogress">Sample data</Lozenge></Inline>}
+      {board && !empty && (
         <Inline space="space.200" shouldWrap alignBlock="stretch">
           {summary.map(({ label, count }) => (
             <Box key={label} backgroundColor="elevation.surface.sunken" padding="space.200" xcss={summaryCardStyles}>
@@ -121,7 +150,7 @@ const App = () => {
       {proposed.map((a) => (
         <AgreementCard key={a.id} agreement={a} plans={board?.plans ?? []} busy={busy} onDecide={(id, accept) => void decide(id, accept)} />
       ))}
-      {board && (
+      {board && !empty && (
         <Stack space="space.100">
           <Heading as="h3">{`Work in progress in ${board.repo}`}</Heading>
           <DynamicTable
@@ -148,10 +177,29 @@ const App = () => {
           {board.hiddenPlans > 0 && <Text>{`${board.hiddenPlans} more you do not have permission to see.`}</Text>}
         </Stack>
       )}
-      <Button isDisabled={busy} onClick={() => void loadSample()}>
-        Load sample data
-      </Button>
+      {!empty && <Inline>{sampleButton}</Inline>}
     </Stack>
+  );
+};
+
+const App = () => {
+  const [tab, setTab] = useState(0);
+  return (
+    <Tabs id="airspace" selected={tab} onChange={setTab}>
+      <TabList>
+        <Tab>Work in progress</Tab>
+        <Tab>Connect your agent</Tab>
+      </TabList>
+      <TabPanel>
+        <WorkInProgress onConnect={() => setTab(1)} />
+      </TabPanel>
+      <TabPanel>
+        <Stack space="space.100">
+          <Heading as="h3">Step 1. Switch the tools on (once, by a site admin)</Heading>
+          <Text>In Atlassian Administration, open Apps &gt; Sites &gt; your site &gt; Connected apps &gt; airspace. Under Details &gt; Tools, choose Enable tools.</Text>
+        </Stack>
+      </TabPanel>
+    </Tabs>
   );
 };
 
