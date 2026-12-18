@@ -351,17 +351,32 @@ export function finishPlan(
     });
   }
 
-  // Work built against an agreed shape only runs once the change itself is in.
   for (const reliance of plan.reliesOn) {
+    const changerOf = (agreement: Agreement) =>
+      current.plans.find(
+        (p) => p.workItem !== plan.workItem && p.status === 'active' && p.changes.some((c) => contractsMatch(c.contract, agreement.contract)),
+      );
+    // Work built against an agreed shape only runs once the change itself is in.
     const agreement = agreementFor(current, reliance.contract);
-    const changer = agreement && current.plans.find(
-      (p) => p.workItem !== plan.workItem && p.status === 'active' && p.changes.some((c) => contractsMatch(c.contract, agreement.contract)),
+    const changer = agreement && changerOf(agreement);
+    if (changer) {
+      items.push({
+        contract: agreement.contract,
+        result: 'waiting',
+        detail: `${changer.workItem} must land first, because your code uses the shape it is about to deliver.`,
+        blocking: true,
+      });
+      continue;
+    }
+    // Landing on the old shape now would break this code if the open proposal is accepted later.
+    const open = current.agreements.find(
+      (a) => a.status === 'proposed' && contractsMatch(a.contract, reliance.contract) && changerOf(a),
     );
-    if (!changer) continue;
+    if (!open) continue;
     items.push({
-      contract: agreement!.contract,
+      contract: open.contract,
       result: 'waiting',
-      detail: `${changer.workItem} must land first, because your code uses the shape it is about to deliver.`,
+      detail: `A person must first accept or reject the proposed shape "${open.shape}" on the Airspace page in Jira. Your code relies on this contract.`,
       blocking: true,
     });
   }

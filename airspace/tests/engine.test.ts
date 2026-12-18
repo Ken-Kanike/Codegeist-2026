@@ -169,6 +169,23 @@ describe('landing check', () => {
     expect(finish(after, 'PAY-14', '', 11).report.landed).toBe(true);
   });
 
+  it('does not land work that relies on a shape a person still has to decide', () => {
+    const open = proposeAgreement(clash(), { id: 'x', workItem: 'PAY-12', ownerId: 'me', contract: CALC, shape: NEW, note: '' }, 3).board;
+    const { board, report } = finish(open, 'PAY-14', '');
+    expect(report).toMatchObject({ landed: false, items: [{ contract: CALC, result: 'waiting', blocking: true }] });
+    expect(getPlan(board, 'PAY-14').status).toBe('active');
+    const decide = (accept: boolean) => decideAgreement(board, { id: 'x', accept, decidedBy: 'human' }, 11).board;
+    // Rejected: the old shape stands. Accepted: wait for the change itself.
+    expect(finish(decide(false), 'PAY-14', '', 12).report.landed).toBe(true);
+    expect(finish(decide(true), 'PAY-14', '', 12).report).toMatchObject({ landed: false, items: [{ detail: expect.stringMatching(/PAY-12 must land first/) }] });
+  });
+
+  it('ignores an open proposal once nobody is still changing the contract', () => {
+    const open = proposeAgreement(clash(), { id: 'x', workItem: 'PAY-12', ownerId: 'me', contract: CALC, shape: NEW, note: '' }, 3).board;
+    const done = { ...open, plans: open.plans.map((p) => (p.workItem === 'PAY-12' ? { ...p, status: 'landed' as const, landedAt: 5 } : p)) };
+    expect(finish(done, 'PAY-14', '').report.landed).toBe(true);
+  });
+
   it('warns work that was under way when a change landed, but not work that started later', () => {
     let b = file(file(emptyBoard('a/b'), 'A-1', 1, { changes: CHANGE }), 'A-2', 2, { reliesOn: CALC });
     b = finish(b, 'A-1', CHANGE).board;

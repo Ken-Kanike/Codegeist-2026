@@ -52,6 +52,7 @@ updated lists first. Entries you already had keep their place in line.
 1. Run `node <airspace>/cli/airspace.mjs diff --base <main branch>`.
 2. Call `finish-plan` with the `changes` text it prints as `actualChanges`, and `scanned` set to true.
 3. If it does not land, fix each blocking item and call it again. Never edit the scanner output to make it pass.
+   If it waits for a person to decide a proposed shape, tell the user and stop. Do not merge.
 
 ## Rules
 

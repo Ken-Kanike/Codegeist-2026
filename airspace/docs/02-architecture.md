@@ -52,6 +52,8 @@ The verdict is the worst level found.
 
 **Right of way.** Each contract on a plan remembers when it was first declared. The earlier one wins. A contract added later joins at the back, so nobody can jump the queue by editing a plan. Ties are broken by work item key. Exactly one side waits.
 
+**Landing while a proposal is open.** A plan that relies on a contract cannot land while another active plan changes that contract and a proposed shape for it is still undecided. After a reject it can land. After an accept it waits for the change to land first. Otherwise code for the old shape could land just before a person accepts the new one.
+
 **Time limits.** An active plan expires 8 hours after it was last filed. Landed plans are remembered for 7 days, to warn work that was already under way.
 
 ## Two agents at the same instant
