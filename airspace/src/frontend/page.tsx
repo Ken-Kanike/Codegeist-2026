@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { sortedPlans, usePlanReasons, WorkItemCell } from './plan-rows';
 import ForgeReconciler, {
   Button,
   ButtonGroup,
@@ -23,6 +24,7 @@ const App = () => {
   const [repos, setRepos] = useState<string[]>();
   const [repo, setRepo] = useState<string>();
   const [board, setBoard] = useState<BoardView>();
+  const reasons = usePlanReasons(board);
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
 
@@ -112,10 +114,10 @@ const App = () => {
             head={{
               cells: ['Work item', 'Verdict', 'Changes', 'Relies on'].map((c) => ({ key: c, content: c })),
             }}
-            rows={board.plans.map((p) => ({
+            rows={sortedPlans(board).map((p) => ({
               key: p.workItem,
               cells: [
-                { key: 'item', content: <Text>{`${p.workItem} ${p.summary}`}</Text> },
+                { key: 'item', content: <WorkItemCell plan={p} reason={reasons[p.workItem]} /> },
                 {
                   key: 'verdict',
                   content: (
