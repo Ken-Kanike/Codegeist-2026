@@ -159,7 +159,7 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
       const id = cleanText(input.id, 60);
       const before = await store.read(repo);
       const target = before.agreements.find((a) => a.id === id);
-      if (!target) throw new AirspaceError('This agreement no longer exists.');
+      if (!target) throw new AirspaceError('There is nothing left to decide here. The work has landed or stopped, or a newer proposal replaced this one.');
       const real = target.parties.filter((key) => !before.plans.find((p) => p.workItem === key)?.sample);
       const allowed = real.length === 0 || (await Promise.all(real.map((key) => jira.canEdit(key)))).some(Boolean);
       if (!allowed) throw new AirspaceError('You need edit permission on one of the work items to decide this.');

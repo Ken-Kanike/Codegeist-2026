@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseChanges, parseFiles, parseReliesOn } from '../src/core/contracts';
-import { PLAN_LIFETIME, assess, decideAgreement, emptyBoard, filePlan, finishPlan, getPlan, proposeAgreement, withdrawPlan } from '../src/core/engine';
+import { PLAN_LIFETIME, assess, decideAgreement, emptyBoard, filePlan, finishPlan, getPlan, proposeAgreement, prune, withdrawPlan } from '../src/core/engine';
 import { Board } from '../src/core/types';
 
 const CALC = 'code:src/calc.ts#refund';
@@ -134,6 +134,29 @@ describe('agreements', () => {
 
   it('cannot be decided twice', () => {
     expect(() => decideAgreement(agree(clash()), { id: 'x', accept: false, decidedBy: 'h' }, 5)).toThrow(/already accepted/);
+  });
+});
+
+describe('a proposal with nothing left to decide', () => {
+  // PAY-12 came first, so it may land while PAY-14 is still proposing.
+  const proposed = () => {
+    const b = file(file(emptyBoard('a/b'), 'PAY-12', 1, { changes: CHANGE }), 'PAY-14', 2, { reliesOn: CALC });
+    return proposeAgreement(b, { id: 'x', workItem: 'PAY-14', ownerId: 'me', contract: CALC, shape: 'refund(o: Other): number', note: '' }, 3).board;
+  };
+
+  it('closes once the change has landed, and the other side gets the real shape', () => {
+    const landed = finishPlan(proposed(), { workItem: 'PAY-12', ownerId: 'me', actual: parseChanges(CHANGE, 4) }, 4);
+    expect(landed.report.landed).toBe(true);
+    expect(prune(landed.board, 5).agreements).toEqual([]);
+    expect(() => decideAgreement(landed.board, { id: 'x', accept: true, decidedBy: 'human' }, 5)).toThrow('nothing left to decide');
+    const other = verdict(landed.board, 'PAY-14', 5);
+    expect(other.verdict).toBe('caution');
+    expect(other.findings[0]!.brief).toContain(NEW);
+  });
+
+  it('closes once one of the two sides has expired', () => {
+    expect(prune(proposed(), 4).agreements).toHaveLength(1);
+    expect(prune(proposed(), 1 + PLAN_LIFETIME).agreements).toEqual([]);
   });
 });
 

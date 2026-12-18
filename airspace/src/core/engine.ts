@@ -29,13 +29,18 @@ export function emptyBoard(repo: string): Board {
   return { repo, plans: [], agreements: [] };
 }
 
-/** Drops expired plans, old landed plans, and agreements nobody depends on any more. */
+/** Drops expired plans, old landed plans, agreements nobody depends on any more, and proposals there is nothing left to decide on. */
 export function prune(board: Board, now: number): Board {
   const plans = board.plans.filter((p) =>
     p.status === 'active' ? p.expiresAt > now : (p.landedAt ?? 0) + LANDED_MEMORY > now,
   );
+  const active = plans.filter((p) => p.status === 'active');
+  const changes = (p: Plan, a: Agreement) => p.changes.some((c) => contractsMatch(c.contract, a.contract));
   const agreements = board.agreements.filter((a) =>
-    plans.some((p) => p.changes.some((c) => contractsMatch(c.contract, a.contract))),
+    a.status === 'proposed'
+      ? // Once the change has landed, the code has decided. A proposal also needs two sides.
+        active.some((p) => changes(p, a)) && active.filter((p) => a.parties.includes(p.workItem)).length > 1
+      : plans.some((p) => changes(p, a)),
   );
   return { ...board, plans, agreements };
 }
@@ -275,7 +280,7 @@ export function decideAgreement(
 ): { board: Board; agreement: Agreement } {
   const current = prune(board, now);
   const found = current.agreements.find((a) => a.id === input.id);
-  if (!found) throw new AirspaceError('This agreement no longer exists.');
+  if (!found) throw new AirspaceError('There is nothing left to decide here. The work has landed or stopped, or a newer proposal replaced this one.');
   if (found.status !== 'proposed') throw new AirspaceError(`This agreement was already ${found.status}.`);
   const agreement: Agreement = {
     ...found,
@@ -305,10 +310,7 @@ export function decideAgreement(
 export function withdrawPlan(board: Board, workItem: string, now: number): Board {
   const current = prune(board, now);
   if (getPlan(current, workItem).status === 'landed') throw new AirspaceError(`${workItem} has already landed, so there is nothing to withdraw.`);
-  const left = { ...current, plans: current.plans.filter((p) => p.workItem !== workItem) };
-  // An open proposal needs two sides. An accepted agreement stays while someone still delivers it.
-  const open = left.agreements.filter((a) => a.status !== 'proposed' || a.parties.filter((key) => left.plans.some((p) => p.workItem === key && p.status === 'active')).length > 1);
-  return prune({ ...left, agreements: open }, now);
+  return prune({ ...current, plans: current.plans.filter((p) => p.workItem !== workItem) }, now);
 }
 
 const activeUsers = (board: Board, plan: Plan, contract: string): string[] =>

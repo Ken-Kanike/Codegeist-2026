@@ -226,14 +226,20 @@ function conclude(run, state) {
   console.log('\nResult:', JSON.stringify(result, null, 2));
 }
 
+/** Once the shared change has landed, its shape is final, so an open proposal needs no decision any more. */
+const needsDecision = (state) =>
+  state.rounds.some((r) => r.airspace.some((c) => c.tool === 'propose-agreement' && !c.error)) &&
+  state.workers.some((w) => w.changesShared && !hasLanded(state, w));
+
 function tellPerson(state) {
-  const proposed = state.rounds.some((r) => r.airspace.some((c) => c.tool === 'propose-agreement' && !c.error));
+  const proposed = needsDecision(state);
   if (state.workers.every((w) => hasLanded(state, w))) return;
   console.log(`\n${proposed ? `An agent is waiting for you. Open the Airspace page in Jira, choose ${state.repo} and press Accept or Reject.` : 'Not everything has landed yet.'}`);
 }
 
 async function askPerson(state) {
   tellPerson(state);
+  if (!needsDecision(state)) return true;
   if (!process.stdin.isTTY) return false;
   const terminal = createInterface({ input: process.stdin, output: process.stdout });
   await terminal.question('Press Enter when you are ready to continue. ');
