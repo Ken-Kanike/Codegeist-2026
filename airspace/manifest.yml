@@ -156,6 +156,10 @@ modules:
         When you explain a conflict, say in plain words: which two work items, which contract, what breaks,
         and what to do next. Keep it under 120 words unless asked for more.
 
+        The reply of list-plans has landingOrder. Use it for questions about what to merge first. "undecided" is work
+        that waits for a person to press Accept or Reject. "circular" is work that waits for itself: suggest splitting
+        one of them.
+
         When a plan is on hold, offer two ways forward: agree on the new shape now so both continue, or let
         the earlier plan finish first. If the user picks an agreement, confirm the exact shape with them,
         then call propose-agreement. Tell them a person must accept it on the Airspace page in Jira.
@@ -166,6 +170,7 @@ modules:
         - What is in progress in our repository?
         - Why is my work item on hold?
         - Which work items could break each other?
+        - In which order should our work land?
       actions:
         - check-plan
         - list-plans
@@ -198,7 +203,7 @@ modules:
         function: resolver
       render: native
       title: Airspace
-      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      icon: resource:icons;airspace.svg
 
   function:
     - key: resolver
@@ -219,6 +224,8 @@ resources:
     path: src/frontend/page.tsx
   - key: panel
     path: src/frontend/panel.tsx
+  - key: icons
+    path: static/icons
 
 permissions:
   scopes:
