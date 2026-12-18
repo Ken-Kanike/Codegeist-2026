@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import ForgeReconciler, { Inline, Lozenge, SectionMessage, Spinner, Stack, Text, useProductContext } from '@forge/react';
-import { LOZENGE, PlanView, call } from './shared';
+import ForgeReconciler, { Box, Inline, SectionMessage, Spinner, Stack, Text, useProductContext, xcss } from '@forge/react';
+import { ContractName } from './contract-name';
+import { VerdictBadge } from './verdict-badge';
+import { PlanView, call } from './shared';
 
-const labels = { clear: 'Clear', caution: 'Caution', hold: 'Hold' };
+const findingStyles = xcss({ borderRadius: 'radius.small' });
 const findingLimit = 3;
 
 const App = () => {
@@ -52,8 +54,8 @@ const WorkItemPlans = ({ workItem }: { workItem: string }) => {
       {plans.map(({ repo, plan }) => (
         <Stack key={repo} space="space.100">
           <Inline space="space.100" alignBlock="center" shouldWrap>
-            <Lozenge appearance={LOZENGE[plan.verdict]}>{labels[plan.verdict]}</Lozenge>
-            <Text color="color.text.subtle">{repo}</Text>
+            <VerdictBadge verdict={plan.verdict} />
+            <Text weight="semibold">{repo}</Text>
           </Inline>
           <Text>{plan.nextStep}</Text>
           {plan.agreements.some((agreement) => agreement.status === 'proposed') && (
@@ -62,10 +64,12 @@ const WorkItemPlans = ({ workItem }: { workItem: string }) => {
             </SectionMessage>
           )}
           {plan.findings.slice(0, findingLimit).map((finding, index) => (
-            <Stack key={index} space="space.025">
-              <Text weight="semibold">{finding.subject}</Text>
-              <Text>{finding.brief}</Text>
-            </Stack>
+            <Box key={index} backgroundColor="elevation.surface.sunken" padding="space.150" xcss={findingStyles}>
+              <Stack space="space.100">
+                <ContractName contract={finding.subject} />
+                <Text>{finding.brief}</Text>
+              </Stack>
+            </Box>
           ))}
           {plan.findings.length > findingLimit && (
             <Text color="color.text.subtle">{`and ${plan.findings.length - findingLimit} more`}</Text>

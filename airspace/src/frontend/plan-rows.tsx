@@ -59,12 +59,12 @@ export function WorkItemCell({ plan, reason }: { plan: Row; reason?: string }) {
   const { workItem, summary } = plan;
   return (
     <Stack space="space.050">
-      <Text>
+      <Text weight="semibold">
         {plan.sample || workItem.startsWith('SAMPLE-')
           ? workItem
           : <Link href={`/browse/${workItem}`}>{workItem}</Link>}
-        {` ${summary}`}
       </Text>
+      {summary && <Text>{summary}</Text>}
       {needsReason(plan) && (
         <Text size="small" color="color.text.subtle">{reason ?? 'Loading reason…'}</Text>
       )}
