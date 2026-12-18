@@ -25,6 +25,7 @@ import { ContractList } from './contract-name';
 import { BoardView, call } from './shared';
 import { VerdictBadge } from './verdict-badge';
 import { AgreementCard } from './agreement-card';
+import { LandingOrderView } from './landing-order';
 
 const summaryCardStyles = xcss({
   flexGrow: 1,
@@ -207,6 +208,7 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
       {proposed.map((a) => (
         <AgreementCard key={a.id} agreement={a} plans={board?.plans ?? []} busy={busy} onDecide={(id, accept) => void decide(id, accept)} />
       ))}
+      {board && !empty && <LandingOrderView order={board.landingOrder} />}
       {board && !empty && (
         <Stack space="space.100">
           <Heading as="h3" size="small">Plans</Heading>

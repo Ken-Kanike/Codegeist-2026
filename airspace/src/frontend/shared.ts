@@ -1,4 +1,5 @@
 import { invoke } from '@forge/bridge';
+import type { LandingOrder } from '../core/order';
 import type { Agreement, Assessment, Plan, Verdict } from '../core/types';
 
 export function contractLabel(contract: string) {
@@ -25,6 +26,7 @@ export interface BoardView {
   plans: (Plan & { verdict: Verdict })[];
   hiddenPlans: number;
   agreements: Agreement[];
+  landingOrder: LandingOrder;
 }
 
 export interface PlanView extends Assessment {
@@ -32,6 +34,7 @@ export interface PlanView extends Assessment {
   status: Plan['status'];
   nextStep: string;
   agreements: Agreement[];
+  landAfter: string[];
 }
 
 export const LOZENGE: Record<Verdict, 'success' | 'moved' | 'removed'> = {

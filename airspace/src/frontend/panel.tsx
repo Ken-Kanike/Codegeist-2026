@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import ForgeReconciler, { Box, Icon, Inline, SectionMessage, Spinner, Stack, Text, useProductContext, xcss } from '@forge/react';
+import ForgeReconciler, { Box, Button, Icon, Inline, SectionMessage, Spinner, Stack, Text, useProductContext, xcss } from '@forge/react';
 import { ContractName } from './contract-name';
 import { VerdictBadge } from './verdict-badge';
 import { PlanView, call } from './shared';
@@ -37,6 +37,23 @@ async function loadPlans(workItem: string): Promise<PanelResult> {
 
 const WorkItemPlans = ({ workItem }: { workItem: string }) => {
   const [result, setResult] = useState<PanelResult>();
+  const [asking, setAsking] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+
+  const withdraw = async (repo: string) => {
+    setBusy(true);
+    setError(undefined);
+    try {
+      await call('withdrawPlan', { repo, workItem });
+      setAsking(undefined);
+      setResult(await loadPlans(workItem));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Airspace did not answer. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -78,6 +95,7 @@ const WorkItemPlans = ({ workItem }: { workItem: string }) => {
             <Text weight="semibold">{repo}</Text>
           </Inline>
           <Text>{plan.nextStep}</Text>
+          {plan.landAfter.length > 0 && <Text>{`Land this after ${plan.landAfter.join(', ')}.`}</Text>}
           {plan.agreements.some((agreement) => agreement.status === 'proposed') && (
             <SectionMessage appearance="warning" title="Agreement needed">
               <Text>Open the Airspace page to review the proposed agreement.</Text>
@@ -97,8 +115,22 @@ const WorkItemPlans = ({ workItem }: { workItem: string }) => {
           {plan.findings.length > findingLimit && (
             <Text color="color.text.subtle">{`and ${plan.findings.length - findingLimit} more`}</Text>
           )}
+          {asking === repo ? (
+            <Inline space="space.100" alignBlock="center" shouldWrap>
+              <Text>Withdraw this plan? Other work stops waiting for it. The agent must not continue.</Text>
+              <Button appearance="danger" isDisabled={busy} onClick={() => void withdraw(repo)}>Yes, withdraw</Button>
+              <Button isDisabled={busy} onClick={() => setAsking(undefined)}>Keep it</Button>
+            </Inline>
+          ) : (
+            <Inline><Button appearance="subtle" isDisabled={busy} onClick={() => setAsking(repo)}>Withdraw plan</Button></Inline>
+          )}
         </Stack>
       ))}
+      {error && (
+        <SectionMessage appearance="error">
+          <Text>{error}</Text>
+        </SectionMessage>
+      )}
       {failed && (
         <SectionMessage appearance="error">
           <Text>Airspace could not check every repository. Reload the work item to try again.</Text>
