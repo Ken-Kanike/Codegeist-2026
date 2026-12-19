@@ -1,8 +1,8 @@
 # Gaps and ideas: what rivals have, and what we could build
 
-A draft for Dhruv to check, correct and build on ([guide](../DHRUV.md#part-7-look-at-the-competitors)). Background: [rivals and angle](06-rivals-and-angle.md).
+Read the [December 19 competitor notes](#competitor-notes) for current findings and the three recommended next steps. The original brief below preserves the [assignment](../DHRUV.md#part-7-look-at-the-competitors) and [background](06-rivals-and-angle.md).
 
-Based on public READMEs. The first rival was read again on December 18, 2026. The others are from December 17. We have not tested any of their apps.
+The December 17–18 comparison below predates the hands-on playground check and the five feature branches.
 
 ## Links to study
 
@@ -76,21 +76,49 @@ Ask Junaid before you start 4 or 5. They touch parts he may be changing.
 
 ## Competitor notes
 
-Dhruv fills this in.
+**December 19, 2026 · Internal review for Junaid and Dhruv**
 
-| Project | Link | Newest change | What it does better than us | What it misses | Should we act before Monday? |
-|---|---|---|---|---|---|
-| Chantiers en collision | https://github.com/Tradoooo/chantiers-en-collision | | | | |
-| Blast Radius | https://github.com/venkatarohithpesala/blast-radius | | | | |
-| Lanemate | https://github.com/lxcky77/Lanemate | | | | |
-| Context Preflight | https://github.com/bkuertuel/context-preflight | | | | |
-| Contrail | https://github.com/mikey92/contrail | | | | |
-| Switchman | [Article](https://dev.to/switchmandev/what-is-agentic-drift-and-why-its-the-silent-killer-of-parallel-ai-coding-sessions-5eeb) | | | | |
-| AgentSCM | https://www.everydev.ai/tools/agentscm | | | | |
-| | | | | | |
+**Recommendation.** Extend the existing browser demo by one decision. After accepting the agreement, try to land a different signature. Show the rejected change, then repair it and land the plans in order. This connects the agreement to an observable result. First confirm the judges can install the released app.
 
-**The three most important things we are missing:**
+### What was checked
 
-1.
-2.
-3.
+The [link in the guide](https://codegeist.devpost.com/project-gallery) opens the 2024 contest. The [2026 gallery](https://codegeist2026.devpost.com/project-gallery) said it was unpublished. Public Devpost search surfaced [Lease](https://devpost.com/software/lease). This is a shortlist, not a complete ranking.
+
+Dates below identify default branch commits observed on December 19, not release dates. A gap means the reviewed material did not demonstrate the capability. Only Chantiers received an interactive test. No accounts, competitor installs or private examples were used.
+
+| Project and source | Latest change observed | What it does well | What remains unclear or outside its scope | Before Monday |
+|---|---|---|---|---|
+| [Chantiers en collision](https://github.com/Tradoooo/chantiers-en-collision) | [Nov 14](https://github.com/Tradoooo/chantiers-en-collision/commit/a6125e95) refreshed proof records | A judge can explore work across a sprint, see a collision and try another task. A watcher helps when an agent forgets to declare work. | Its [specification](https://github.com/Tradoooo/chantiers-en-collision/blob/main/docs/SPEC.md) puts cross-file symbol conflicts in CC-26, priority C, after the contest. | Show the two distinct file paths and the shared function together. |
+| [Blast Radius](https://github.com/venkatarohithpesala/blast-radius) | [Dec 13](https://github.com/venkatarohithpesala/blast-radius/commit/a38528db) corrected a study citation | Compares OpenAPI revisions, identifies registered consumers and waits for acknowledgements from affected owners in Bitbucket. | The example begins with a PR and depends on registered usage. Early coordination between two local function edits was not shown. | Explain who relies on the change. Defer OpenAPI parsing. |
+| [Lanemate](https://github.com/lxcky77/Lanemate) | [Dec 13](https://github.com/lxcky77/Lanemate/commit/deeb5bdd) beta.5 release work | Gives both PR authors a warning for shared files or a shared issue key, even across different files. | Separate keys and separate files evade those two signals. | Demonstrate that precise case in the refund story. |
+| [Context Preflight](https://github.com/bkuertuel/context-preflight) | [Dec 11](https://github.com/bkuertuel/context-preflight/commit/5ecca552) improved long labels | Explains blockers and changed Jira context with evidence about who changed what and when. Its README identifies Codegeist 2026. | Issue readiness does not establish that a new function signature matches a promise. | Show a reason and the next action beside the failed check. |
+| [Contrail](https://github.com/mikey92/contrail) | [Oct 10](https://github.com/mikey92/contrail/commit/ed9c21a4) refined rewrite conflicts | Replays parallel work down to functions and keeps intent and test evidence with a commit. | Its Git platform changes the adoption path. A Jira agreement on an existing repository was not shown. | Link evidence to the decision. Skip a new hosting layer. |
+| [Switchman](https://github.com/switchman-dev/switchman) | [Jun 18](https://github.com/switchman-dev/switchman/commit/6cd68173) repository snapshot | [Worktree review](https://dev.to/switchmandev/what-is-agentic-drift-and-why-its-the-silent-killer-of-parallel-ai-coding-sessions-5eeb) flags interface mismatches and can run at session end. | The reviewed flow did not show a person accepting a precise contract in Jira before implementation. | Show what our landing check compares. Avoid a generic confidence score. |
+| [AgentSCM](https://github.com/agentscm/agentscm) | [Dec 17](https://github.com/agentscm/agentscm/commit/4148005b) release preparation | Shares useful context between agents, including failed attempts, to reduce repeated work. [Collision warnings](https://docs.agentscm.dev/collisions/) distinguish overlap from a proven break. | No equivalent Jira approval and signature check was shown in the reviewed demo guide. | Give a waiting agent an actionable explanation. |
+| [Lease](https://devpost.com/software/lease) | Public submission found Dec 19. Commit date unavailable. | Shows reservation time remaining, manual recovery and a simulated collision in Jira. | A path reservation alone cannot identify a caller in another file. | Consider plan expiry and recovery after the demo is complete. |
+
+### Chantiers hands-on check
+
+On the [public playground](https://tradoooo.github.io/chantiers-en-collision/#playground), select one preset and wait for the result before changing presets. Compare with the [judge guide](https://github.com/Tradoooo/chantiers-en-collision/blob/main/docs/JUDGES.md) and [replay](https://tradoooo.github.io/chantiers-en-collision/#scenario).
+
+| Built-in case | Observation | Interpretation |
+|---|---|---|
+| No collision | Free | The two example paths were independent. |
+| Same file (D2) | Free, including a repeat with both fields showing the invoice file | The guide describes caution. The cause of the discrepancy is unknown. |
+| Migrations lock (D4) | Free | The separate replay showed a wait after a reservation. The preset alone did not establish that a reservation existed. |
+| Four agents | The replay reported all eleven steps complete. It showed a warning, a wait and a release. | This is a scripted scenario, separate from the playground results. |
+
+The [architecture](https://github.com/Tradoooo/chantiers-en-collision/blob/main/docs/ARCHITECTURE.md) distinguishes predictions, declarations, observed edits and CI evidence. Its [proof log](https://github.com/Tradoooo/chantiers-en-collision/blob/main/docs/PROOFS.md) records 15 passing checks on November 14. Those are their results. The [billing fixture](https://github.com/BaptisteFaisy/billing-demo) and [protocol](https://github.com/BaptisteFaisy/open-footprint-protocol) give evaluators a small, repeatable starting point. Our equivalent should be a pair of plans that pass separately and fail together. Keep the [trial log](../airspace/docs/trial-results.md) visible, including the failed runs and small-sample qualification.
+
+### Coverage and presentation
+
+- Opened the [Chantiers video](https://tradoooo.github.io/chantiers-en-collision/assets/demo.mp4) and [Blast Radius video](https://youtu.be/W-1lKN9PBps). The comparisons use the project documentation and playground observations. Neither video was reviewed end to end.
+- The [Contrail demo](https://contrail.mikey9220.workers.dev/) and [video](https://contrail.mikey9220.workers.dev/demo.mp4) returned 404 during this check. The AgentSCM directory listing returned 429. The [official demo guide](https://docs.agentscm.dev/scripted-demo/) was available. Switchman and AgentSCM local demos require running third-party software. Lanemate and Context Preflight were reviewed through their READMEs. No independent live install was attempted.
+- [Clearance](https://github.com/MaharMuavia/clearance) makes each decision traceable. [ShipGuard Context](https://github.com/N-Tien-L/shipguard-context) names the editors a developer can use. [Kept](https://github.com/saisharandomakonda/kept) opens with who feels the impact. For our opening, show the report calling a function that no longer accepts its argument.
+- The browser demo, evidence page, editor instructions, reminder and diagram already exist on separate branches. Check the combined build before describing them as released. A reminder observes a filing in one session. It cannot prove the plan still covers the edit.
+
+### Three gaps worth discussing
+
+1. **Let a judge break the agreement.** Smallest useful addition. Extend the browser demo using the existing landing check in a disposable sample board. Offer the wrong parameter type first. Show expected versus actual, keep the dependent report waiting, then retry with the agreed signature. Reset must restore the original conflict. No Jira writes or new permissions. Label the simulated input so nobody mistakes it for a scan. If the judge installation is blocked, fix that first.
+2. **Show why a landing failed in Jira.** The [engine](../airspace/src/core/engine.ts) already tells the agent both shapes on a mismatch. The [landing item](../airspace/src/core/types.ts) carries a text explanation. To show a durable comparison in Jira, first agree with Junaid on structured fields and retention. Avoid parsing a sentence. Distinguish a missing scan from a mismatch and test with a hidden caller. Keep all output subject to Jira visibility.
+3. **Warn when a plan goes out of date.** The [landing check](../airspace/src/core/engine.ts) already catches undeclared changes. Move the warning earlier with a local preview that compares the scanner diff to the latest filed plan without calling finish-plan. Show a newly changed export and offer a plan update for review. Prompt a fresh check if the plan expired. Keep source local, require an explicit refile and never accept agreements automatically. Defer until the scanner and hook owners agree on the interface.

@@ -18,6 +18,8 @@ Sample data stays inside Airspace. It does not create or change any Jira work it
 
 ## Path 2: with an AI coding agent, about 10 minutes
 
+Using another editor? [Connect VS Code or Cursor and check a read-only call](more-tools.md).
+
 You also need Claude Code or Codex, and two real work items on your site. We call them `ABC-1` and `ABC-2` here.
 
 1. Switch the tools on: Atlassian Administration > Apps > Sites > (your site) > Connected apps > airspace > Details > Tools > **Enable tools**.

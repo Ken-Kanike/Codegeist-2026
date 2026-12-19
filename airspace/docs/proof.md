@@ -1,0 +1,56 @@
+# Airspace proof and evidence
+
+Two branches passed their own tests. Git merged them cleanly. The merged report failed because it passed a number to a function that now expected refund options. [See the failed test](../media/1-without-airspace.png) or [reproduce the merge](#reproduce-the-merge).
+
+## What changed in Jira
+
+On December 18, 2026, the team loaded the sample plans on a development site. The report depended on the refund function. The partial refund plan changed it. [Live test record](05-testing.md#checked-on-a-live-site)
+
+| Before the decision | After a person accepted |
+|---|---|
+| [![Jira shows the refund change on hold](../media/2-hold-in-jira.png)](../media/2-hold-in-jira.png) | [![Jira shows both plans clear after acceptance](../media/3-accepted.png)](../media/3-accepted.png) |
+| SAMPLE-14 had caution. SAMPLE-12 was on hold. The report came first. | Both plans were clear. SAMPLE-12 had to land first so the report could use the new function. |
+
+## Live checks
+
+Dates show when the team recorded each check. All dates are in December 2026. A text link opens the written record when no separate picture is available.
+
+| Date | Action | Observed result | Evidence |
+|---|---|---|---|
+| 17 | Run Forge lint and deploy after registration | Lint reported no issues. Both accepted `app.rovo`. | [Forge checks](05-testing.md#recorded-checks) |
+| 17 | Load sample data and accept | Both plans cleared. | [Initial sample check](05-testing.md#recorded-checks) |
+| 17 | Deploy and install the development build | The app installed on a live site. | [Installation record](05-testing.md#automatic) |
+| 17 | Open a Jira work item and ask Rovo about a hold | The panel appeared and Rovo explained the hold. | [Panel and Rovo](05-testing.md#recorded-checks) |
+| 17 | List, file and check plans from Claude Code, then propose an agreement | All four tools responded. The replies checked contained no account IDs. | [Tool checks](05-testing.md#recorded-checks) |
+| 17 | Give an agent a coding task | It filed a plan, stopped on hold and proposed an agreement. | [Agent behavior](05-testing.md#recorded-checks) |
+| 17 | File two conflicting plans within a second | Exactly one went on hold in each of four attempts. | [Concurrent filing](05-testing.md#recorded-checks) |
+| 18 | Connect Codex | Codex read plans. | [Connection check](05-testing.md#recorded-checks) |
+| 18 | Try a compatible edit, then break a compatibility promise | The edit received caution. The broken promise blocked landing. | [Compatibility check](05-testing.md#recorded-checks) |
+| 18 | Load sample plans, accept and inspect the history | Both plans cleared, the order reversed and the history showed the decision. | [Before](../media/2-hold-in-jira.png) · [After](../media/3-accepted.png) · [History](05-testing.md#checked-on-a-live-site) |
+| 18 | Open Rovo from all three buttons | The agent answered about the selected repository. | [Rovo checks](05-testing.md#checked-on-a-live-site) |
+| 18 | Withdraw a plan from its work item | The plan disappeared. | [Withdrawal](05-testing.md#checked-on-a-live-site) |
+| 18 | Check the icon, dark mode, a narrow window and keyboard navigation | The icon appeared, text remained readable and every button was reachable. | [Icon](05-testing.md#recorded-checks) · [Display and keyboard](05-testing.md#checked-on-a-live-site) |
+| 18 | Call `finish-plan` with a broken promise, then the agreed shape | Airspace refused the mismatch, made the dependent plan wait and allowed the corrected work to land. | [Landing check](05-testing.md#checked-on-a-live-site) |
+| 18 | Rename a function on a GitHub pull request without updating callers | The check failed and named affected callers. | [Check output](../media/6-pull-request-check.png) |
+| 18 | Run two agents, then three, with a person accepting | Both runs merged cleanly and passed the merged tests. | [Runs with-14 and with-15](trial-results.md) · [Human decision](05-testing.md#checked-on-a-live-site) |
+| 18 | Install version 1.0.0 from a fresh clone and repeat on GitHub Linux | Both passed 148 tests and the merge proof. | [Release checks](05-testing.md#release-checks) |
+| 18 | Install the released scanner and open the website links | All four scanner commands worked and the links opened. | [Release checks](05-testing.md#release-checks) |
+
+## Real agent trials
+
+The [run log](trial-results.md) covers December 17–18, 2026. The sample was small and the tasks were designed to clash. These counts do not estimate a general success rate.
+
+| Setup | Finished runs passing merged tests | Unfinished | Evidence |
+|---|---:|---:|---|
+| Without Airspace | 0 of 7 | 1 | [Failing merge](../media/1-without-airspace.png) · [Run log](trial-results.md) |
+| With Airspace | 7 of 8 | 7 | [Agents working](../media/4-agents-with-airspace.png) · [Run log](trial-results.md) |
+
+**One coordinated merge still failed.** In [with-9](trial-results.md), a caller landed against the old signature before the proposal arrived. The team changed the landing rule. The later run `with-13` passed. The original failure stays in the count.
+
+## Reproduce the merge
+
+From the `airspace` app directory, run `npm run proof`. The [proof script](../demo/proof.mjs) creates real Git branches. Compare the merged tests in both rows. The uncoordinated merge should fail and the coordinated merge should pass. A successful demonstration ends with **Proof holds.**
+
+## Still open
+
+The [live checklist](05-testing.md#checked-on-a-live-site) leaves rejection, hidden work items across two accounts and a fresh production installation unverified. Reading plans from Codex also leaves the full Claude Code and Codex run open.
