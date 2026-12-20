@@ -145,9 +145,15 @@ function stopIfOutside(run, state, rounds) {
 
 const hasLanded = (state, worker) => state.rounds.some((r) => r.worker === worker.key && r.airspace.some((c) => c.landed === true));
 
+/** On Windows, the relative path to another drive is an absolute path. */
+export function isOutside(root, folder, p = path) {
+  const way = p.relative(root, folder);
+  return way === '..' || way.startsWith(`..${p.sep}`) || p.isAbsolute(way);
+}
+
 function setUp(run, airspace, names) {
   if (existsSync(run)) throw new Error(`${run} already exists. Use a new folder for every run.`);
-  if (!path.relative(path.join(app, '..'), run).startsWith('..')) throw new Error('Use a folder outside this repository.');
+  if (!isOutside(path.join(app, '..'), run)) throw new Error('Use a folder outside this repository.');
   const workers = names.map((agent, i) => ({ ...TASKS[i], agent }));
   const main = mainOf(run);
   mkdirSync(main, { recursive: true });

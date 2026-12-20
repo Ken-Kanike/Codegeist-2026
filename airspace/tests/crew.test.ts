@@ -5,6 +5,8 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error plain JavaScript module
 import { agents } from '../demo/agents.mjs';
+// @ts-expect-error plain JavaScript module
+import { isOutside } from '../demo/crew.mjs';
 
 /** Runs the real runner with real git and real tests. Only the AI is replaced. */
 let folder: string;
@@ -68,6 +70,15 @@ describe('crew runner', () => {
   it('refuses a folder inside this repository and an unknown agent', () => {
     expect(crew('start', 'demo/.work/x', '--with')).toMatch(/outside this repository/);
     expect(crew('start', path.join(folder, 'x'), '--with', '--agents', 'claude,nobody')).toMatch(/--agents needs/);
+  });
+});
+
+describe('the folder of a run', () => {
+  it.each([
+    ['D:\\temp\\run', true], ['C:\\work\\run', true], ['C:\\work', true],
+    ['C:\\work\\repo', false], ['C:\\work\\repo\\run', false], ['C:\\work\\repo\\..run', false],
+  ])('%s is outside the repository: %s', (folder, outside) => {
+    expect(isOutside('C:\\work\\repo', folder, path.win32)).toBe(outside);
   });
 });
 
