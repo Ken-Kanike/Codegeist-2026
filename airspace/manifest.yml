@@ -243,6 +243,7 @@ permissions:
   scopes:
     - storage:app
     - read:jira-work
+    - report:personal-data
 
 app:
   id: ari:cloud:ecosystem::app/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
