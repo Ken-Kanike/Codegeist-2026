@@ -6,7 +6,49 @@ Use this check to see whether an editor can read plans from Jira without changin
 
 1. In Atlassian Administration, open **Apps → Sites**, select your site and open **Connected apps → Airspace → Details → Tools**. Check that tools are enabled. Ask the site administrator if needed.
 2. Use an empty local folder for this check. Keep your other projects and their MCP settings separate.
-3. Pick one editor below. The URL identifies the app. Choose the correct Jira site during Atlassian sign-in. Never put a token in the configuration.
+3. Pick one tool below. The URL identifies the app. Choose the correct Jira site during Atlassian sign-in. Never put a token in the configuration.
+
+## Gemini CLI
+
+```
+gemini mcp add --scope user --transport http airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
+```
+
+Start `gemini`, type `/mcp auth airspace`, and sign in to Atlassian in the browser. `/mcp` then shows the five tools. [Gemini CLI guide](https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md)
+
+## Antigravity
+
+```
+agy mcp add airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
+```
+
+This adds Airspace for the Antigravity CLI, app and IDE. Open the list of MCP servers, choose **Authenticate** next to airspace, sign in to Atlassian, and paste the code if it asks for one. Without the CLI, add this to `~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "airspace": { "serverUrl": "https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1" }
+  }
+}
+```
+
+[Antigravity guide](https://antigravity.google/docs/ide-mcp)
+
+## Windsurf
+
+These steps follow Atlassian's guide. We have not tested them.
+
+Open Settings > Cascade > MCP servers > Add Server > **Add custom server**, and add:
+
+```json
+{
+  "mcpServers": {
+    "airspace": { "serverUrl": "https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1" }
+  }
+}
+```
+
+[Atlassian's guide for MCP clients](https://support.atlassian.com/atlassian-ai-gateway/docs/use-rovo-mcp-with-other-supported-mcp-clients/)
 
 ## VS Code
 
@@ -65,10 +107,12 @@ Expand the tool call. Check that it used the Airspace server, requested `sample/
 
 ## Test record
 
-Windows, December 19, 2026. Each row records the furthest step observed in that client.
+Windows, December 19 and 20, 2026. Each row records the furthest step observed in that client.
 
 | Client | Result |
 |---|---|
 | VS Code 1.151.0 | The CLI added `airspace` in an isolated profile. The saved HTTP type and URL matched the app. The configuration opened in VS Code. Authentication and tool execution remain unverified. |
-| Cursor | Not tested. |
+| Gemini CLI 0.73.0 | The command saved the right address in an empty test profile, and the server is listed. Authentication and tool execution remain unverified. |
+| Antigravity CLI 1.5.30 | Same as Gemini CLI. |
+| Cursor, Windsurf | Not tested. |
 | Codex, existing development connection | Five Airspace tools were available. The list call returned `sample/payments`, zero visible plans and zero agreements. |

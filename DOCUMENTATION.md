@@ -141,7 +141,11 @@ The skill [avoid-broken-contracts](airspace/skills/avoid-broken-contracts/SKILL.
 |---|---|
 | Claude Code | All five tools, in full runs |
 | Codex | Connected and read plans. No full run yet |
-| Cursor | Not tested |
+| Gemini CLI, Antigravity | The setup command works. Signing in and a tool call are not tested |
+| VS Code | The setup works. Signing in and a tool call are not tested |
+| Cursor, Windsurf | Not tested. Setup from their guides |
+
+Commands for each one: [more MCP clients](airspace/docs/more-tools.md).
 
 ## 6. How a verdict is made
 

@@ -105,6 +105,16 @@ claude mcp add --transport http airspace https://mcp.atlassian.com/forge/eb2f16b
 codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
 ```
 
+Five more tools can connect too. The setup comes from their own guides, and we have not signed in with them ourselves ([help for each tool](airspace/docs/more-tools.md)):
+
+| Tool | Setup |
+|---|---|
+| Gemini CLI | `gemini mcp add --scope user --transport http airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1`, then `/mcp auth airspace` |
+| Antigravity | `agy mcp add airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1`, then **Authenticate** in the list of MCP servers |
+| Cursor | In `.cursor/mcp.json`: `{ "mcpServers": { "airspace": { "url": "https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1" } } }` |
+| Windsurf | Settings > Cascade > MCP servers > Add custom server: `{ "mcpServers": { "airspace": { "serverUrl": "https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1" } } }` |
+| VS Code | Command Palette > **MCP: Add Server** > **HTTP**, then `https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1` |
+
 **The scanner, without Jira:**
 
 ```
@@ -141,7 +151,7 @@ npm run verify
 | See what is tested, and how | [Testing](airspace/docs/05-testing.md) |
 | Check our results | [Proof and evidence](airspace/docs/proof.md) and [every agent run](airspace/docs/trial-results.md) |
 | Use the scanner | [Scanner guide](airspace/cli/README.md) |
-| Connect VS Code or Cursor | [More MCP clients](airspace/docs/more-tools.md) |
+| Connect Gemini CLI, Antigravity, Cursor, Windsurf or VS Code | [More MCP clients](airspace/docs/more-tools.md) |
 | See the plan, the decisions and what is left | [PLAN.md](PLAN.md) |
 | Work here as an AI agent | [AGENTS.md](AGENTS.md) |
 

@@ -216,6 +216,26 @@ ok 3 - rejects an empty reason</span>
       <div class="cmd"><pre tabindex="0">claude mcp add --transport http airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1</pre></div>
       <p>Codex:</p>
       <div class="cmd"><pre tabindex="0">codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1</pre></div>
+      <h3 id="more-tools">Five more tools</h3>
+      <p>These can connect too. The setup comes from their own guides, and we have not signed in with them ourselves. We ran full stories with Claude Code, and connected Codex and read plans with it. <a href="https://github.com/Ken-Kanike/Airspace/blob/main/docs/more-tools.md">More help for each tool</a></p>
+      <p>Gemini CLI. Then type <code>/mcp auth airspace</code> in Gemini CLI to sign in:</p>
+      <div class="cmd"><pre tabindex="0">gemini mcp add --scope user --transport http airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1</pre></div>
+      <p>Antigravity. Then open the list of MCP servers and choose <strong>Authenticate</strong>:</p>
+      <div class="cmd"><pre tabindex="0">agy mcp add airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1</pre></div>
+      <p>Cursor, in the file <code>.cursor/mcp.json</code>:</p>
+      <div class="cmd"><pre tabindex="0">{
+  "mcpServers": {
+    "airspace": { "url": "https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1" }
+  }
+}</pre></div>
+      <p>Windsurf, under Settings, Cascade, MCP servers, Add Server, <strong>Add custom server</strong>:</p>
+      <div class="cmd"><pre tabindex="0">{
+  "mcpServers": {
+    "airspace": { "serverUrl": "https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1" }
+  }
+}</pre></div>
+      <p>VS Code: open the Command Palette, choose <strong>MCP: Add Server</strong>, then <strong>HTTP</strong>, and enter this address:</p>
+      <div class="cmd"><pre tabindex="0">https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1</pre></div>
     </div>
   </div>
 </section>

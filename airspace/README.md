@@ -160,6 +160,16 @@ Codex:
 codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
 ```
 
+Five more tools can connect too. The setup comes from their own guides, and we have not signed in with them ourselves ([help for each tool](docs/more-tools.md)):
+
+| Tool | Setup |
+|---|---|
+| Gemini CLI | `gemini mcp add --scope user --transport http airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1`, then `/mcp auth airspace` |
+| Antigravity | `agy mcp add airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1`, then **Authenticate** in the list of MCP servers |
+| Cursor | In `.cursor/mcp.json`: `{ "mcpServers": { "airspace": { "url": "https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1" } } }` |
+| Windsurf | Settings > Cascade > MCP servers > Add custom server: `{ "mcpServers": { "airspace": { "serverUrl": "https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1" } } }` |
+| VS Code | Command Palette > **MCP: Add Server** > **HTTP**, then `https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1` |
+
 | Tool | Use |
 |---|---|
 | `file-plan` | Before coding: what will change, and what the work relies on |
@@ -235,7 +245,7 @@ forge install
 | [Testing](docs/05-testing.md) | What is tested and how |
 | [Trial results](docs/trial-results.md) | Every run with real agents, good or bad |
 | [Proof and evidence](docs/proof.md) | Every live check with its date, and what is still open |
-| [More MCP clients](docs/more-tools.md) | VS Code and Cursor |
+| [More MCP clients](docs/more-tools.md) | Gemini CLI, Antigravity, Cursor, Windsurf and VS Code |
 | [Scanner](cli/README.md) | Commands, pull request check, limits |
 
 ## Owners

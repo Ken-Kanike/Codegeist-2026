@@ -142,6 +142,7 @@ A command for your own machine. It works without Jira, needs no account and send
 
 - **A skill**, [avoid-broken-contracts](../skills/avoid-broken-contracts/SKILL.md), teaches agents when to use which tool.
 - **Connect your agent**, the second tab in Jira, has the commands for Claude Code, Codex and Cursor, a text for `CLAUDE.md` or `AGENTS.md`, and the scanner.
+- **Five more tools** can connect: Gemini CLI, Antigravity, Cursor, Windsurf and VS Code. [Commands, and what we tested](more-tools.md).
 - **A plan reminder** for Claude Code warns before an edit if no plan was filed. It is off by default and never blocks. [How to set it up](../cli/README.md#optional-claude-code-plan-reminder).
 
 ## Try it and check it yourself
