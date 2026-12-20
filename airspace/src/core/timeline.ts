@@ -31,7 +31,7 @@ export function recordFinish(board: Board, workItem: string, report: LandingRepo
   const others = item
     ? board.plans.filter((p) => p.workItem !== workItem && [...p.changes, ...p.reliesOn].some((c) => contractsMatch(c.contract, item.contract))).map((p) => p.workItem)
     : held.map((f) => f.otherWorkItem);
-  return record(board, { at: now, type: 'refused', workItem, reason: item?.result ?? 'hold', others: [...new Set(others)], ...(contract ? { contract } : {}) });
+  return record(board, { at: now, type: 'refused', workItem, reason: item?.result ?? 'hold', others: [...new Set(others)], ...(contract ? { contract } : {}), ...(item?.shapes ? { shapes: item.shapes } : {}) });
 }
 
 /** Every work item named anywhere on the board, so that none is forgotten when hidden ones are removed. */

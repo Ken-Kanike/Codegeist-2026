@@ -27,7 +27,8 @@ export function AgreementCard({ repo, agreement, plans, busy, onDecide }: Agreem
   const parties = plans.filter((p) => p.status === 'active' && agreement.parties.includes(p.workItem));
   const roles = rolesFor(agreement.contract, parties);
   const { changers, reliers } = roles;
-  const otherParties = parties.map(p => p.workItem).filter(
+  // From the agreement, not from the visible plans: a person must know when hidden work is affected too.
+  const otherParties = [...new Set(agreement.parties)].filter(
     (key) => !changers.some((p) => p.workItem === key) && !reliers.some((p) => p.workItem === key),
   );
   const beforeShapes = [...new Set(changers

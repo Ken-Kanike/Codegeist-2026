@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('@forge/api', async () => (await import('./screen')).jira);
 vi.mock('@forge/kvs', () => import('./kvs-stand-in'));
-import { filePlan, proposeAgreementTool } from '../src/index';
+import { filePlan, finishPlan, proposeAgreementTool } from '../src/index';
 import { db } from './kvs-stand-in';
 import { open, site } from './screen';
 
@@ -79,6 +79,20 @@ describe('the Airspace page', () => {
     expect(page.text()).not.toContain('could not refresh');
   });
 
+  it('shows the agreed and the real shape when a landing is refused', async () => {
+    db.clear();
+    const repo = 'acme/pay';
+    await filePlan({ repo, workItem: 'PAY-1', reliesOn: CALC }, me);
+    await filePlan({ repo, workItem: 'PAY-2', changes: `${CALC} | signature | total(a: A): void ==> total(a: B): void` }, me);
+    await proposeAgreementTool({ repo, workItem: 'PAY-2', contract: CALC, shape: 'total(a: B): void' }, me);
+    await page.press('Refresh');
+    await page.press('Accept');
+    await finishPlan({ repo, workItem: 'PAY-2', actualChanges: `${CALC} | signature | total(a: A): void ==> total(a: C): void` }, me);
+    await page.press('Refresh');
+    expect(page.text()).toContain('The code does not match the agreed shape');
+    expect(page.text()).toContain('Agreed | total(a: B): void | Found in the code | total(a: C): void');
+  });
+
   it('never shows a hidden work item, and explains a refusal', async () => {
     db.clear();
     const repo = 'acme/pay';
@@ -91,6 +105,7 @@ describe('the Airspace page', () => {
     expect(page.text()).toContain('1 more you do not have permission to see.');
     expect(page.text()).toContain('after PAY-1, a work item you cannot see');
     expect(page.text()).not.toContain('SEC-9');
+    expect(page.text()).toContain('Also involved: a work item you cannot see');
     site.canEdit = false;
     await page.press('Accept');
     expect(page.text()).toContain('You need edit permission');

@@ -67,6 +67,7 @@ export interface TimelineEvent {
   verdict?: Verdict;
   /** Why a landing was refused. */
   reason?: LandingItem['result'] | 'hold';
+  shapes?: Shapes;
 }
 
 export type FindingType =
@@ -94,11 +95,18 @@ export interface Assessment {
   findings: Finding[];
 }
 
+export interface Shapes {
+  agreed: string;
+  actual: string;
+}
+
 export interface LandingItem {
   contract: string;
   result: 'kept' | 'broken' | 'missing' | 'undeclared' | 'waiting' | 'outdated';
   detail: string;
   blocking: boolean;
+  /** Only when the result is `broken`: what was agreed, and what the scan found instead. */
+  shapes?: Shapes;
 }
 
 export interface LandingReport {

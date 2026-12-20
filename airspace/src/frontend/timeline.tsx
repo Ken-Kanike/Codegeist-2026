@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Button, Heading, Inline, Lozenge, Stack, Strong, Text, xcss } from '@forge/react';
+import { Box, Button, CodeBlock, Heading, Inline, Lozenge, Stack, Strong, Text, xcss } from '@forge/react';
 import type { TimelineEvent } from '../core/types';
 import { contractLabel } from './shared';
 import { VerdictBadge } from './verdict-badge';
@@ -45,6 +45,30 @@ export function sentence(event: TimelineEvent): string {
   }
 }
 
+const shapeStyles = xcss({ flexGrow: 1, width: '19rem', maxWidth: '100%', borderRadius: 'radius.small' });
+
+/** Why a landing was refused, side by side: the promise and the real code. */
+function ShapeCheck({ event }: { event: TimelineEvent }) {
+  if (!event.shapes) return null;
+  const language = /^code:.*\.[cm]?tsx?#/.test(event.contract ?? '') ? 'typescript' : 'text';
+  return (
+    <Inline space="space.150" shouldWrap alignBlock="stretch">
+      <Box xcss={shapeStyles} padding="space.150" backgroundColor="color.background.success">
+        <Stack space="space.100">
+          <Text weight="semibold" color="color.text.success">Agreed</Text>
+          <CodeBlock text={event.shapes.agreed} language={language} showLineNumbers={false} shouldWrapLongLines />
+        </Stack>
+      </Box>
+      <Box xcss={shapeStyles} padding="space.150" backgroundColor="color.background.danger">
+        <Stack space="space.100">
+          <Text weight="semibold" color="color.text.danger">Found in the code</Text>
+          <CodeBlock text={event.shapes.actual || 'Nothing. It was removed.'} language={language} showLineNumbers={false} shouldWrapLongLines />
+        </Stack>
+      </Box>
+    </Inline>
+  );
+}
+
 /** What happened, newest first. */
 export function Timeline({ events }: { events: TimelineEvent[] }) {
   const [all, setAll] = useState(false);
@@ -54,11 +78,14 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
     <Stack space="space.100">
       <Heading as="h3" size="small">What happened</Heading>
       {shown.map((event, index) => (
-        <Inline key={`${event.at}-${index}`} space="space.100" alignBlock="center">
+        <Stack key={`${event.at}-${index}`} space="space.100">
+        <Inline space="space.100" alignBlock="center">
           <Box xcss={timeStyles}><Text size="small" color="color.text.subtle">{new Date(event.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}</Text></Box>
           <Box xcss={badgeStyles}><Badge event={event} /></Box>
           <Text><Strong>{event.workItem}</Strong>{` ${sentence(event)}`}</Text>
         </Inline>
+        <ShapeCheck event={event} />
+        </Stack>
       ))}
       {events.length > SHORT && (
         <Inline><Button appearance="subtle" onClick={() => setAll(!all)}>{all ? 'Show less' : `Show all ${events.length}`}</Button></Inline>

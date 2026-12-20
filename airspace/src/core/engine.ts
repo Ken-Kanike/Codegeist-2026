@@ -375,6 +375,7 @@ export function finishPlan(
         result: kept ? 'kept' : 'broken',
         detail: kept ? `Matches the agreed shape.` : `Agreed "${agreement.shape}" but the code has "${real.after ?? 'nothing'}".`,
         blocking: !kept,
+        ...(kept ? {} : { shapes: { agreed: agreement.shape, actual: real.after ?? '' } }),
       });
     }
   }

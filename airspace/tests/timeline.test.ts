@@ -51,6 +51,20 @@ describe('timeline', () => {
     expect(JSON.stringify(view)).not.toContain('SEC-1');
   });
 
+  it('keeps the agreed and the real shape of a broken promise, without naming hidden work', async () => {
+    const { service } = setup(['SEC-1']);
+    await service.filePlan({ repo, workItem: 'SEC-1', reliesOn: CALC }, 'a');
+    await service.filePlan({ repo, workItem: 'PAY-12', changes: CHANGE }, 'b');
+    const { agreement } = await service.proposeAgreement({ repo, workItem: 'PAY-12', contract: CALC, shape: 'refund(options: Options): number' }, 'b');
+    await service.decide({ repo, id: agreement.id, accept: true }, 'c');
+    const wrong = 'refund(amount: number, note: string): number /* SEC-1 */';
+    await service.finishPlan({ repo, workItem: 'PAY-12', actualChanges: `${CALC} | signature | refund(amount: number): number ==> ${wrong}` }, 'b');
+    const { timeline } = await service.board({ repo });
+    expect(timeline.at(-1)).toMatchObject({ type: 'refused', reason: 'broken', shapes: { agreed: 'refund(options: Options): number' } });
+    expect(timeline.at(-1)!.shapes!.actual).toContain('note: string');
+    expect(JSON.stringify(timeline)).not.toContain('SEC-1');
+  });
+
   it('leaves the history out of the reply to agents', async () => {
     const { service } = setup();
     await service.filePlan({ repo, workItem: 'PAY-12', changes: CHANGE }, 'a');
