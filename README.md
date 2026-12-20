@@ -7,9 +7,15 @@
 <p align="center">
 <a href="https://developer.atlassian.com/console/install/eb2f16bb-7b70-4ad4-8b74-440f247c69a1?signature=AYABeHgWO6ZZNLn9qCD43eudCMgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBkQzHxVPulGxjbUVUyttnKgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDA7mRZNqriBDOoyGvwIBEIA7henfLazPd0eBHzxAQdm%2B38NCDmrIkYXhzus2HF8YNQybQblgySuPgTKc56kEjRYT0NNF9tpHmsFlWfoAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgF0OTBU52Lk3EKw2O2HhsBAAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMv4jD%2FHdKGTBFyUaSAgEQgDs3tb%2FyaLntzP8Zv74mOcv9zzv7XcmhapG26Hg5PolW1O6SgVmOtWk21MScffAsdKGBm8V8T6UCcQyJ3QAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAXnq95lz1ATV59iGC%2B1A8woAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyzD8r%2FPOFCBRAMOE4CARCAOy8u7632m4%2FPUcdHO%2BEDEmk3cnh9WMQ%2BXXsUO0MzOZhxlKiQ34UHfl9DIjUT1TrklOJw8TqGhXF0WYX9AgAAAAAMAAAQAAAAAAAAAAAAAAAAAN%2FU8DZeKn3p9p5OT6EKgvP%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLUQrchUgsubw8Fl3aeZgxCBmqEeZNG38GmOlV2FjmyxEIKALaBLXS8hKt%2FnM1SNMwmOsWohf0FkuywCMQnIoAArQw%3D&product=jira"><b>Install in Jira</b></a> ·
 <a href="https://ken-kanike.github.io/Airspace/demo.html">Try it in your browser</a> ·
+<a href="https://youtu.be/gtmeWq_wriE">Video</a> ·
 <a href="https://ken-kanike.github.io/Airspace/">Website</a> ·
 <a href="https://github.com/Ken-Kanike/Airspace/releases/latest">Scanner download</a> ·
 <a href="DOCUMENTATION.md">Complete documentation</a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/gtmeWq_wriE"><img src="airspace/media/video.png" alt="Watch the video: both agents passed, together they broke. 4 minutes 32 seconds, on YouTube" width="820"></a><br>
+  <b><a href="https://youtu.be/gtmeWq_wriE">Watch the video</a></b> (4:32, with captions): the problem, the solution, three Claude Code agents at work, and what comes next.
 </p>
 
 ![Airspace in Jira: one plan is on hold, and the page says why](airspace/media/2-hold-in-jira.png)
@@ -144,6 +150,7 @@ npm run verify
 
 | I want to | Read |
 |---|---|
+| Understand it in under 5 minutes | [Watch the video](https://youtu.be/gtmeWq_wriE) |
 | Understand everything in one place | [Complete documentation](DOCUMENTATION.md) |
 | See every feature and button | [Everything in Airspace](airspace/docs/features.md) |
 | Try the app | [Testing instructions for judges](airspace/docs/07-judge-instructions.md) |
@@ -152,6 +159,7 @@ npm run verify
 | Check our results | [Proof and evidence](airspace/docs/proof.md) and [every agent run](airspace/docs/trial-results.md) |
 | Use the scanner | [Scanner guide](airspace/cli/README.md) |
 | Connect Gemini CLI, Antigravity, Cursor, Windsurf or VS Code | [More MCP clients](airspace/docs/more-tools.md) |
+| See what we want to build next | [What comes next](FUTURE.md) |
 | See the plan, the decisions and what is left | [PLAN.md](PLAN.md) |
 | Work here as an AI agent | [AGENTS.md](AGENTS.md) |
 

@@ -52,13 +52,15 @@ Junaid decided on December 20: production release yes, but only after everything
 | C4 | [x] Public README and judge instructions: the same link, the demo, the new pictures | Claude |
 | C5 | [x] Copy code and documents into the `Airspace` folder next to this one, with `tools/publish.mjs`. Read the list of changes, commit, push, tag the new version | Claude |
 | C6 | [x] Open the website, the demo, the install link, the README and the scanner download, and check that each one works | Claude |
-| C7 | Make the final video, with the better voice and the new pictures | Claude |
-| C8 | Upload the video and fill in Devpost | Dhruv and Junaid |
+| C7 | [x] Make the final video, with the better voice and the new pictures | Claude |
+| C8 | Video: [x] [public on YouTube](https://youtu.be/gtmeWq_wriE) since December 20, by Junaid. Do not upload it again. Still open: fill in Devpost | Dhruv |
 | C9 | Open every link in a private window, then submit. Closes Tuesday, December 22, 20:00 UTC | Both |
 
 **Good to have, only if C is finished:** the two-person check with a hidden work item, Cursor, Firefox, a real phone. Codex together with Claude Code was dropped by Junaid on December 20.
 
 ### D. After the submission
+
+The public version of this list, with more ideas, is [what comes next](airspace/FUTURE.md).
 
 | # | What |
 |---|---|
@@ -309,7 +311,7 @@ Changed on December 18: first all the code, then testing, then the video. Dhruv 
 **Phase 3, Sunday and Monday: presentation (Claude prepares, Dhruv posts)**
 
 - [x] Video draft from real runs (`video/`), thumbnail, gallery pictures and Devpost text
-- [ ] Final voice for the video, then upload it
+- [x] Final voice for the video, then upload it
 - [ ] Both: final checks, then **submit on Monday**
 
 **Tuesday, December 22:** spare day only. Closes 20:00 UTC.

@@ -14,12 +14,12 @@ Read this first. It applies to Claude Code (Junaid) and Codex (Dhruv).
 
 ## Who owns what
 
-Changed on December 18, 2026: Junaid finishes all the code, the video and the texts. Dhruv tests everything, reports, studies the competitors, builds ideas on his own branches, and posts the result ([guide](DHRUV.md)).
+Changed on December 18, 2026: Junaid finishes all the code, the video and the texts. Dhruv tests everything, reports, studies the competitors, builds ideas on his own branches, and fills in Devpost ([guide](DHRUV.md)). Junaid published the [video](https://youtu.be/gtmeWq_wriE) on December 20. Nobody uploads it again.
 
 | Area | Owner | Others |
 |---|---|---|
 | All code, tests, docs, the manifest and releases | Junaid | Dhruv builds on `dhruv/` branches. Junaid merges |
-| `video/`, `airspace/media/`, `airspace/docs/06-video-and-submission.md` | Junaid | Dhruv posts the result on YouTube and Devpost |
+| `video/`, `airspace/media/`, `airspace/docs/06-video-and-submission.md` | Junaid | The video is on YouTube already. Dhruv adds its link on Devpost |
 
 If a task needs a change in the other person's area, stop and tell your user exactly what is needed and why.
 

@@ -1,5 +1,7 @@
 # Testing instructions for judges
 
+First time here? [Watch the video](https://youtu.be/gtmeWq_wriE). It takes 4 minutes 32 seconds and shows the whole idea.
+
 ## Before you install: in your browser, about 1 minute
 
 Open the [demo](https://ken-kanike.github.io/Airspace/demo.html). Accept the agreement, try to land code that breaks it, then repair it. It uses the same rules as the app, with simulated code changes. It needs no account.

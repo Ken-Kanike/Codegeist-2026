@@ -19,6 +19,7 @@
 <p align="center">
   <a href="https://developer.atlassian.com/console/install/eb2f16bb-7b70-4ad4-8b74-440f247c69a1?signature=AYABeHgWO6ZZNLn9qCD43eudCMgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBkQzHxVPulGxjbUVUyttnKgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDA7mRZNqriBDOoyGvwIBEIA7henfLazPd0eBHzxAQdm%2B38NCDmrIkYXhzus2HF8YNQybQblgySuPgTKc56kEjRYT0NNF9tpHmsFlWfoAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgF0OTBU52Lk3EKw2O2HhsBAAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMv4jD%2FHdKGTBFyUaSAgEQgDs3tb%2FyaLntzP8Zv74mOcv9zzv7XcmhapG26Hg5PolW1O6SgVmOtWk21MScffAsdKGBm8V8T6UCcQyJ3QAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAXnq95lz1ATV59iGC%2B1A8woAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyzD8r%2FPOFCBRAMOE4CARCAOy8u7632m4%2FPUcdHO%2BEDEmk3cnh9WMQ%2BXXsUO0MzOZhxlKiQ34UHfl9DIjUT1TrklOJw8TqGhXF0WYX9AgAAAAAMAAAQAAAAAAAAAAAAAAAAAN%2FU8DZeKn3p9p5OT6EKgvP%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLUQrchUgsubw8Fl3aeZgxCBmqEeZNG38GmOlV2FjmyxEIKALaBLXS8hKt%2FnM1SNMwmOsWohf0FkuywCMQnIoAArQw%3D&product=jira"><b>Install in Jira</b></a> ·
   <a href="https://ken-kanike.github.io/Airspace/demo.html">Try it in your browser</a> ·
+  <a href="https://youtu.be/gtmeWq_wriE">Video</a> ·
   <a href="https://ken-kanike.github.io/Airspace/">Website</a> ·
   <a href="#get-started">Get started</a> ·
   <a href="docs/features.md">Features</a> ·
@@ -26,6 +27,11 @@
   <a href="#documentation">Documentation</a> ·
   <a href="https://ken-kanike.github.io/Airspace/privacy.html">Privacy</a> ·
   <a href="https://github.com/Ken-Kanike/Airspace/issues">Support</a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/gtmeWq_wriE"><img src="media/video.png" alt="Watch the video: both agents passed, together they broke. 4 minutes 32 seconds, on YouTube" width="820"></a><br>
+  <b><a href="https://youtu.be/gtmeWq_wriE">Watch the video</a></b> (4:32, with captions): the problem, the solution, three Claude Code agents at work, and what comes next.
 </p>
 
 ![Airspace in Jira: one plan is on hold, and the page says why](media/2-hold-in-jira.png)
@@ -217,6 +223,8 @@ It also runs on every pull request, as a GitHub Action. [How to set it up](cli/R
 
 Also honest: our live checks used the development build of the same code. [What is tested, and what is still open](docs/proof.md#still-open).
 
+What we want to build next: [what comes next](FUTURE.md).
+
 ## Run your own copy
 
 You need Node.js 22.18 or later, the [Forge CLI](https://developer.atlassian.com/platform/forge/getting-started/) and a Jira Cloud site where you are an admin.
@@ -247,6 +255,7 @@ forge install
 | [Proof and evidence](docs/proof.md) | Every live check with its date, and what is still open |
 | [More MCP clients](docs/more-tools.md) | Gemini CLI, Antigravity, Cursor, Windsurf and VS Code |
 | [Scanner](cli/README.md) | Commands, pull request check, limits |
+| [What comes next](FUTURE.md) | Features we want to build later, and checks that are still open |
 
 ## Owners
 

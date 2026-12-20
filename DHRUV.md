@@ -1,6 +1,9 @@
 # Dhruv: what to do now
 
-The code, the website and the documents are finished. Two things are left for you: **test the live install link**, and **make and post the submission**.
+The code, the website, the documents **and the video** are finished. Two things are left for you: **test the live install link**, and **make the Devpost submission**.
+
+> **The video is already public: https://youtu.be/gtmeWq_wriE**
+> Junaid uploaded it on December 20. **Do not make or upload a video again.** On Devpost you only paste this link.
 
 **Submissions close on Tuesday, December 22, 2026, 20:00 UTC. We submit on Monday, December 21.**
 
@@ -44,7 +47,7 @@ Choose your own site and confirm. Type this yourself, do not let Codex do it. It
 
 | Do | Expect | OK? |
 |---|---|---|
-| Look at the Airspace tab, the panel in a work item, and the agent in Rovo chat | Our logo: two paths on a dark blue square | |
+| Look at the Airspace tab and the panel in a work item | Our logo: two paths on a dark blue square. The install page and Rovo show a plain picture instead. We know that | |
 | Open Airspace before you load anything | A helpful empty page, no error | |
 | Press **Load sample data** | `SAMPLE-12` on hold, `SAMPLE-14` on caution, one agreement card | |
 | Look at the landing order | `SAMPLE-14` first, then `SAMPLE-12` | |
@@ -61,7 +64,7 @@ Choose your own site and confirm. Type this yourself, do not let Codex do it. It
 
 ## 3. What you make for the submission
 
-All texts, links and pictures are ready in [video and submission](airspace/docs/06-video-and-submission.md). You put them together on YouTube and Devpost.
+All texts, links and pictures are ready in [video and submission](airspace/docs/06-video-and-submission.md). You put them together on Devpost. Nothing is left to do on YouTube.
 
 | # | What you make | What you need | State |
 |---|---|---|---|
@@ -70,8 +73,8 @@ All texts, links and pictures are ready in [video and submission](airspace/docs/
 | 3 | **The links:** code, website, browser demo, install link, testing instructions, app ID | [Links](airspace/docs/06-video-and-submission.md#links-for-devpost) | You can start now |
 | 4 | **The team:** both of us, added on Devpost | Our Devpost accounts | You can start now |
 | 5 | **The answer about building with Forge.** Specific and honest: what was good, what cost us time | Your own words, and [what went wrong](DOCUMENTATION.md#16-what-went-wrong-and-what-we-learned) | You can start now |
-| 6 | **The YouTube video:** upload as **Public**, not unlisted, with the caption file and the [thumbnail](airspace/media/thumbnail.png) | The final video, its title and description | Wait. Junaid sends it |
-| 7 | **The video link** on Devpost | Number 6 | Wait |
+| 6 | ~~The YouTube video~~ | Nothing. [It is public](https://youtu.be/gtmeWq_wriE) | **Done by Junaid** |
+| 7 | **The video link** on Devpost | Paste `https://youtu.be/gtmeWq_wriE` | You can start now |
 | 8 | **The final check:** open the video and every link in a private browser window | [Final checks](airspace/docs/06-video-and-submission.md#final-checks-before-you-press-submit) | Wait |
 | 9 | **Submit**, together with Junaid | Part 2 worked, and Junaid said yes | Monday, December 21 |
 
@@ -133,7 +136,7 @@ Afterwards, connect Codex to your own site again.
 
 1. **Never push to `main`.** Work on a branch named `dhruv/<topic>`, push that branch, and open a pull request. One topic per branch.
 2. **Never merge.** Junaid reviews and does the final merge himself.
-3. **Never publish anything** before Junaid says so: no change in the repository `Airspace`, no `tools/publish.mjs`, no tag, release, website, post or video, and no Submit button.
+3. **Never publish anything** before Junaid says so: no change in the repository `Airspace`, no `tools/publish.mjs`, no tag, release, website or post, and no Submit button. The video is already online: do not upload it a second time.
 4. On your branch you may change code and documents, but **not** `airspace/manifest.yml`, `package.json`, `package-lock.json`, `.github/`, `tools/`, `AGENTS.md`, `CLAUDE.md` or `PLAN.md`. If you need one of them, ask Junaid.
 5. `npm run verify` must end with "Proof holds." before every commit.
 6. Never run `forge register` or `forge create`. Run `forge deploy` and `forge install` only with `-e dhruv`, and only after part 2 is finished.

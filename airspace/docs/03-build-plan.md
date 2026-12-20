@@ -104,7 +104,7 @@ The biggest unknown is the live platform, so it comes first. **No new features u
 | # | Who | Task |
 |---|---|---|
 | 18 | Junaid | Decide how judges see the code. `research/` has frank notes about rivals, and git history keeps them even after deletion. Simplest: publish a new public repository with only the contents of `airspace/` |
-| 19 | Dhruv | Upload the video as public. Fill in Devpost |
+| 19 | Dhruv | The [video](https://youtu.be/gtmeWq_wriE) is public already. Fill in Devpost |
 | 20 | Both | Go through the final checks in [video and submission](06-video-and-submission.md). **Submit** |
 | 21 | Junaid | Post a build write-up in the Atlassian developer community. |
 

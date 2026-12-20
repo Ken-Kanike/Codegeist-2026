@@ -278,9 +278,11 @@ The raw logs are in `Desktop/Codegeist Main/airspace-crew-runs`, outside this re
 
 ## 12. Website and video
 
-**Website:** https://ken-kanike.github.io/Airspace/. The source is `airspace/site/`, plain HTML and CSS. It loads nothing from other companies and sets no cookies. Each push to the public repository updates it. `demo.html` is the demo in the browser. It runs the real rules, built by `node site/build-demo.mjs`.
+**Website:** https://ken-kanike.github.io/Airspace/. The source is `airspace/site/`, plain HTML and CSS. It loads nothing from other companies and sets no cookies. The video player from YouTube loads only after a visitor presses play. Each push to the public repository updates it. `demo.html` is the demo in the browser. It runs the real rules, built by `node site/build-demo.mjs`.
 
-**Video:** with captions, made by `python video/make.py`. The words are in `video/script.json`. The pictures come from recorded runs and real screenshots. The voice comes from Microsoft (`--voice edge`), which gets only the spoken text. The script writes into `video/out/`, which git ignores. So far there is only a first overview from December 18: [video](video/airspace-demo-draft.mp4) and [captions](video/airspace-demo-draft.srt). The final video is made last.
+**Video:** with captions, made by `python video/make.py`. The words are in `video/script.json`. The pictures come from recorded runs and real screenshots. The voice comes from Microsoft (`--voice edge`), which gets only the spoken text. The script writes into `video/out/`, which git ignores. The music and effects come from `video/sound.py`, our own script.
+
+The final video is 4 minutes 32 seconds long. It is public [on YouTube](https://youtu.be/gtmeWq_wriE) since December 20, on Junaid's channel. The file and its captions are here: [video](video/airspace-demo.mp4) and [captions](video/airspace-demo.srt).
 
 Devpost text, pictures, links and the install link for judges: [video and submission](airspace/docs/06-video-and-submission.md).
 
@@ -347,7 +349,7 @@ Run these in the repository root:
 - Dhruv's screens were merged: counters, agreement card, readable names, reasons, setup tab, refresh and panel.
 - Added compatible changes, landing order, withdraw, Python, the pull request check, merge rehearsal, history and Rovo buttons.
 - Ran the trial with Airspace, found three faults of our own and fixed them.
-- Made the logo, video draft, thumbnail, gallery and Devpost text.
+- Made the logo, the video, thumbnail, gallery and Devpost text.
 - Opened the public repository, website and scanner download. Released the app to production and switched sharing on.
 
 **December 20**
@@ -383,3 +385,5 @@ The main lesson: passing tests and a clean merge say little when agents work apa
 - A change in behaviour behind the same signature gets a caution, because no rule can verify it.
 - The landing check trusts the scan an agent sends. It guides honest agents and is not a security control.
 - It covers work on code, not agents that edit the same Jira work item or Confluence page.
+
+Features we want to build later: [what comes next](airspace/FUTURE.md).

@@ -1,13 +1,14 @@
 <!doctype html><meta charset="utf-8"><title>Airspace video</title>
 <style>
+@font-face{font-family:Overpass;src:url(../airspace/site/fonts/overpass.woff2) format("woff2");font-weight:100 900}
 *{box-sizing:border-box;margin:0}
-body{width:1920px;height:1080px;overflow:hidden;background:#0d1729;color:#eef3fb;font:32px/1.4 "Segoe UI",sans-serif}
-.scene{position:absolute;inset:0;padding:64px 80px 150px;display:none;flex-direction:column;gap:28px}
-h1{font-size:58px;line-height:1.15;font-weight:650;letter-spacing:-.5px}
+body{width:1920px;height:1080px;overflow:hidden;background:#0d1729;color:#eef3fb;font:32px/1.4 Overpass,"Segoe UI",sans-serif}
+.scene{position:absolute;inset:0;padding:104px 80px 148px;display:none;flex-direction:column;gap:28px}
+h1{font-size:60px;line-height:1.15;font-weight:750;letter-spacing:-.8px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:40px}
 .tag{font-size:25px;color:#a9b8d0;border:2px solid #34476b;border-radius:99px;padding:8px 24px;white-space:nowrap}
 .cols{display:flex;gap:36px;flex:1;min-height:0}
-.col{flex:1;background:#14213a;border:2px solid #24365a;border-radius:20px;padding:28px 32px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.col{flex:1;background:#14213ae6;border:2px solid #24365a;border-radius:20px;padding:28px 32px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .who{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:33px}
 .task{color:#a9b8d0;font-size:26px;margin:6px 0 16px;min-height:72px}
 .state{font-size:26px;font-weight:650;padding:4px 18px;border-radius:99px;background:#24365a}
@@ -24,11 +25,28 @@ pre{font:30px/1.55 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap}
 .ring{position:absolute;border:6px solid #ff9f1c;border-radius:14px;box-shadow:0 0 0 6px #ff9f1c33}
 .cap{position:absolute;left:0;right:0;bottom:38px;text-align:center;z-index:9}
 .cap span{background:#050b16e8;border-radius:14px;padding:12px 30px;font-size:36px;font-weight:500;display:inline-block;max-width:1640px}
-.card{background:#14213a;border:2px solid #24365a;border-radius:20px;padding:40px}
+.card{background:#14213ae6;border:2px solid #24365a;border-radius:20px;padding:40px}
 .bar{height:60px;border-radius:10px;background:#24365a;overflow:hidden;display:flex;gap:6px}
 .bar b{flex:1}
+#bg{position:absolute;left:0;top:0}
+.parts{position:absolute;top:26px;left:80px;right:80px;display:flex;gap:14px;z-index:8;font-size:21px;font-weight:600;color:#6f84a8}
+.parts div{flex:1}.parts i{display:block;height:5px;border-radius:9px;background:#24365a;margin-top:4px;overflow:hidden}.parts b{display:block;height:100%;background:#4CC9A6;border-radius:9px;width:0}
+.parts .on{color:#eef3fb}
+.wipe{position:absolute;top:-10%;height:120%;width:2300px;transform:skewX(-14deg);z-index:7;display:none}
+.mono{font-family:"Cascadia Mono",Consolas,monospace}
+.grid{display:grid;gap:24px}.grid .card{padding:28px 30px}
+.card h2{font-size:36px;line-height:1.2;color:#5fe0b7;font-weight:700}.card p{font-size:28px;line-height:1.35;margin-top:10px;color:#d4dff0}
+.card svg.ic{width:52px;height:52px;margin-bottom:14px;display:block}
+.hot{border-color:#4CC9A6;box-shadow:0 0 0 5px #4CC9A62e,0 16px 50px #0007}
+svg.art{width:1760px;flex:1;min-height:0;overflow:visible}
+svg text{font-family:Overpass,"Segoe UI",sans-serif;fill:#eef3fb}
+.cursor{position:absolute;width:64px;z-index:3}
+.term{position:absolute;transform-origin:0 0;left:0;top:0;width:1900px;height:937px;font:15.4px/19px "Cascadia Mono",Consolas,monospace}
+.term div{position:absolute;background:#0c0c0c}
+.deck{position:relative;flex:1.35}.deck img{position:absolute;height:700px;top:0;left:50%;border-radius:18px;box-shadow:0 24px 70px #000a}
+.pick{border-left:6px solid #24365a;padding:6px 0 6px 28px}.pick h2{font-size:42px;font-weight:700}.pick p{font-size:30px;color:#a9b8d0;margin-top:4px}
 </style>
-<div id="root"></div><div class="cap"><span id="cap"></span></div>
+<canvas id="bg" width="1920" height="1300"></canvas><div id="root"></div><div class="wipe" style="background:#4CC9A6"></div><div class="wipe" style="background:#14213a"></div><div class="parts"></div><div class="cap"><span id="cap"></span></div>
 <script>
 let scenes=[],total=0;
 const $=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
@@ -50,7 +68,8 @@ function replay(title,tag,run,round,marks,from=0){
     for(let i=1;i<pts.length;i++)if(t<pts[i][0]){const[a,b]=[pts[i-1],pts[i]];now=a[1]+(b[1]-a[1])*Math.max(0,(t-a[0])/(b[0]-a[0]||1));break}
     for(const c of el.querySelectorAll('.col')){
       const mine=steps.filter(x=>x.key===c.dataset.k&&x.at-t0<=now+.001);
-      c.querySelector('.log').innerHTML=mine.slice(-14).map(x=>`<div class="${x.colour} ${x.bold?'b':''}"><i>${clock(x.at-t0)}</i>${esc(x.text)}</div>`).join('');
+      const g=c.querySelector('.log');g.style.justifyContent='flex-start';g.innerHTML=mine.slice(-14).map(x=>`<div class="${x.colour} ${x.bold?'b':''}"><i>${clock(x.at-t0)}</i>${esc(x.text)}</div>`).join('');
+      if(g.scrollHeight>g.clientHeight+2)g.style.justifyContent='flex-end';
       let st=mine.length?'Works':'Starts',col='';
       if(round===2&&!mine.length)st='Waits for its turn';
       for(const x of mine){if(/^HOLD/.test(x.text)){st='On hold';col='red'}else if(/^Waits for a person|^NOT LANDED/.test(x.text)){st=round===2?'Refused':'Waits for a person';col='yellow'}else if(/^Edits/.test(x.text)&&st==='Refused'){st='Repairs it';col=''}else if(x.text==='LANDED'){st='Landed';col='green'}else if(/^Stops/.test(x.text)&&st==='Works'){st='Done, tests pass';col='green'}}
@@ -59,11 +78,12 @@ function replay(title,tag,run,round,marks,from=0){
 }
 // A real screenshot. The camera moves between frames given as [sentence, x, y, width] in picture pixels.
 function shot(title,src,w,h,cams,rings=[]){
-  const el=$(`<div class="scene"><div class="top"><h1>${title}</h1><span class="tag">Live Jira site</span></div><div class="shot"><img src="shots/${src}.png" width="${w}" height="${h}">${rings.map(()=>'<div class="ring"></div>').join('')}</div></div>`);
+  const el=$(`<div class="scene"><div class="top"><h1>${title}</h1><span class="tag">Screens from the live Jira site</span></div><div class="shot"><img src="shots/${src}.png" width="${w}" height="${h}">${rings.map(()=>'<div class="ring"></div>').join('')}</div></div>`);
   return {el,f(t,d,s){
     const box=el.querySelector('.shot'),W=1760,H=box.clientHeight||760;
     let c=cams[0].slice(1);
     for(const k of cams.slice(1)){const p=ease((t-s.at[k[0]])/1.1);c=c.map((v,i)=>v+(k[i+1]-v)*p)}
+    const w=c[2]*(1-.0018*t);c=[c[0]+(c[2]-w)/2,c[1]+(c[2]-w)*.12,w];box.style.transform=`perspective(2200px) rotateX(${(1-ease(t/.8))*14}deg) translateY(${(1-ease(t/.8))*60}px)`;
     const z=W/c[2];el.querySelector('img').style.transform=`translate(${-c[0]*z}px,${-c[1]*z}px) scale(${z})`;
     el.querySelectorAll('.ring').forEach((r,i)=>{const[l,delay,x,y,rw,rh]=rings[i];r.style.opacity=ease((t-s.at[l]-delay)/.4);Object.assign(r.style,{left:(x-c[0])*z+'px',top:(y-c[1])*z+'px',width:rw*z+'px',height:rh*z+'px'})});
   }};
@@ -75,7 +95,7 @@ function tests(title,run,good){
 const list=(el,sel,at)=>({el,f(t,d,s){el.querySelectorAll(sel).forEach((x,i)=>show(x,t,at(i,s)))}});
 
 const make={
- blind:(D)=>replay('Without Airspace','Replay of a real run',D['without-8'],1,[[2,x=>x.text==='Its tests pass']]),
+ blind:(D)=>replay('Without Airspace','Replay of a real run',D['without-8'],1,[[1,x=>x.text==='Its tests pass']]),
  broken:(D)=>tests('A clean merge',D['without-8'],false),
  why:()=>list($(`<div class="scene"><h1>Different files. One broken promise.</h1><div class="cols"><div class="col p"><div class="who">PLAT-2 changed this</div><div class="task" style="min-height:0">src/refunds/calc.ts</div><pre><span class="red">- calculateRefund(
 -   order: Order,
@@ -92,31 +112,18 @@ const make={
   ), 0);</pre><pre class="red b p" style="margin-top:44px">A refund reason is required</pre></div></div></div>`),'.p',(i,s)=>[0,s.at[1],s.at[2]][i]),
  study:()=>list($(`<div class="scene center"><h1 class="p dim">One agent uses what another one is changing</h1><div class="big red p">105 of 108</div><h1 class="p">runs broke after a clean merge</h1><div class="src p">Tasks built to test exactly this case. "Passes Alone, Fails Together", arXiv 2609.25396</div></div>`),'.p',(i,s)=>i?s.at[1]+i*.35-.5:0),
  logo:()=>list($(`<div class="scene center"><div class="p">${logo(230)}</div><h1 class="p" style="font-size:104px">Airspace for Jira</h1><h1 class="p green">Agree before you build</h1></div>`),'.p',(i,s)=>[0,.3,s.at[1]][i]),
- plan:(D)=>replay('With Airspace','Replay of a real run, waiting time cut',D['with-14'],1,[[2,x=>x.text==='CLEAR'],[3,x=>/^HOLD/.test(x.text)],[4,x=>/^Waits for a person/.test(x.text)]]),
- hold:()=>shot('The team sees it in Jira','hold',1537,1168,[[0,0,0,1537]],[[0,1.2,29,279,1479,104],[1,.2,29,387,1479,96]]),
- rovo:()=>list($(`<div class="scene"><div class="top"><h1>Rovo explains. A person decides.</h1><span class="tag">Live Jira site</span></div><div class="cols"><div class="col p" style="flex:1.15;justify-content:center;gap:34px">${[['Ask Rovo why','Why is this work on hold?'],['Help me decide','What follows from Accept, and from Reject?'],['Give me a summary','Who works on what, and what lands next?']].map(([a,b])=>`<div><div class="b green" style="font-size:40px">${a}</div><div class="dim" style="font-size:30px">${b}</div></div>`).join('')}</div>${['rovo-why','rovo-decide'].map(n=>`<div class="p" style="flex:none;height:100%;border-radius:18px;overflow:hidden;background:#fff"><img src="shots/${n}.png" style="height:100%;display:block"></div>`).join('')}</div></div>`),'.p',(i,s)=>[0,.6,s.at[1]+3][i]),
- agent:()=>list($(`<div class="scene"><div class="top"><h1>Airspace Controller, a Rovo agent</h1><span class="tag">Live Jira site</span></div><div class="cols" style="justify-content:space-between">${[['rovo-find','Find it in Rovo chat'],['rovo-agent','Choose a question, or ask your own'],['rovo-sample','Answers come from the live board']].map(([n,t])=>`<div class="p" style="flex:1;height:100%;display:flex;flex-direction:column;gap:16px"><div class="b" style="font-size:32px">${t}</div><div style="flex:1;min-height:0;border-radius:18px;overflow:hidden;background:#1f1f21"><img src="shots/${n}.png" style="width:100%;display:block"></div></div>`).join('')}</div></div>`),'.p',(i,s)=>[.2,1.6,s.at[1]][i]),
- buttons:()=>list($(`<div class="scene" style="justify-content:center"><h1>Every button in Jira</h1><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px"><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Accept</div><div style="font-size:28px;margin-top:8px">Sets the new shape, and judges all plans again</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Reject</div><div style="font-size:28px;margin-top:8px">Refuses it. The plan stays on hold</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Show all</div><div style="font-size:28px;margin-top:8px">The whole history, step by step</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Refresh</div><div style="font-size:28px;margin-top:8px">Loads the board at once. It also does so by itself</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Load sample data</div><div style="font-size:28px;margin-top:8px">Two plans that clash, to try everything</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Connect your agent</div><div style="font-size:28px;margin-top:8px">Setup for Claude Code, Codex and Cursor</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Ask Rovo</div><div style="font-size:28px;margin-top:8px">Why, Help me decide, Give me a summary</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Withdraw plan</div><div style="font-size:28px;margin-top:8px">For a plan whose agent has given up</div></div></div></div>`),'.p',(i,s)=>i<4?.3+i*.3:i===4?s.at[1]:i===5?s.at[1]+3.6:i===6?s.at[1]+5:s.at[2]),
- more:()=>list($(`<div class="scene" style="justify-content:center"><h1>More inside</h1><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px"><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Landing order</div><div style="font-size:28px;margin-top:8px">Which work goes first, for all plans at once</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Right of way</div><div style="font-size:28px;margin-top:8px">Who declared first keeps it. One side waits</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Harmless or breaking</div><div style="font-size:28px;margin-top:8px">Both signatures are read and compared</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">The same instant</div><div style="font-size:28px;margin-top:8px">Two agents cannot both hear "clear" for a clash</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Landed work still counts</div><div style="font-size:28px;margin-top:8px">It warns older branches for 7 days</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font-size:36px">Hidden stays hidden</div><div style="font-size:28px;margin-top:8px">Jira permissions apply to every answer</div></div></div></div>`),'.p',(i,s)=>[.2,.6,s.at[1],s.at[2],s.at[3],s.at[3]+2.4][i]),
- scanner:()=>list($(`<div class="scene" style="justify-content:center"><h1>The scanner, on your own machine</h1><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px"><div class="card p" style="padding:26px 26px"><div class="green b" style="font:700 29px/1.3 Cascadia Mono,Consolas,monospace">airspace map</div><div style="font-size:28px;margin-top:8px">What these files export and rely on</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font:700 29px/1.3 Cascadia Mono,Consolas,monospace">airspace diff</div><div style="font-size:28px;margin-top:8px">What this branch really changed</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font:700 29px/1.3 Cascadia Mono,Consolas,monospace">airspace check</div><div style="font-size:28px;margin-top:8px">Who still relies on what changed</div></div><div class="card p" style="padding:26px 26px"><div class="green b" style="font:700 29px/1.3 Cascadia Mono,Consolas,monospace">airspace rehearse</div><div style="font-size:28px;margin-top:8px">Merges the branches in a throwaway copy, and runs your tests</div></div></div><div class="dim" style="font-size:32px;margin-top:30px">TypeScript, JavaScript and Python. Nothing is sent.</div></div>`),'.p',(i,s)=>[2,3.6,5,s.at[1]][i]),
- accepted:()=>shot('Accepted: both can go on','accepted',1537,680,[[0,0,0,1537]],[[0,.6,13,105,1513,60],[1,.6,10,248,330,84]]),
- refused:()=>shot('A broken promise does not land','refused',1540,638,[[0,0,0,1540]],[[0,.8,12,460,1514,98]]),
- finish:(D)=>replay('The promise is checked','Replay, faster than real time',D['with-14'],2,[[2,x=>/^NOT LANDED/.test(x.text)],[3,x=>x.text==='LANDED']]),
+ plan:(D)=>replay('With Airspace','Replay of a real run, waiting time cut',D['with-14'],1,[[1,x=>x.text==='CLEAR'],[2,x=>/^HOLD/.test(x.text)],[3,x=>/^Waits for a person/.test(x.text)]]),
+ hold:()=>shot('The team sees it in Jira','hold',1537,1168,[[0,-16,0,1569]],[[0,1.2,29,279,1479,104],[1,.2,29,387,1479,96]]),
+ refused:()=>shot('A broken promise does not land','refused',1540,638,[[0,-16,0,1572]],[[0,.8,12,460,1514,98]]),
+ finish:(D)=>replay('The promise is checked','Replay, faster than real time',D['with-14'],2,[[1,x=>/^NOT LANDED/.test(x.text)],[2,x=>x.text==='LANDED']]),
  works:(D)=>tests('Same two tasks, merged',D['with-14'],true),
- three:()=>{const el=$(`<div class="scene"><div class="top"><h1>Three agents, one function</h1><span class="tag">Replay of a real run, waiting time cut</span></div><div class="shot" style="background:#0c0c0c">${['three-wait','three-done'].map(n=>`<img src="shots/${n}.png" style="width:100%;padding:14px 18px">`).join('')}</div></div>`);
-  return {el,f(t,d,s){const p=ease((t-s.at[2])/.6);el.querySelectorAll('img')[1].style.opacity=p;el.querySelectorAll('img')[0].style.opacity=1-p}}},
  tools:()=>list($(`<div class="scene" style="justify-content:center"><h1>Five tools, through Atlassian's MCP server</h1><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:22px">${[['file-plan','What I will change, and what I rely on'],['check-plan','Can I go on? What lands first?'],['list-plans','Who is working on what?'],['propose-agreement','The exact new shape'],['finish-plan','Does my code keep the promise?']].map(([a,b])=>`<div class="card p" style="padding:30px 24px"><div class="green b" style="font:700 27px/1.3 'Cascadia Mono',Consolas,monospace;min-height:76px">${a}</div><div style="font-size:28px;margin-top:12px">${b}</div></div>`).join('')}</div><h1 class="p yellow" style="font-size:44px">Accepting is a button in Jira, for people only</h1></div>`),'.p',(i,s)=>i<5?s.at[0]+1+i*.75:s.at[1]),
  results:()=>{const row=(n,k,c)=>`<div class="card p" style="flex:1"><h1>${n}</h1><div class="big ${c}" style="font-size:150px;margin:34px 0">${k[0]} of ${k[1]}</div><div class="bar">${Array.from({length:k[1]},(_,i)=>`<b style="background:${i<k[0]?'#4CC9A6':'#e45b5b'}"></b>`).join('')}</div><div style="margin-top:24px">finished runs passed all tests after the merge</div></div>`;
   return list($(`<div class="scene" style="justify-content:center"><h1>Real agents, the same tasks</h1><div class="cols" style="flex:none">${row('Without Airspace',[0,7],'red')}${row('With Airspace',[7,8],'green')}</div><div class="src">Real Claude Code agents. Small sample, tasks designed to clash. Unfinished runs are not counted here: 1 without, 7 with. Every run is published.</div></div>`),'.p',(i,s)=>s.at[i+1]-.2)},
- pr:()=>{const s=shot('Also on every pull request','pr',611,310,[[0,0,0,611]],[[0,2,15,236,480,30]]);s.el.querySelector('.tag').textContent='Live GitHub run, broken on purpose';s.el.querySelector('.shot').style.background='#0d1117';return s},
- try:()=>{const s=shot('Try it in your browser','demo',920,807,[[0,0,0,920],[1,0,285,920]]);s.el.querySelector('.tag').textContent='ken-kanike.github.io/Airspace/demo.html';s.el.querySelector('.shot').style.background='#f4f7fb';return s},
+ pr:()=>{const s=shot('Also on every pull request','pr',611,310,[[0,0,56,611]],[[0,1.3,15,236,480,30]]);s.el.querySelector('.tag').textContent='Live GitHub run, broken on purpose';s.el.querySelector('.shot').style.background='#0d1117';return s},
+ try:()=>{const s=shot('Try it in your browser','demo',920,807,[[0,-10,0,940]]);s.el.querySelector('.tag').textContent='ken-kanike.github.io/Airspace/demo.html';s.el.querySelector('.shot').style.background='#f4f7fb';return s},
  how:()=>list($(`<div class="scene" style="justify-content:center"><h1>Built to be trusted</h1><div class="cols" style="flex:none">${[['Fixed rules decide','Never AI. The same plans always get the same verdict. Rovo only explains.'],['Code stays with you','The scanner runs on your machine. Only names and signatures are sent.'],['Runs on Atlassian','Forge, Rovo and five MCP tools. No outside server, no API key.']].map(([a,b])=>`<div class="card p" style="flex:1"><h1 style="font-size:44px;color:#5fe0b7">${a}</h1><div style="margin-top:18px">${b}</div></div>`).join('')}</div></div>`),'.p',(i,s)=>s.at[i]),
- end:()=>list($(`<div class="scene center"><div class="p">${logo(200)}</div><h1 class="p" style="font-size:104px">Airspace for Jira</h1><h1 class="p green">Agree before you build</h1><div class="src p">Codegeist 2026 &nbsp;|&nbsp; Apps for Software Teams</div></div>`),'.p',(i)=>i*.25),
+ end:()=>list($(`<div class="scene center"><div class="p">${logo(200)}</div><h1 class="p" style="font-size:104px">Airspace for Jira</h1><h1 class="p green">Agree before you build</h1><div class="src p">ken-kanike.github.io/Airspace &nbsp;|&nbsp; Codegeist 2026 &nbsp;|&nbsp; Apps for Software Teams</div></div>`),'.p',(i)=>i*.25),
 };
-window.setup=(timing,D)=>{for(const s of timing){const m=make[s.id](D);document.getElementById('root').append(m.el);scenes.push({...s,...m})}return Promise.all([...document.images].map(i=>i.decode()))};
-window.seek=(T)=>{const s=scenes.findLast(x=>T>=x.start)??scenes[0],t=T-s.start;
- for(const x of scenes)x.el.style.display=x===s?'flex':'none';
- s.f(t,s.len,s);s.el.style.opacity=Math.min(ease(t/.3),ease((s.len-t)/.25));
- const i=s.at.findLastIndex(a=>t>=a-.05),c=document.getElementById('cap');const on=i>=0&&t<s.at[i]+s.dur[i]+.35;
- c.textContent=on?s.say[i]:'';c.style.visibility=on?'visible':'hidden'};
 </script>
+<script src="scenes.js"></script>

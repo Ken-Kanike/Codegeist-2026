@@ -1,40 +1,44 @@
 # Video and submission
 
-Claude prepares everything on this page. Dhruv posts it. Junaid approves it first.
+Everything on this page is ready. **The video is public: https://youtu.be/gtmeWq_wriE** (Junaid, December 20). Do not upload it again. Dhruv only fills in Devpost.
 
 ## What we hand over
 
 | Item | Where | State |
 |---|---|---|
-| Demo video, with captions | [First overview](../../video/airspace-demo-draft.mp4). `python video/make.py --voice edge` makes the final one | Made last, when Junaid says so |
-| Caption file | [Captions](../../video/airspace-demo-draft.srt) | Made together with the video |
+| Demo video, 4:32, with captions | [On YouTube, public](https://youtu.be/gtmeWq_wriE). The file: [airspace-demo.mp4](../../video/airspace-demo.mp4) | **Done** |
+| Caption file | [airspace-demo.srt](../../video/airspace-demo.srt). The captions are also part of the picture | Ready |
 | Thumbnail 1280 x 720 and screenshots 3:2 | `airspace/media/` | Ready |
 | Logo | `airspace/media/logo.png` | Ready |
-| Devpost text | Below | Ready, video link missing |
+| Devpost text | Below | Ready |
 | Testing instructions | [For judges](07-judge-instructions.md) | Ready |
 
 The [official rules](https://codegeist2026.devpost.com/rules) win over this page.
 
 ## What Dhruv does
 
-1. Upload the video to YouTube as **Public**, not unlisted. Upload the caption file too. Use the thumbnail.
-2. Fill in Devpost with the text below. Add the screenshots, the video link, the install link, the repository link and the app ID.
-3. Add both team members. Open the video and all links in a private browser window.
-4. Submit on Monday, December 21. Changes are allowed until Tuesday, 20:00 UTC.
+1. Fill in Devpost with the text below. Add the screenshots, the video link, the install link, the repository link and the app ID.
+2. Add both team members. Open the video and all links in a private browser window.
+3. Submit on Monday, December 21. Changes are allowed until Tuesday, 20:00 UTC.
 
 ## How the video is made
 
-The words are in `video/script.json`. The pictures come from real material only:
+The video is a presentation in seven parts: problem, solution, demo, Atlassian, features, impact, future. A bar at the top shows the part. It is 4 minutes 32 seconds long. The limit is 5 minutes.
+
+The words are in `video/script.json`, the scenes in `video/page.html` and `video/scenes.js`, the music and effects in `video/sound.py`. The pictures come from real material:
 
 | Part | Source |
 |---|---|
 | Agents side by side, without Airspace | The log of run `without-8` |
 | Agents side by side, with Airspace | The log of run `with-14`, marked as a replay |
 | Git history and test results | `git log` and `npm test` in the merged code of these two runs |
-| Three agents | Screenshots of the replay of run `with-7` in the terminal |
-| Jira | Screenshots of the live site, taken by Junaid during the final test on December 20 |
-| Rovo | Screenshots of the live site: two from run `with-14`, three with sample data on December 20 |
+| Three agents | Screenshot of the replay of run `with-7` in the terminal, uncovered line by line at the recorded times |
+| Jira and Rovo | Screenshots of the live site, taken by Junaid during the final test on December 20. The mouse pointer on Accept is drawn |
 | Pull request check | Screenshot of the real run on GitHub, for a break we made on purpose |
+| Number of pairs that can clash | Arithmetic: 2 agents make 1 pair, 5 make 10, 10 make 45 |
+| Plans for later | Drawings, marked "Planned, not built yet". The list is [what comes next](../FUTURE.md) |
+| Music and effects | Calculated by our own script. Nothing is borrowed, so there is no copyright claim to expect |
+| Voice | Microsoft text to speech. It gets only the spoken text |
 
 `node video/data.mjs <folder of runs>` reads the runs again. `python video/make.py --stills` makes one picture for each sentence, to check it quickly.
 
@@ -50,7 +54,7 @@ Rules: never stage a result, say when it is a replay, show no email address, tok
 | Demo in the browser | https://ken-kanike.github.io/Airspace/demo.html |
 | App ID | `eb2f16bb-7b70-4ad4-8b74-440f247c69a1` |
 | Install link | [Install Airspace](https://developer.atlassian.com/console/install/eb2f16bb-7b70-4ad4-8b74-440f247c69a1?signature=AYABeHgWO6ZZNLn9qCD43eudCMgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBkQzHxVPulGxjbUVUyttnKgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDA7mRZNqriBDOoyGvwIBEIA7henfLazPd0eBHzxAQdm%2B38NCDmrIkYXhzus2HF8YNQybQblgySuPgTKc56kEjRYT0NNF9tpHmsFlWfoAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgF0OTBU52Lk3EKw2O2HhsBAAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMv4jD%2FHdKGTBFyUaSAgEQgDs3tb%2FyaLntzP8Zv74mOcv9zzv7XcmhapG26Hg5PolW1O6SgVmOtWk21MScffAsdKGBm8V8T6UCcQyJ3QAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAXnq95lz1ATV59iGC%2B1A8woAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyzD8r%2FPOFCBRAMOE4CARCAOy8u7632m4%2FPUcdHO%2BEDEmk3cnh9WMQ%2BXXsUO0MzOZhxlKiQ34UHfl9DIjUT1TrklOJw8TqGhXF0WYX9AgAAAAAMAAAQAAAAAAAAAAAAAAAAAN%2FU8DZeKn3p9p5OT6EKgvP%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLUQrchUgsubw8Fl3aeZgxCBmqEeZNG38GmOlV2FjmyxEIKALaBLXS8hKt%2FnM1SNMwmOsWohf0FkuywCMQnIoAArQw%3D&product=jira) |
-| Video | Missing. Comes from YouTube |
+| Video | https://youtu.be/gtmeWq_wriE |
 
 The install link went public on December 20, on the website and in the public README (Junaid). `tools/publish.mjs` lets through this one link only.
 
@@ -122,7 +126,8 @@ In one of these runs the landing check refused the first try, because the code d
 
 ## Final checks before you press Submit
 
-- [ ] Video is public and plays in a private browser window
+- [x] Video is public on YouTube. Checked on December 20
+- [ ] The video plays from the Devpost page in a private browser window
 - [ ] The installation link works on a site that never had the app
 - [ ] The testing instructions work from start to end with the production version
 - [ ] App ID copied from the developer console
