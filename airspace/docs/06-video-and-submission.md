@@ -54,7 +54,7 @@ Rules: never stage a result, say when it is a replay, show no email address, tok
 
 The install link went public on December 20, on the website and in the public README (Junaid). `tools/publish.mjs` lets through this one link only.
 
-**Pictures for the gallery**, in this order: `2-hold-in-jira`, `7-three-agents`, `3-accepted`, `8-refused-in-jira`, `rovo-agent`, `rovo-sample`, `1-without-airspace`, `5-results`, `6-pull-request-check`, `demo-desktop`.
+**Pictures for the gallery**, in this order: `2-hold-in-jira`, `7-three-agents`, `3-accepted`, `8-refused-in-jira`, `rovo-board`, `rovo-decide`, `rovo-refuse`, `1-without-airspace`, `5-results`, `6-pull-request-check`, `demo-desktop`.
 
 ## Claims we may use
 
@@ -106,7 +106,7 @@ Anyone can try the main idea [in the browser](https://ken-kanike.github.io/Airsp
 - Our first rules held every signature change, also harmless ones such as a new optional parameter. Now Airspace reads both signatures and holds only what breaks old calls. When it cannot read one, it counts as breaking.
 - Real agents found a gap our tests had missed. In 2 of our first 3 runs with Airspace, one agent landed code for the old shape while the new shape was still waiting for a person. Now work cannot land until that is decided. Later, in run `with-9`, both agents landed and the merged tests failed, because the second one never heard about code that had landed a moment earlier. That run is in our results, and the rule that catches it is in the app. In run `with-13` the same thing happened again, and the rule caught it.
 - Three runs got stuck after a person had accepted. The agents had built exactly the agreed shape, but our check called it broken, because of one semicolon. The agents told us so in their reports. No test of ours had looked at that.
-- We asked our Rovo agent "What is in progress in our repository?" It made up repository names and answered "nothing". Now Airspace tells it which repositories have work, and corrects a wrong name.
+- We asked our Rovo agent "What is in progress in our repository?" It made up repository names and answered "nothing". Now it gets all work in progress in one answer, with the reasons. Asked again in Rovo chat, it named the real repositories and work items.
 - Two agents can file at the same instant. Each write is accepted only if nobody else wrote first. Otherwise Airspace judges again.
 
 **Accomplishments.** We tested with real Claude Code sessions, each in its own copy of the code. Without Airspace, 0 of 7 finished runs passed all tests after the merge. With Airspace, 7 of 8 did. The sample is small and the tasks were designed to clash, so this is not a general rate. Seven more runs with Airspace did not finish, three of them because of our own mistake, which we fixed. Every run is in the repository, also the bad ones.

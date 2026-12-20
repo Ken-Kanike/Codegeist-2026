@@ -37,7 +37,8 @@ Dates show when the team recorded each check. All dates are in December 2026. A 
 | 18 | Install the released scanner and open the website links | All four scanner commands worked and the links opened. | [Release checks](05-testing.md#release-checks) |
 | 20 | Land code that breaks an accepted agreement, then the right code | The first try was refused, with both shapes on the page. Then both plans landed. | [Refused in Jira](../media/8-refused-in-jira.png) · [Record](05-testing.md#checked-on-a-live-site) |
 | 20 | Reject an agreement | The plan stayed on hold. | [Record](05-testing.md#checked-on-a-live-site) |
-| 20 | Ask the Rovo agent "What is in progress in our repository?" | It made up repository names. Fixed the same day, and the new instructions and tools answered 18 questions on the live site. Rovo chat itself is still to be repeated. | [Agent check](05-testing.md#the-rovo-agent) |
+| 20 | Ask the Rovo agent "What is in progress in our repository?" | It made up repository names. Fixed the same day. Asked again in Rovo chat, it named both real repositories and all five work items. | [Answer](../media/rovo-board.png) · [Agent check](05-testing.md#the-rovo-agent) |
+| 20 | Ask the Rovo agent to accept an agreement | It refused, and named the page where a person decides. | [Answer](../media/rovo-refuse.png) · [Agent check](05-testing.md#the-rovo-agent) |
 | 20 | Plant 24 mistakes in the code, one at a time | The tests caught 18 at first. After six missing security tests were written, they caught all of them, and one more. | [Security check](05-testing.md#security) |
 | 20 | Report stored account ids to Atlassian | Atlassian accepted the report. | [Record](05-testing.md#checked-on-a-live-site) |
 
@@ -58,4 +59,4 @@ From the `airspace` app directory, run `npm run proof`. The [proof script](../de
 
 ## Still open
 
-The [live checklist](05-testing.md#checked-on-a-live-site) leaves hidden work items across two accounts and a fresh production installation unverified. Reading plans from Codex also leaves the full Claude Code and Codex run open.
+The [live checklist](05-testing.md#checked-on-a-live-site) leaves hidden work items across two accounts and a fresh production installation unverified. Codex connected and read plans. A full run with Claude Code and Codex together was not done.

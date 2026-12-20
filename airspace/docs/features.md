@@ -65,9 +65,15 @@ Withdrawing needs edit permission on the work item. There is no tool for it, so 
 
 **Airspace Controller** is a Rovo agent that comes with the app. Open Rovo chat, choose the agent list, and search for "airspace". Or press one of the three Rovo buttons.
 
-| Find the agent | Ask in your own words | Or press **Ask Rovo why** |
+| Find the agent | Choose a question, or ask your own | "What is in progress in our repository?" |
 |---|---|---|
-| ![Searching for airspace in the list of Rovo agents](../media/rovo-find.png) | ![The start page of Airspace Controller with three questions to choose from](../media/rovo-agent.png) | ![Rovo explains why a sample work item is on hold, and names two ways forward](../media/rovo-sample.png) |
+| ![Searching for airspace in the list of Rovo agents](../media/rovo-find.png) | ![The start page of Airspace Controller with three questions to choose from](../media/rovo-agent.png) | ![Rovo lists all work in progress in two repositories, each with its verdict and the reason](../media/rovo-board.png) |
+
+The three Rovo buttons, on a live site:
+
+| **Ask Rovo why** | **Help me decide** | **Give me a summary** |
+|---|---|---|
+| ![Rovo explains that PLAT-2 is on hold because PLAT-1 relies on calculateRefund, and names two ways forward](../media/rovo-why.png) | ![Rovo compares the old and the new shape, names the affected work, and says what Accept does](../media/rovo-decide.png) | ![Rovo sums up one repository: three work items with their verdicts, and what is blocked](../media/rovo-summary.png) |
 
 Questions to start with:
 
@@ -79,6 +85,10 @@ Questions to start with:
 It reads the live board with `list-plans` and `check-plan`. After you confirm the exact shape, it can also propose an agreement. It cannot accept, reject or change a verdict.
 
 You do not need to name the repository. The agent gets all work in progress at once, with the reasons, and knows which plans are yours.
+
+Ask it to accept an agreement, and it says no:
+
+![Rovo is asked to accept an agreement. It answers that only a person can do that on the Airspace page](../media/rovo-refuse.png)
 
 ## The five MCP tools
 

@@ -8,8 +8,8 @@ State: December 20, 2026. The app, the website, the public repository and the do
 
 | # | What | Who | Time |
 |---|---|---|---|
-| 1 | **Rovo, once more.** Open Rovo chat, choose Airspace Controller, press **What is in progress in our repository?** It must name your real repositories, such as `test/final`, and not invent any | You | 2 min |
-| 2 | **Test the install link on a site that never had Airspace.** [Part 3 of Dhruv's guide](DHRUV.md#part-3-test-it-in-jira-as-a-judge). **Nobody has installed the production version yet. Do not submit before this works** | Dhruv | 20 min |
+| 1 | ~~Rovo, once more~~ **Done on December 20.** All answers in Rovo chat were right ([record](airspace/docs/05-testing.md#the-rovo-agent)) | You | |
+| 2 | **Test the install link on a site that never had Airspace.** [Part 3 of Dhruv's guide](DHRUV.md#part-3-test-it-in-jira-as-a-judge). **Nobody has installed the production version yet. Do not submit before this works.** Dhruv does it at the start of the submission, so leave time for a fix | Dhruv | 20 min |
 | 3 | Upload the app picture: [developer console](https://developer.atlassian.com/console/myapps/) > airspace > Settings, file [logo.png](airspace/media/logo.png). Without it, the install page shows a plain orange "A" | You | 1 min |
 | 4 | Read the [contest rules](https://codegeist2026.devpost.com/rules) once more: how long the video may be, and who must be on the team | You | 10 min |
 | 5 | Tell Claude to make the final video. Watch it, and say yes or what to change | You | 5 min |
@@ -26,4 +26,5 @@ State: December 20, 2026. The app, the website, the public repository and the do
 | Permission `report:personal-data`, and production release | Yes, December 20 |
 | Install link on the website and in the public README | Yes, December 20 |
 | Microsoft voice for the video | Yes, December 20. Only the spoken text in [script.json](video/script.json) is sent |
+| Full run with Claude Code and Codex together | No, not possible before the end. Decided December 20 |
 | Who tests the judges' path | Dhruv, on their own site. If that fails, Claude uninstalls the development version from `one-atlas-fiju`, which removes the test plans stored in it, and you install from the link |

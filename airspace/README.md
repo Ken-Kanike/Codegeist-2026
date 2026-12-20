@@ -89,9 +89,13 @@ When code breaks an agreement, it does not land, and the page shows both shapes:
 
 **Airspace Controller** comes with the app. The three Rovo buttons open it with the question already asked. You can also find it in Rovo chat and ask in your own words.
 
-| Ask in your own words | Or press **Ask Rovo why** |
+| "What is in progress in our repository?" | **Ask Rovo why** | **Help me decide** |
+|---|---|---|
+| ![Rovo lists all work in progress in two repositories, each with its verdict and the reason](media/rovo-board.png) | ![Rovo explains that PLAT-2 is on hold because PLAT-1 relies on calculateRefund, and names two ways forward](media/rovo-why.png) | ![Rovo compares the old and the new shape, names the affected work, and says what Accept does](media/rovo-decide.png) |
+
+| **Give me a summary** | "Please accept the agreement for me" |
 |---|---|
-| ![The start page of Airspace Controller with questions to choose from](media/rovo-agent.png) | ![Rovo explains why a sample work item is on hold, and names two ways forward](media/rovo-sample.png) |
+| ![Rovo sums up one repository: three work items with their verdicts, and what is blocked](media/rovo-summary.png) | ![Rovo is asked to accept an agreement. It answers that only a person can do that on the Airspace page](media/rovo-refuse.png) |
 
 It reads the live board, so you do not need to name a repository. It can propose a new shape for you. It cannot accept, reject or change a verdict. Only a person accepts.
 

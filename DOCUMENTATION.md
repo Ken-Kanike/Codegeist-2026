@@ -235,7 +235,7 @@ Public privacy page: https://ken-kanike.github.io/Airspace/privacy.html
 | The production version on a Jira site | The install link refuses a site that already has the development version |
 | Two different people get two different owners | Needs a second person. Automatic tests cover it |
 | A hidden work item stays hidden on a live site | Same |
-| A full run with two AI vendors | Not done |
+| A full run with two AI vendors | Dropped on December 20. Codex connected and read plans |
 
 ## 11. The trial with real agents
 

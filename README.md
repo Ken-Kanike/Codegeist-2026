@@ -74,14 +74,14 @@ Real Claude Code sessions got tasks that clash, each in its own copy of the code
 
 The sample is small and the tasks were designed to clash, so this is not a general rate. Another 7 runs with Airspace and 1 without did not finish. [Every run](airspace/docs/trial-results.md) is listed, with the reasons.
 
-## Status on December 18, 2026
+## Status on December 20, 2026
 
 | | State |
 |---|---|
-| Automatic tests | 163 pass, and `npm run proof` holds |
-| Production | 2.0.0 released and shared by link. **Not yet installed or tested on a site** |
-| Development | 2.11.0, with a weekly report of account IDs that Atlassian still refuses |
-| Public repository | Version 1.0.0. A fresh clone installs and passes its tests |
+| Automatic tests | 175 pass, and `npm run proof` holds |
+| Production | 3.1.0 released and shared by link. **Not yet installed or tested on a site** |
+| Development | 3.5.0, with the repaired Rovo agent and the last security fixes. Checked on the live site, also in Rovo chat. Goes to production when Junaid says yes |
+| Public repository | Version 1.1.0. A fresh clone installs and passes its tests |
 | Scanner download | Installed from the public link, and all four commands work |
 | Website | Online |
 | Video | [First overview](video/airspace-demo-draft.mp4) from December 18. The final video is made last, when Junaid says so |

@@ -40,7 +40,7 @@ Junaid decided on December 20: production release yes, but only after everything
 |---|---|---|
 | B1 | [x] Test everything, look for bugs, loopholes and security problems, and fix them. Done on December 20 | Claude |
 | B2 | [x] Final testing on the development site. Take new pictures of the changed agreement card | Junaid |
-| B3 | [x] Rovo made up repository names when nobody named one. Airspace now tells it the real ones. Found by Junaid | Claude |
+| B3 | [x] Rovo made up repository names when nobody named one. Airspace now tells it the real ones. Found by Junaid. The repeated check in Rovo chat on December 20 was right | Claude |
 
 ### C. After B, up to the submission
 
@@ -56,7 +56,7 @@ Junaid decided on December 20: production release yes, but only after everything
 | C8 | Upload the video and fill in Devpost | Dhruv and Junaid |
 | C9 | Open every link in a private window, then submit. Closes Tuesday, December 22, 20:00 UTC | Both |
 
-**Good to have, only if C is finished:** the two-person check with a hidden work item, Codex against Claude Code, Cursor, Firefox, a real phone.
+**Good to have, only if C is finished:** the two-person check with a hidden work item, Cursor, Firefox, a real phone. Codex together with Claude Code was dropped by Junaid on December 20.
 
 ### D. After the submission
 
