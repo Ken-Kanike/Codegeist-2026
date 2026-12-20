@@ -1,6 +1,6 @@
 # Three problem statements
 
-> **Decided on December 17: option 1, with a sharper focus on broken contracts.** The claim below that nobody else had built it was wrong. Read [rivals and angle](06-rivals-and-angle.md) and the [product spec](../airspace/docs/01-product-spec.md) for what we are building. This page is kept as a record.
+> **Decided on December 17: option 1, with a sharper focus on broken contracts.** The claim below that nobody else had built it was wrong. Read the [product spec](../airspace/docs/01-product-spec.md) for what we are building. This page is kept as a record.
 
 Working names are placeholders and have not been checked for trademarks. Scores and business numbers marked "estimate" are judgment, not data.
 

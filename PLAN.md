@@ -46,8 +46,8 @@ Junaid decided on December 20: production release yes, but only after everything
 
 | # | What | Who |
 |---|---|---|
-| C1 | [x] Release to production | Claude |
-| C2 | Install from the judges' link on a site without Airspace, and follow path 1. **Nobody has done this yet. We do not submit before it works** | Dhruv |
+| C1 | [x] Release to production: version 1.1.4 on December 20 | Claude |
+| C2 | Install from the judges' link on a site without Airspace, and follow [Dhruv's guide](DHRUV.md#2-test-the-live-install-link). **Nobody has done this yet. We do not submit before it works** | Dhruv |
 | C3 | [x] Website: **ask Junaid first, he has changes.** Then add the official install link under "Get Airspace" | Claude |
 | C4 | [x] Public README and judge instructions: the same link, the demo, the new pictures | Claude |
 | C5 | [x] Copy code and documents into the `Airspace` folder next to this one, with `tools/publish.mjs`. Read the list of changes, commit, push, tag the new version | Claude |
@@ -107,7 +107,7 @@ Public claims must come from the list in [video and submission](airspace/docs/06
 
 ## 3. Why us, when others work on this too
 
-Most tools compare **files**. Our case has no shared file. The closest rival lists it as future work ([rivals](research/06-rivals-and-angle.md)).
+Most tools compare **files**. Our case has no shared file. We found one similar project that compares files before the work starts, and lists this case as future work.
 
 | | File overlap tools | Pull request checks | Airspace |
 |---|---|---|---|
@@ -246,7 +246,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Production release (2.0.0) on December 18. Not installed or tested on a site yet
 - [x] Sharing is on, install link ready. Private until 12 to 24 hours before we submit, then it goes on the website
 - [x] Weekly report and cleanup of account ids, built and tested offline
-- [x] Weekly report seen working on a live site (December 20, development 3.0.0)
+- [x] Weekly report seen working on a live site (December 20)
 - [x] Install link on the website and in the README (December 20)
 - [x] Dhruv's own site runs the app
 - [x] Dhruv's Codex connected to Airspace

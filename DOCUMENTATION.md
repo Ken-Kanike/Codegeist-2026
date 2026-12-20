@@ -1,7 +1,9 @@
 # Airspace: complete documentation
 
-Everything we have built and learned, in one place. State: December 18, 2026.
+Everything we have built and learned, in one place. Version 1.1.4, December 20, 2026.
 Owners: **Junaid Shaikh** ([@Ken-Kanike](https://github.com/Ken-Kanike)) and **Dhruv Save** ([@DHRUV-SAVE21](https://github.com/DHRUV-SAVE21)).
+
+**[Install in Jira](https://developer.atlassian.com/console/install/eb2f16bb-7b70-4ad4-8b74-440f247c69a1?signature=AYABeHuSnjNWHaJsV%2BeTH2YfqKIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJxF7Gikt1DCl0Pa9dNch9wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMfMu6x6CYEDtkKEUgIBEIA7xneBgD61AEhUz3NfwudXgIQmL9TwtfpCroM%2Fa7TgZXn5Jcy0WUUov%2FF7dOULrV68Ftz%2FySYWvc2atsEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGrH91%2Fu%2FaoU22M8wDwNME9AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFatGPvksHCOMbFJyAgEQgDslGGBdlIC3EifmtzyB%2Fb7iutUIvZvmfT8P7k0GZpE%2F2hi%2F6Ta5VHnYOeUVSpfziyAKEH7QqA7yny6dywAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASrtXzLVDF7FSMnYT0Ix2ecAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy3NwHHarc47YUFaA8CARCAO6V7KqY9g25hFfHW%2B0JjfbMtT3MG4ukW8ks%2FrY7R%2BULFzEUYYPkwtpePzy0qN%2FUbxRDWP0KSayOMG0%2BcAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIiAhyNf6hv6atLDlOGOw1n%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJOQmfIWPF6GZc0QhdKMnVJVhPZ%2Fp4R4ucxgRT3KOmSbs6gMxhHwpWw7umDygrkC8AJckM9ubY6vJg9glYtlOIc%2FB4%3D&product=jira)** · [Try it in your browser](https://ken-kanike.github.io/Airspace/demo.html) · [Website](https://ken-kanike.github.io/Airspace/)
 
 This page explains the whole project and links to the details. The open work is in [PLAN.md](PLAN.md#what-is-left). If two pages disagree about the goal or the status, PLAN.md wins.
 
@@ -51,6 +53,10 @@ For public texts, use only the claims listed in [video and submission](airspace/
 
 PAY-12 and PAY-14 are demo names. The sample data in Jira uses `SAMPLE-12` and `SAMPLE-14`.
 
+This is how it looks with three real Claude Code agents in the terminal, a replay of run `with-7`:
+
+![Three agents side by side. Two are put on hold, wait, adapt and land](airspace/media/7-three-agents.png)
+
 ## 3. The words we use
 
 | Word | Meaning |
@@ -77,6 +83,8 @@ Contracts are written like this:
 
 In a Jira space, open **Airspace** in the row of tabs, or under **More**.
 
+![The Airspace page: one plan is on hold, and the page says why](airspace/media/2-hold-in-jira.png)
+
 | Part | What it shows |
 |---|---|
 | Repository list | Every repository with live plans, latest activity first |
@@ -98,6 +106,16 @@ Shows the verdict, the next step and up to three findings. **Withdraw plan** rem
 ### The Rovo agent
 
 **Airspace Controller** answers questions about the board, through the same tools. It explains, and it can propose a shape. It cannot accept, reject or change a verdict. If nobody names a repository, it gets all work in progress at once, with the reasons.
+
+| "What is in progress in our repository?" | **Ask Rovo why** | **Help me decide** |
+|---|---|---|
+| ![Rovo lists all work in progress in two repositories](airspace/media/rovo-board.png) | ![Rovo explains why PLAT-2 is on hold](airspace/media/rovo-why.png) | ![Rovo compares the old and the new shape](airspace/media/rovo-decide.png) |
+
+| **Give me a summary** | "Please accept the agreement for me" |
+|---|---|
+| ![Rovo sums up one repository](airspace/media/rovo-summary.png) | ![Rovo answers that only a person can accept](airspace/media/rovo-refuse.png) |
+
+We asked these questions in Rovo chat on the live site on December 20. All answers were right ([record](airspace/docs/05-testing.md#the-rovo-agent)).
 
 Every button and every feature: [everything in Airspace](airspace/docs/features.md).
 
@@ -161,6 +179,10 @@ npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/a
 | `airspace rehearse --base main --branches a,b --test "npm test"` | Really merges the branches in a throwaway copy, and reports what breaks only in the combination |
 
 `check` also runs as a GitHub Action on every pull request. See the [scanner's own guide](airspace/cli/README.md).
+
+![The pull request check names the files that a rename would break](airspace/media/6-pull-request-check.png)
+
+**Plan reminder.** An optional hook for Claude Code warns before an edit when no plan was filed. It never blocks ([features](airspace/docs/features.md)).
 
 ## 8. How it is built
 
@@ -254,31 +276,34 @@ The raw logs are in `Desktop/Codegeist Main/airspace-crew-runs`, outside this re
 
 **Website:** https://ken-kanike.github.io/Airspace/. The source is `airspace/site/`, plain HTML and CSS. It loads nothing from other companies and sets no cookies. Each push to the public repository updates it. `demo.html` is the demo in the browser. It runs the real rules, built by `node site/build-demo.mjs`.
 
-**Video:** with captions, made by `python video/make.py`. The words are in `video/script.json`. The pictures come from recorded runs and real screenshots. The voice comes from Microsoft (`--voice edge`), which gets only the spoken text. The script writes into `video/out/`, which git ignores. So far there is only a first overview from December 18: [video](video/airspace-demo-draft.mp4) and [captions](video/airspace-demo-draft.srt). The final video is made last, when Junaid says so.
+**Video:** with captions, made by `python video/make.py`. The words are in `video/script.json`. The pictures come from recorded runs and real screenshots. The voice comes from Microsoft (`--voice edge`), which gets only the spoken text. The script writes into `video/out/`, which git ignores. So far there is only a first overview from December 18: [video](video/airspace-demo-draft.mp4) and [captions](video/airspace-demo-draft.srt). The final video is made last.
 
 Devpost text, pictures, links and the install link for judges: [video and submission](airspace/docs/06-video-and-submission.md).
 
 ## 13. Repositories, versions and releases
 
-| Folder in `Desktop/Codegeist Main` | GitHub | Who sees it |
-|---|---|---|
-| `Codegeist 2026` | [Codegeist-2026](https://github.com/Ken-Kanike/Codegeist-2026) | Only us. All work happens here |
-| `Airspace` | [Airspace](https://github.com/Ken-Kanike/Airspace) | Everyone. A copy of `airspace/` |
-| `airspace-crew-runs` | None | Only on Junaid's computer |
+| Repository | Use |
+|---|---|
+| [Codegeist-2026](https://github.com/Ken-Kanike/Codegeist-2026) | Development. All work happens here |
+| [Airspace](https://github.com/Ken-Kanike/Airspace) | For users and judges. A copy of `airspace/`, with the website and the releases |
 
-**Update the public repository:** commit here, run `node tools/publish.mjs`, read the list of changes, then commit and push in `Airspace`. The script leaves out three work notes. It stops if it finds something private, such as a key, a personal email address, a site name or another install link.
+The raw logs of the agent runs stay on Junaid's computer.
 
-**Release the scanner:** raise the version, then push a tag such as `v1.0.1` in the public repository. GitHub tests it, packs it and publishes it.
+**Update the public repository:** commit here, run `node tools/publish.mjs`, read the list of changes, then commit and push in `Airspace`. The script leaves out two work notes. It stops if it finds something private, such as a key, a personal email address, a site name or another install link.
+
+**Release the scanner:** raise the version, then push a tag such as `v1.1.4` in the public repository. GitHub tests it, packs it and publishes it.
 
 **Release the app:** `forge deploy` updates development. `forge deploy -e production` updates production, and only with Junaid's yes.
 
-| Forge environment | Version | Used by |
-|---|---|---|
-| production | 3.1.0 | Anyone with the install link. Not installed anywhere yet |
-| development | 3.5.0 | Junaid's site |
-| dhruv | Own copy | Dhruv's site |
+| What | Version |
+|---|---|
+| App in production, from the install link | **1.1.4**. Not installed on a fresh site yet |
+| Scanner and GitHub release | **1.1.4** |
+| App in development, on our test site | Same code as 1.1.4 |
 
-**The install link is public since December 20**, on the website and in the public README.
+**Forge counts on its own.** Atlassian gives each deployment an internal number, and starts a new main number whenever the permissions change. We cannot choose it. The developer console and the Jira admin pages may show that number, 3.x. Our version is 1.1.4.
+
+**The [install link](https://developer.atlassian.com/console/install/eb2f16bb-7b70-4ad4-8b74-440f247c69a1?signature=AYABeHuSnjNWHaJsV%2BeTH2YfqKIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJxF7Gikt1DCl0Pa9dNch9wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMfMu6x6CYEDtkKEUgIBEIA7xneBgD61AEhUz3NfwudXgIQmL9TwtfpCroM%2Fa7TgZXn5Jcy0WUUov%2FF7dOULrV68Ftz%2FySYWvc2atsEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGrH91%2Fu%2FaoU22M8wDwNME9AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFatGPvksHCOMbFJyAgEQgDslGGBdlIC3EifmtzyB%2Fb7iutUIvZvmfT8P7k0GZpE%2F2hi%2F6Ta5VHnYOeUVSpfziyAKEH7QqA7yny6dywAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASrtXzLVDF7FSMnYT0Ix2ecAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy3NwHHarc47YUFaA8CARCAO6V7KqY9g25hFfHW%2B0JjfbMtT3MG4ukW8ks%2FrY7R%2BULFzEUYYPkwtpePzy0qN%2FUbxRDWP0KSayOMG0%2BcAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIiAhyNf6hv6atLDlOGOw1n%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJOQmfIWPF6GZc0QhdKMnVJVhPZ%2Fp4R4ucxgRT3KOmSbs6gMxhHwpWw7umDygrkC8AJckM9ubY6vJg9glYtlOIc%2FB4%3D&product=jira) is public since December 20**, on the website and in both READMEs.
 
 **Marketplace:** not before the contest is over. Submitting the app there switches the install link off. Listing also needs a billing account and a partner agreement.
 
@@ -308,7 +333,7 @@ Run these in the repository root:
 
 **December 17**
 
-- Chose the problem and the name, and checked rivals and evidence.
+- Chose the problem and the name, and checked evidence and similar projects.
 - Built the rules, storage, scanner, MCP tools, Rovo agent, first screens and the git proof.
 - Registered and installed the app. First live checks passed.
 - First runs with real agents. Without Airspace, 5 of 5 broke.
@@ -323,10 +348,13 @@ Run these in the repository root:
 
 **December 20**
 
-- Reviewed and merged Dhruv's work: browser demo, hold picture, proof page, guide for more MCP clients, plan reminder and competitor notes.
+- Reviewed and merged Dhruv's work: browser demo, hold picture, proof page, guide for more MCP clients, and plan reminder.
 - The browser demo now also shows a refused landing and the repair.
 - The history in Jira shows the agreed and the real shape when a landing is refused.
 - Fixed the runner, which refused a folder on another Windows drive. Dhruv found it.
+- Read all code for security problems, fixed what we found, and planted mistakes to see whether the tests notice.
+- Rovo made up repository names. Its instructions and data were rewritten, and its answers were checked in Rovo chat.
+- Released version 1.1.4, with our logo on the Jira tab.
 
 Every decision with its date: [PLAN.md](PLAN.md#10-decisions).
 

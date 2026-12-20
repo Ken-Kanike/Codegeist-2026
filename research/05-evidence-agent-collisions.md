@@ -98,7 +98,7 @@ These are first-person accounts, not measured studies.
 | Separate working copies for each agent (worktrees) | Agents stop overwriting each other, but the conflict still appears at merge |
 | Git merge conflicts | Found only after both agents have finished and been paid for |
 | Jira links and owners | Depend on a person spotting the overlap first |
-| File overlap tools, such as [Chantiers en collision](06-rivals-and-angle.md) | A break between two different files |
+| File overlap tools, such as [Chantiers en collision](https://github.com/Tradoooo/chantiers-en-collision) | A break between two different files |
 | **Airspace** | Compares what each plan changes and relies on, **before** work starts |
 
 Jira suits this because work is assigned there before any code exists, and it can hold work from people and from any vendor's agent.

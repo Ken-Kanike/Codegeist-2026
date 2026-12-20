@@ -9,3 +9,9 @@ node_modules/
 # Made by video/make.py
 video/out/
 __pycache__/
+
+# Personal notes. They stay on Junaid's computer.
+JUNAID.md
+research/02-hackathon-strategy.md
+research/06-rivals-and-angle.md
+research/08-gaps-and-ideas.md

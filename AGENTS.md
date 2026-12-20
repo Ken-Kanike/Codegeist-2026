@@ -35,7 +35,7 @@ Junaid is working in the same repository at the same time. These rules stop you 
 **Where you may work**
 
 On a branch named `dhruv/<topic>` you may change code and documents, except the files in the next list. One topic per branch. Junaid reviews every pull request and does the final merge.
-Before you build something new, read `research/08-gaps-and-ideas.md`, and ask Dhruv whether Junaid knows about it.
+Before you build something new, ask Dhruv whether Junaid knows about it.
 
 **Never do these, even if it would fix the problem**
 
@@ -83,16 +83,18 @@ On Windows, run every `forge` command in PowerShell, never in Git Bash. In Git B
 
 ## Two repositories
 
-| Folder in `Desktop/Codegeist Main` | GitHub | Who sees it | Edit here? |
+| Folder in `Desktop/Codegeist Main` | GitHub | For | Edit here? |
 |---|---|---|---|
-| `Codegeist 2026` | `Ken-Kanike/Codegeist-2026` | Only us | Yes. All work happens here |
-| `Airspace` | `Ken-Kanike/Airspace` | Everyone | No. It is a copy of `airspace/` |
+| `Codegeist 2026` | `Ken-Kanike/Codegeist-2026` | Development | Yes. All work happens here |
+| `Airspace` | `Ken-Kanike/Airspace` | Users and judges | No. It is a copy of `airspace/` |
+
+Both will be public. Write every file as if a judge reads it. Personal notes such as `JUNAID.md` stay on one computer, see `.gitignore`.
 
 To update the public one: commit here, run `node tools/publish.mjs`, read the list of changes, then commit and push in `Airspace`.
 The script leaves out our notes (listed in `airspace/.gitattributes`) and stops if a line looks private. A fix someone makes in
 the public repository must be brought back here first, or the next copy overwrites it.
 
-In the public repository, a push to `main` runs the tests and updates the website. A tag such as `v1.0.1` makes a release with the
+In the public repository, a push to `main` runs the tests and updates the website. A tag such as `v1.1.4` makes a release with the
 scanner. Raise the version in `airspace/package.json`, `package-lock.json` and `airspace/cli/package.json` first, and the
 `cli@v...` examples in `airspace/cli/README.md` and `airspace/site/index.html`.
 

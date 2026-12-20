@@ -1,94 +1,119 @@
-<p align="center"><img src="airspace/media/logo.png" alt="Airspace logo" width="120"></p>
+<p align="center"><a href="https://ken-kanike.github.io/Airspace/"><img src="airspace/media/logo.png" alt="Airspace logo: two paths that meet and run side by side" width="128"></a></p>
 
 <h1 align="center">Airspace for Jira</h1>
 
 <p align="center"><b>Agree before you build.</b><br>Airspace stops AI agents that work at the same time from breaking each other's work.</p>
 
 <p align="center">
+<a href="https://developer.atlassian.com/console/install/eb2f16bb-7b70-4ad4-8b74-440f247c69a1?signature=AYABeHuSnjNWHaJsV%2BeTH2YfqKIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJxF7Gikt1DCl0Pa9dNch9wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMfMu6x6CYEDtkKEUgIBEIA7xneBgD61AEhUz3NfwudXgIQmL9TwtfpCroM%2Fa7TgZXn5Jcy0WUUov%2FF7dOULrV68Ftz%2FySYWvc2atsEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGrH91%2Fu%2FaoU22M8wDwNME9AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFatGPvksHCOMbFJyAgEQgDslGGBdlIC3EifmtzyB%2Fb7iutUIvZvmfT8P7k0GZpE%2F2hi%2F6Ta5VHnYOeUVSpfziyAKEH7QqA7yny6dywAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASrtXzLVDF7FSMnYT0Ix2ecAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy3NwHHarc47YUFaA8CARCAO6V7KqY9g25hFfHW%2B0JjfbMtT3MG4ukW8ks%2FrY7R%2BULFzEUYYPkwtpePzy0qN%2FUbxRDWP0KSayOMG0%2BcAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIiAhyNf6hv6atLDlOGOw1n%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJOQmfIWPF6GZc0QhdKMnVJVhPZ%2Fp4R4ucxgRT3KOmSbs6gMxhHwpWw7umDygrkC8AJckM9ubY6vJg9glYtlOIc%2FB4%3D&product=jira"><b>Install in Jira</b></a> ·
+<a href="https://ken-kanike.github.io/Airspace/demo.html">Try it in your browser</a> ·
 <a href="https://ken-kanike.github.io/Airspace/">Website</a> ·
-<a href="https://github.com/Ken-Kanike/Airspace">Public repository</a> ·
 <a href="https://github.com/Ken-Kanike/Airspace/releases/latest">Scanner download</a> ·
-<a href="DOCUMENTATION.md">Complete documentation</a> ·
-<a href="PLAN.md#what-is-left">What is left</a>
+<a href="DOCUMENTATION.md">Complete documentation</a>
 </p>
 
-> This is the **private** repository of the project. It holds the app, its tests, our research, the video and our plans.
-> The public repository is a copy of the folder `airspace/`.
+![Airspace in Jira: one plan is on hold, and the page says why](airspace/media/2-hold-in-jira.png)
 
-## Owners
+An open source Atlassian Forge app for Jira, version 1.1.4. It works with Claude Code, Codex, Rovo and other tools that speak MCP, and with people too. Built for Codegeist 2026, Apps for Software Teams.
 
-| | GitHub | Built |
-|---|---|---|
-| **Junaid Shaikh** | [@Ken-Kanike](https://github.com/Ken-Kanike) | Rules engine, MCP tools, Rovo agent, scanner, agent runner, tests, website, video, releases |
-| **Dhruv Save** | [@DHRUV-SAVE21](https://github.com/DHRUV-SAVE21) | Jira page and work item panel, "Connect your agent" tab, connection from Codex |
-
-Entered in Atlassian **Codegeist 2026**, Apps for Software Teams, aiming at the bonus "Best app with Atlassian MCP". Submissions close on Tuesday, December 22, 2026, 20:00 UTC. We submit on Monday, December 21.
+> This is the **development repository**: the app, its tests, the evidence, the video and our plans. If you only want to use Airspace, the [Airspace repository](https://github.com/Ken-Kanike/Airspace) is easier to read. It is a copy of the folder [airspace/](airspace).
 
 ## The problem
 
 Teams run several AI agents at once, and each agent sees only its own task.
 
-1. Agent A changes the function `calculateRefund`.
-2. Agent B writes a report that calls the old version, in a different file.
+1. One agent changes the function `calculateRefund`.
+2. Another agent writes a report that calls the old version, in a **different file**.
 3. Both pass their own tests. Git merges them without a conflict.
 4. The combined code is broken, and nothing warned anyone.
 
-## What Airspace does
+![After a clean merge, the tests on the merged code fail](airspace/media/1-without-airspace.png)
 
-![Airspace in Jira: one plan is on hold, with the reason](airspace/media/2-hold-in-jira.png)
+## How it works
 
-| Step | What happens |
+| | Step | What happens |
+|---|---|---|
+| 1 | **Plan** | Before coding, an agent says what it will change and what it relies on |
+| 2 | **Verdict** | Fixed rules compare it with all other work: **clear**, **caution** or **hold** |
+| 3 | **Agree** | On a hold, an agent proposes the exact new shape. A person accepts it in Jira |
+| 4 | **Order** | Airspace works out which work has to land first |
+| 5 | **Check** | Before landing, a scanner compares the real code with the agreement. Broken promises do not land |
+
+| After a person accepts, both plans are clear | Code that breaks the agreement does not land |
 |---|---|
-| **Plan** | Before coding, an agent says what it will change and what it relies on |
-| **Verdict** | Fixed rules compare it with all other work: **clear**, **caution** or **hold** |
-| **Agree** | On a hold, an agent proposes the exact new shape. A person accepts it in Jira |
-| **Build** | Both agents keep working, against the same agreed shape |
-| **Check** | Before landing, a scanner compares the real code with the promise |
+| ![Both plans are clear, and the landing order has turned around](airspace/media/3-accepted.png) | ![The agreed shape next to the shape found in the code](airspace/media/8-refused-in-jira.png) |
 
 Rules decide and AI only explains. Source code stays on the developer's machine. The app runs on Atlassian, with no outside server and no AI key.
 
-## What we have built
+## Three Claude agents on one function
+
+Three Claude Code agents start at the same moment, each with its own work item and its own copy of the code. Two are put on hold, wait, adapt and land. All tests pass after the merge. This is a replay of run `with-7`, with the waiting time cut.
+
+![Three agents side by side in the terminal. The last line says that all work is merged and the tests pass](airspace/media/7-three-agents.png)
+
+## The Rovo agent
+
+**Airspace Controller** comes with the app. Three buttons open it with the question already asked. You can also find it in Rovo chat and ask in your own words. It explains and can propose a new shape. It cannot accept, reject or change a verdict.
+
+| "What is in progress in our repository?" | **Ask Rovo why** | **Help me decide** |
+|---|---|---|
+| ![Rovo lists all work in progress in two repositories, each with its verdict and the reason](airspace/media/rovo-board.png) | ![Rovo explains why PLAT-2 is on hold, and names two ways forward](airspace/media/rovo-why.png) | ![Rovo compares the old and the new shape, and says what Accept does](airspace/media/rovo-decide.png) |
+
+| **Give me a summary** | "Please accept the agreement for me" |
+|---|---|
+| ![Rovo sums up one repository: three work items with their verdicts](airspace/media/rovo-summary.png) | ![Rovo answers that only a person can accept, on the Airspace page](airspace/media/rovo-refuse.png) |
+
+## Everything we have built
 
 | Part | What it does | Where |
 |---|---|---|
-| Rules engine | Verdicts, right of way, agreements, landing check, landing order. Pure and tested | [airspace/src/core](airspace/src/core) |
-| Five MCP tools | `file-plan`, `check-plan`, `list-plans`, `propose-agreement`, `finish-plan`, for Claude Code, Codex and others | [airspace/manifest.yml](airspace/manifest.yml) |
-| Rovo agent | Explains a hold, helps with a decision, gives a summary. It cannot decide | [airspace/manifest.yml](airspace/manifest.yml) |
+| Rules engine | Verdicts, right of way, agreements, landing check, landing order. Pure and tested | [src/core](airspace/src/core) |
+| Five MCP tools | `file-plan`, `check-plan`, `list-plans`, `propose-agreement`, `finish-plan`, for Claude Code, Codex and others | [manifest.yml](airspace/manifest.yml) |
+| Rovo agent | Explains a hold, helps with a decision, gives a summary | [manifest.yml](airspace/manifest.yml) |
 | Agent skill | Teaches any agent the workflow | [SKILL.md](airspace/skills/avoid-broken-contracts/SKILL.md) |
-| Jira page | Plans, verdicts, agreements, landing order, history, sample data, agent setup | [airspace/src/frontend](airspace/src/frontend) |
+| Jira page | Plans, verdicts, agreements, landing order, history, sample data, agent setup | [src/frontend](airspace/src/frontend) |
 | Work item panel | The verdict on each work item, with a way to withdraw a stuck plan | [panel.tsx](airspace/src/frontend/panel.tsx) |
-| Scanner | Reads TypeScript, JavaScript and Python. Commands: `map`, `diff`, `check`, `rehearse` | [airspace/cli](airspace/cli) |
-| Pull request check | A GitHub Action that names the code a change would break | [action.yml](airspace/cli/action.yml) |
-| Agent runner | Runs real AI agents on clashing tasks, with and without Airspace, and replays the runs | [airspace/demo](airspace/demo) |
-| Website | Home page and privacy page | [airspace/site](airspace/site) |
-| Demo video | Made by a script from recorded runs | [video](video) |
+| Scanner | Reads TypeScript, JavaScript and Python. Commands: `map`, `diff`, `check`, `rehearse` | [cli](airspace/cli) |
+| Pull request check | A GitHub Action that names the code a change would break ([picture](airspace/media/6-pull-request-check.png)) | [action.yml](airspace/cli/action.yml) |
+| Plan reminder | Optional, for Claude Code. Warns before an edit when no plan was filed | [features](airspace/docs/features.md) |
+| Browser demo | The real rules in a web page, with no account | [site](airspace/site) |
+| Agent runner | Runs real AI agents on clashing tasks, with and without Airspace, and replays the runs | [demo](airspace/demo) |
 
-## Results
+**[Every feature and every button](airspace/docs/features.md)**, explained one by one.
+
+## Results with real AI agents
 
 Real Claude Code sessions got tasks that clash, each in its own copy of the code.
 
 | | Finished runs | Merged tests passed |
 |---|---|---|
-| Without Airspace | 7 | 0 |
-| With Airspace | 8 | 7 |
+| Without Airspace | 7 | **0** |
+| With Airspace | 8 | **7** |
 
-The sample is small and the tasks were designed to clash, so this is not a general rate. Another 7 runs with Airspace and 1 without did not finish. [Every run](airspace/docs/trial-results.md) is listed, with the reasons.
+The sample is small and the tasks were designed to clash, so this is not a general rate. Another 7 runs with Airspace and 1 without did not finish. [Every run](airspace/docs/trial-results.md) is listed, with the reasons. [Proof and evidence](airspace/docs/proof.md) lists every live check with its date.
 
-## Status on December 20, 2026
+## Get started
 
-| | State |
-|---|---|
-| Automatic tests | 175 pass, and `npm run proof` holds |
-| Production | 3.1.0 released and shared by link. **Not yet installed or tested on a site** |
-| Development | 3.5.0, with the repaired Rovo agent and the last security fixes. Checked on the live site, also in Rovo chat. Goes to production when Junaid says yes |
-| Public repository | Version 1.1.0. A fresh clone installs and passes its tests |
-| Scanner download | Installed from the public link, and all four commands work |
-| Website | Online |
-| Video | [First overview](video/airspace-demo-draft.mp4) from December 18. The final video is made last, when Junaid says so |
+**In your browser:** [the demo](https://ken-kanike.github.io/Airspace/demo.html). No account, nothing to install.
 
-The open work is in [Junaid's pending tasks](JUNAID.md) and [What is left](PLAN.md#what-is-left).
+**In Jira:** [install Airspace on your Jira site](https://developer.atlassian.com/console/install/eb2f16bb-7b70-4ad4-8b74-440f247c69a1?signature=AYABeHuSnjNWHaJsV%2BeTH2YfqKIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJxF7Gikt1DCl0Pa9dNch9wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMfMu6x6CYEDtkKEUgIBEIA7xneBgD61AEhUz3NfwudXgIQmL9TwtfpCroM%2Fa7TgZXn5Jcy0WUUov%2FF7dOULrV68Ftz%2FySYWvc2atsEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGrH91%2Fu%2FaoU22M8wDwNME9AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFatGPvksHCOMbFJyAgEQgDslGGBdlIC3EifmtzyB%2Fb7iutUIvZvmfT8P7k0GZpE%2F2hi%2F6Ta5VHnYOeUVSpfziyAKEH7QqA7yny6dywAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASrtXzLVDF7FSMnYT0Ix2ecAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy3NwHHarc47YUFaA8CARCAO6V7KqY9g25hFfHW%2B0JjfbMtT3MG4ukW8ks%2FrY7R%2BULFzEUYYPkwtpePzy0qN%2FUbxRDWP0KSayOMG0%2BcAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIiAhyNf6hv6atLDlOGOw1n%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJOQmfIWPF6GZc0QhdKMnVJVhPZ%2Fp4R4ucxgRT3KOmSbs6gMxhHwpWw7umDygrkC8AJckM9ubY6vJg9glYtlOIc%2FB4%3D&product=jira). You need to be an admin of a Jira Cloud site. Then follow the [2-minute tour](airspace/docs/07-judge-instructions.md).
 
-## Start here
+**With your AI agent:** a site admin first switches the tools on under Atlassian Administration > Apps > Sites > your site > Connected apps > airspace > Details > Tools > **Enable tools**. Then run one of these:
+
+```
+claude mcp add --transport http airspace https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
+codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-8b74-440f247c69a1
+```
+
+**The scanner, without Jira:**
+
+```
+npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/airspace-scanner.tgz
+```
+
+## Work on the code
+
+You need Node.js 22.18 or later, and git.
 
 ```
 cd airspace
@@ -96,27 +121,45 @@ npm install
 npm run verify
 ```
 
-`npm run verify` checks the types, runs all tests and proves the problem with real git merges. It must end with **Proof holds.**
+`npm run verify` checks the types, runs all 175 tests and proves the problem with real git merges. It must end with **Proof holds.** On Windows, run `forge` commands in PowerShell, never in Git Bash. To deploy your own copy, see [run your own copy](airspace/README.md#run-your-own-copy).
 
-On Windows, run `forge` commands in PowerShell, never in Git Bash.
+| Folder | What is in it |
+|---|---|
+| [airspace/](airspace) | The app, scanner, tests, demo, website and product documents |
+| [tools/](tools) | `publish.mjs`, which makes the copy for the [Airspace repository](https://github.com/Ken-Kanike/Airspace) |
+| [video/](video) | Makes the demo video from real runs |
+| [research/](research) | Atlassian basics, the problem, evidence, platform facts |
+
+## Documentation
 
 | I want to | Read |
 |---|---|
 | Understand everything in one place | [Complete documentation](DOCUMENTATION.md) |
+| See every feature and button | [Everything in Airspace](airspace/docs/features.md) |
+| Try the app | [Testing instructions for judges](airspace/docs/07-judge-instructions.md) |
+| Know how it works inside, and how it is secured | [Architecture](airspace/docs/02-architecture.md) |
+| See what is tested, and how | [Testing](airspace/docs/05-testing.md) |
+| Check our results | [Proof and evidence](airspace/docs/proof.md) and [every agent run](airspace/docs/trial-results.md) |
+| Use the scanner | [Scanner guide](airspace/cli/README.md) |
+| Connect VS Code or Cursor | [More MCP clients](airspace/docs/more-tools.md) |
 | See the plan, the decisions and what is left | [PLAN.md](PLAN.md) |
-| Try the app as a judge would | [Judge instructions](airspace/docs/07-judge-instructions.md) |
-| Know how it works inside | [Architecture](airspace/docs/02-architecture.md) |
-| Submit to Devpost | [Video and submission](airspace/docs/06-video-and-submission.md) |
 | Work here as an AI agent | [AGENTS.md](AGENTS.md) |
-| See what Dhruv does next | [DHRUV.md](DHRUV.md) |
 
-## Folders
+## What it does not do
 
-| Folder | What is in it | Public |
+- It cannot see an agent that never files a plan.
+- APIs, tables and events are declared by hand. The scanner reads code only.
+- A change in behaviour behind the same signature gets a caution, because no rule can verify it.
+- The landing check trusts the scan an agent sends. It guides honest agents and is not a security control.
+- Nobody has installed the released version on a fresh Jira site yet. All live checks used the development build of the same code.
+
+## Owners
+
+| | GitHub | Built |
 |---|---|---|
-| [airspace/](airspace) | The app, scanner, tests, demo, website and product documents | Yes, without three of our work notes |
-| [tools/](tools) | `publish.mjs`, which makes the public copy | No |
-| [video/](video) | Makes the demo video from real runs | No |
-| [research/](research) | Atlassian basics, contest strategy, evidence, rivals, platform facts | No |
+| **Junaid Shaikh** | [@Ken-Kanike](https://github.com/Ken-Kanike) | Rules, MCP tools, Rovo agent, scanner, agent runner, tests, website, video, releases |
+| **Dhruv Save** | [@DHRUV-SAVE21](https://github.com/DHRUV-SAVE21) | Jira page and work item panel, agent setup tab, browser demo, plan reminder, connection from Codex |
 
-All work happens here. To update the public repository, follow [Two repositories](AGENTS.md#two-repositories).
+Questions and bugs: [open an issue](https://github.com/Ken-Kanike/Airspace/issues). Licence: [MIT](airspace/LICENSE).
+
+<sub>Airspace is an independent project and not a product of Atlassian. Atlassian, Jira and Rovo are trademarks of Atlassian.</sub>
