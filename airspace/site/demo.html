@@ -14,7 +14,7 @@
 <main>
   <a href="./">← Airspace</a>
   <h1>Can both plans land?</h1>
-  <p>Choose two plans and see how they interact. This demo runs locally in your browser.</p>
+  <p>Choose two plans and see how they interact. The rules are the ones the Jira app uses. The code changes are simulated, and nothing leaves your browser.</p>
   <noscript>Enable JavaScript to run the Airspace rules.</noscript>
   <div class="plans">
     <label>SAMPLE-14 · Reads <output id="readerStatus"></output>
@@ -38,10 +38,17 @@
   <section aria-live="polite" aria-atomic="true">
     <h2 id="headline"></h2>
     <p id="reason"></p>
+    <div id="check" hidden>
+      <strong>Agreed</strong>
+      <code id="agreed"></code>
+      <strong>Found in the code</strong>
+      <code id="actual"></code>
+      <p id="waiting"></p>
+    </div>
     <strong>Landing order</strong>
     <div id="order"></div>
   </section>
-  <button id="accept" hidden>Accept agreement</button>
+  <button id="next" hidden></button>
   <button id="reset">Reset demo</button>
 </main>
 </body>

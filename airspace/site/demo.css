@@ -10,13 +10,16 @@ section { margin: 14px 0; }
 select, button { font: inherit; color: inherit; font-size: 16px; background: white; padding: 10px; border-radius: 8px; border: 1px solid #8391a9; cursor: pointer; }
 select { display: block; width: 100%; margin-top: 12px; }
 output { float: right; padding: 0 9px; border-radius: 6px; background: #ccf5e7; }
-[data-state="hold"] { background: #ffd6cc; }
+[data-state="hold"], [data-state="not landed"] { background: #ffd6cc; }
 [data-state="caution"] { background: #ffecba; }
 .navy h2 { font: 14px monospace; color: #c2d3f5; }
 code { display: block; font: 15px/1.7 monospace; overflow-wrap: anywhere; color: var(--warn); }
 #after { color: #91f4d6; }
+#check code { color: var(--ink); padding: 8px 12px; border-radius: 8px; margin: 4px 0 14px; }
+#agreed { background: #ccf5e7; }
+#actual { background: #ffd6cc; }
 #order { font: bold 16px/1.7 monospace; }
 button { padding-inline: 18px; margin: 0 6px 8px 0; font-weight: 700; }
-#accept { background: var(--navy); color: white; }
+#next { background: var(--navy); color: white; }
 button:hover { box-shadow: 0 0 0 2px var(--teal); }
 @media (max-width: 660px) { .plans { grid-template-columns: 1fr; } }
