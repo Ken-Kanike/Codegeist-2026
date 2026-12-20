@@ -94,6 +94,10 @@ The branches in this demo are written by hand. It shows how the failure happens,
 
 ## Get started
 
+### In your browser
+
+[Try the demo](https://ken-kanike.github.io/Airspace/demo.html): accept an agreement, land code that breaks it, and repair it. It uses the same rules as the app, with simulated code changes. No account, nothing to install.
+
 ### In Jira
 
 Codegeist judges find the install link in our submission. Follow the [2-minute tour](docs/07-judge-instructions.md): load the sample data, see a hold, and resolve it. It needs no AI tool.
@@ -187,6 +191,8 @@ forge install
 | [Frontend guide](docs/04-frontend-guide.md) | The screens |
 | [Testing](docs/05-testing.md) | What is tested and how |
 | [Trial results](docs/trial-results.md) | Every run with real agents, good or bad |
+| [Proof and evidence](docs/proof.md) | Every live check with its date, and what is still open |
+| [More MCP clients](docs/more-tools.md) | VS Code and Cursor |
 | [Scanner](cli/README.md) | Commands, pull request check, limits |
 
 ## Owners
@@ -196,7 +202,7 @@ Airspace is made and owned by:
 | | GitHub | Built |
 |---|---|---|
 | **Junaid Shaikh** | [@Ken-Kanike](https://github.com/Ken-Kanike) | Rules, MCP tools, Rovo agent, scanner, agent runner, releases |
-| **Dhruv Save** | [@DHRUV-SAVE21](https://github.com/DHRUV-SAVE21) | Jira page and work item panel, agent setup tab, connection from Codex |
+| **Dhruv Save** | [@DHRUV-SAVE21](https://github.com/DHRUV-SAVE21) | Jira page and work item panel, agent setup tab, browser demo, plan reminder, connection from Codex |
 
 Questions and bugs: [open an issue](https://github.com/Ken-Kanike/Airspace/issues). Licence: [MIT](LICENSE).
 

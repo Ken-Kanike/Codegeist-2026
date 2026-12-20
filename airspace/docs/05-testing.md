@@ -4,7 +4,7 @@
 
 ## Automatic
 
-`npm run verify` runs all of these. State on December 18, 2026: 151 tests pass, proof holds.
+`npm run verify` runs all of these. State on December 20, 2026: 162 tests pass, proof holds.
 
 | File | Covers |
 |---|---|
@@ -21,6 +21,7 @@
 | `tests/store.test.ts` | Four writers at the same instant, nothing lost. The list of repositories, over several pages |
 | `tests/privacy.test.ts` | The weekly report: expired plans go, closed accounts are erased, other work stays protected |
 | `tests/page.test.ts`, `tests/panel.test.ts` | The real screens against the real backend: sample data, accept while refreshing, refresh without flicker, a failed refresh, hidden work items, withdrawing. Only Jira, storage and the browser are replaced |
+| `tests/demo.test.ts` | The demo on the website: the refused landing, the repair, and that it was built from the current rules |
 | `demo/proof.mjs` | Real git branches, merges and tests |
 
 On December 18 the scanner also read 5,168 source files of other projects (from `node_modules`) without a crash.

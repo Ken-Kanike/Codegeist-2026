@@ -78,7 +78,7 @@ The sample is small and the tasks were designed to clash, so this is not a gener
 
 | | State |
 |---|---|
-| Automatic tests | 151 pass, and `npm run proof` holds |
+| Automatic tests | 162 pass, and `npm run proof` holds |
 | Production | 2.0.0 released and shared by link. **Not yet installed or tested on a site** |
 | Development | 2.11.0, with a weekly report of account IDs that Atlassian still refuses |
 | Public repository | Version 1.0.0. A fresh clone installs and passes its tests |

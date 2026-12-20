@@ -7,12 +7,13 @@
  {"id":"plan","say":["Here are the same two tasks again.","Before coding, each agent files a plan, through Atlassian's MCP server.","The first one relies on the refund function. Clear.","The second one wants to change it. Hold.","So it proposes the exact new shape, and stops."]},
  {"id":"hold","say":["In Jira, the team sees the hold, and the reason.","Anyone can ask Rovo why."]},
  {"id":"decide","say":["Rovo explains what changes, and who is affected.","But Rovo cannot decide. Only a person can accept."]},
- {"id":"accepted","say":["The person accepts. Both plans turn clear.","And Airspace turns the landing order around. The new shape goes first."]},
+ {"id":"accepted","say":["The person accepts. Both plans turn clear, and both agents can build on the same shape.","And Airspace turns the landing order around. The new shape goes first."]},
  {"id":"history","say":["Every step stays on the page."]},
  {"id":"finish","say":["Both agents go on.","Before landing, a scanner compares the real code with the promise.","The first try is refused. The code did not match the agreed shape.","The agent repairs it, and lands. Then the other one lands too."]},
  {"id":"works","say":["Merged again. This time, every test passes."]},
  {"id":"results","say":["We ran this again and again, with real agents.","Without Airspace, none of the 7 finished runs worked.","With Airspace, 7 of 8 did."]},
  {"id":"pr","say":["The same scanner also checks pull requests, and names the files that would break."]},
+ {"id":"try","say":["You can try this in your browser, with nothing to install.","Break the agreement, see it refused, and repair it."]},
  {"id":"how","say":["The rules are fixed, so the same plans always get the same answer.","Your code stays on your machine.","And the app runs fully on Atlassian."]},
  {"id":"end","say":["Airspace. Agree before you build."]}
 ]

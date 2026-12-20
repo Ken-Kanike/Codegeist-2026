@@ -1,6 +1,6 @@
 # Junaid: pending tasks
 
-Written on December 18, 2026. **All of this is parked.** You want to build more first. After that we come back to this page and make the video again.
+**The order of work is now in [the plan](PLAN.md#what-is-left), changed on December 20, 2026.** This page keeps the background of the open decisions.
 
 > **Remember:** put the install link on the website and into the public README 12 to 24 hours before we submit. That is between Sunday evening, December 20, and Monday, December 21.
 

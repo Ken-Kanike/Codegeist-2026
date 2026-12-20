@@ -1,5 +1,9 @@
 # Testing instructions for judges
 
+## Before you install: in your browser, about 1 minute
+
+Open the [demo](https://ken-kanike.github.io/Airspace/demo.html). Accept the agreement, try to land code that breaks it, then repair it. It uses the same rules as the app, with simulated code changes. It needs no account.
+
 ## Path 1: in Jira only, about 2 minutes
 
 You need a Jira Cloud site where you are an admin.

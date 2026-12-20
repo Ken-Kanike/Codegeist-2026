@@ -84,7 +84,7 @@ In a Jira space, open **Airspace** in the row of tabs, or under **More**.
 | Agreement card | The old and the new shape, who is affected, **Accept** and **Reject** |
 | Landing order | Which work has to land first, work that waits in a circle, and work that waits for a person |
 | Plans | Each work item with its verdict, the reason, what it changes and what it relies on |
-| What happened | The story step by step, newest first |
+| What happened | The story step by step, newest first. A refused landing shows the agreed and the real shape |
 | Rovo buttons | **Ask Rovo why**, **Help me decide**, **Give me a summary** |
 | Load sample data | Two sample plans that clash, so anyone can try it without an AI tool |
 | Connect your agent | Setup for Claude Code, Codex and Cursor, and for the scanner |
@@ -181,7 +181,7 @@ On the developer's machine:  cli/airspace.mjs  reads code, prints contract names
 | `src/` | about 2,500 | App: rules, service, storage, screens |
 | `cli/` | about 600 | Scanner |
 | `demo/` | about 870 | Proof with git, agent runner, replay |
-| `tests/` | about 1,330 | 151 tests |
+| `tests/` | about 1,330 | 162 tests |
 
 - **Platform:** Atlassian Forge, Node.js 24, Forge UI Kit screens, Forge storage.
 - **No lost updates:** each repository is one document with a revision number. A write counts only if nobody else wrote first. Otherwise Airspace loads again and judges again.
@@ -207,7 +207,7 @@ Public privacy page: https://ken-kanike.github.io/Airspace/privacy.html
 
 ## 10. Tests
 
-`npm run verify` checks the types, runs 151 tests and proves the problem with real git merges. [Testing](airspace/docs/05-testing.md) lists what each file covers.
+`npm run verify` checks the types, runs 162 tests and proves the problem with real git merges. [Testing](airspace/docs/05-testing.md) lists what each file covers.
 
 | Checked on the live development version | Result |
 |---|---|
@@ -248,7 +248,7 @@ The raw logs are in `Desktop/Codegeist Main/airspace-crew-runs`, outside this re
 
 ## 12. Website and video
 
-**Website:** https://ken-kanike.github.io/Airspace/. The source is `airspace/site/`, plain HTML and CSS. It loads nothing from other companies and sets no cookies. Each push to the public repository updates it.
+**Website:** https://ken-kanike.github.io/Airspace/. The source is `airspace/site/`, plain HTML and CSS. It loads nothing from other companies and sets no cookies. Each push to the public repository updates it. `demo.html` is the demo in the browser. It runs the real rules, built by `node site/build-demo.mjs`.
 
 **Video:** 2:11, with captions, made by `python video/make.py`. The words are in `video/script.json`. The pictures come from recorded runs and real screenshots. The script writes into `video/out/`, which git ignores. The current version is a first overview with the voice built into Windows: [video](video/airspace-demo-draft.mp4) and [captions](video/airspace-demo-draft.srt). It will be made again when the app is finished.
 
@@ -316,6 +316,13 @@ Run these in the repository root:
 - Ran the trial with Airspace, found three faults of our own and fixed them.
 - Made the logo, video draft, thumbnail, gallery and Devpost text.
 - Opened the public repository, website and scanner download. Released the app to production and switched sharing on.
+
+**December 20**
+
+- Reviewed and merged Dhruv's work: browser demo, hold picture, proof page, guide for more MCP clients, plan reminder and competitor notes.
+- The browser demo now also shows a refused landing and the repair.
+- The history in Jira shows the agreed and the real shape when a landing is refused.
+- Fixed the runner, which refused a folder on another Windows drive. Dhruv found it.
 
 Every decision with its date: [PLAN.md](PLAN.md#10-decisions).
 

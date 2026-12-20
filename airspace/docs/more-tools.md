@@ -32,7 +32,7 @@ Review the URL in the server configuration. Start `airspace` from the editor's M
 
 ## Cursor
 
-These steps are for someone with Cursor installed. They have not been verified on this test machine.
+These steps follow Cursor's own guide. We have not tested them.
 
 1. Open the empty folder in Cursor. In that folder create `.cursor/mcp.json` with the following content. If the file already exists, add only the `airspace` entry under `mcpServers` and keep the other entries.
 
@@ -70,7 +70,5 @@ Windows, December 19, 2026. Each row records the furthest step observed in that 
 | Client | Result |
 |---|---|
 | VS Code 1.151.0 | The CLI added `airspace` in an isolated profile. The saved HTTP type and URL matched the app. The configuration opened in VS Code. Authentication and tool execution remain unverified. |
-| Cursor | The Start menu shortcut pointed to a missing executable. The Windows package check found no installation. No connection attempted. |
+| Cursor | Not tested. |
 | Codex, existing development connection | Five Airspace tools were available. The list call returned `sample/payments`, zero visible plans and zero agreements. |
-
-For a follow-up, record the editor version, whether sign-in completed, the number of tools and the read result. Leave out site addresses, account IDs, credentials and raw authentication logs.

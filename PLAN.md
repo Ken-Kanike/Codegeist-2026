@@ -3,7 +3,7 @@
 This is the one page that keeps us on target: what we build, why, how, and what is done.
 If another document disagrees with this page about the goal or the status, this page wins.
 
-**Last updated:** December 18, 2026. **Submission closes:** Tuesday, December 22, 2026, 20:00 UTC. **We submit:** Monday, December 21.
+**Last updated:** December 20, 2026. **Submission closes:** Tuesday, December 22, 2026, 20:00 UTC. **We submit:** Monday, December 21.
 
 **How to use the tick marks**
 
@@ -13,27 +13,59 @@ If another document disagrees with this page about the goal or the status, this 
 
 ## What is left
 
-State: December 18, 2026. Finished work is in the [complete documentation](DOCUMENTATION.md).
+State: December 20, 2026. Finished work is in the [complete documentation](DOCUMENTATION.md). Dhruv's pull request 3 was reviewed and tested on December 20.
 
-**Before we submit:** everything that waits for Junaid, with the open decisions, is in [Junaid's pending tasks](JUNAID.md). It is parked: Junaid wants to build more first, and the video is made again after that. Dhruv tests what exists now, studies the competitors and builds [ideas](research/08-gaps-and-ideas.md) on his own branches ([guide](DHRUV.md)). Junaid does the final merges.
+Claude works through A without asking, then stops once at B. Nothing public and nothing in production changes before B.
 
-**Remember:** the install link goes on the website and into the public README 12 to 24 hours before we submit, not earlier.
+### A. Claude, alone, in this order
 
-**Good to have**
-
-| # | What | Who |
+| # | What | Done when |
 |---|---|---|
-| 1 | Two different people, and a hidden work item, on a live site | Needs a second person |
-| 2 | A run with two AI vendors | Needs Dhruv's Codex, or a yes for an outside model |
-| 3 | Try Cursor | Anyone who has it |
+| A1 | Merge pull request 3 | [x] On `main`, all tests pass |
+| A2 | Agreement card: say again when hidden work is affected | [x] A test fails without the fix |
+| A3 | Crew runner: accept a folder on another drive | [x] A test covers it |
+| A4 | Tidy the scanner README and the guide for more tools | [x] Installing comes first, no notes about one computer |
+| A5 | Browser demo: break the agreement, get refused, repair it, land in order | [x] Uses the real landing check, works on a phone |
+| A6 | Jira: show the agreed and the actual shape when a landing is refused | [x] Tests pass, hidden work stays hidden |
+| A7 | Link the demo and the proof page from the README and the judge instructions | [x] Every link works |
+| A8 | Run everything again, push `main`, deploy to the development site | [ ] `npm run verify` passes, Forge accepts it |
+| A9 | Update the Devpost text, the documentation and the video script | [ ] Only claims we may use |
+| A10 | Prepare the release: version, public copy, a new draft of the video | [ ] Only B is missing |
 
-**After the contest**
+### B. Once, with Junaid, about 15 minutes
 
 | # | What |
 |---|---|
-| 4 | Marketplace listing. It needs a billing account and a partner agreement, and switches the install link off |
-| 5 | Path aliases, more languages and OpenAPI in the scanner |
-| 6 | A write-up for the Atlassian developer community |
+| B1 | Look at the Airspace page on the development site. Take new pictures of the changed agreement card |
+| B2 | Yes or no: production release |
+| B3 | Yes or no: the permission `report:personal-data` ([why](JUNAID.md#a-permission-and-release)) |
+| B4 | Yes or no: send the video text to Microsoft for a better voice. Without a yes, the Windows voice stays |
+| B5 | Yes or no: update the public repository and the website, with the install link |
+
+### C. After B, up to the submission
+
+| # | What | Who |
+|---|---|---|
+| C1 | Release to production | Claude |
+| C2 | Install from the judges' link on a site without Airspace, and follow path 1. **Nobody has done this yet. We do not submit before it works** | Dhruv |
+| C3 | Update the public repository, the website and the scanner release | Claude |
+| C4 | Make the final video with the new pictures | Claude |
+| C5 | Upload the video and fill in Devpost | Dhruv and Junaid |
+| C6 | Open every link in a private window, then submit. Closes Tuesday, December 22, 20:00 UTC | Both |
+
+**Good to have, only if C is finished:** the two-person check with a hidden work item, Codex against Claude Code, Cursor, Firefox, a real phone.
+
+### D. After the submission
+
+| # | What |
+|---|---|
+| D1 | **Agents agree with each other first.** The other agent answers "agree" or sends a counter-proposal, for 2 or 3 rounds at most. A person still accepts |
+| D2 | Warn early when the code leaves the plan, before the landing check |
+| D3 | Help agents split one piece of work into parts that do not clash |
+| D4 | Look at the A2A protocol, if coding agents start to support it |
+| D5 | Path aliases, more languages and OpenAPI in the scanner |
+| D6 | Marketplace listing. It needs a billing account and a partner agreement, and switches the install link off |
+| D7 | A write-up for the Atlassian developer community |
 
 ## 1. Our target
 
@@ -219,7 +251,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 
 ## 7. Product checklist
 
-**Built and tested offline (151 tests pass)**
+**Built and tested offline (162 tests pass)**
 
 - [x] Contract names, verdict rules, right of way, agreements, landing check
 - [x] Compatible changes: old calls keep working, so no hold

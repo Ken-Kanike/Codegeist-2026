@@ -3,23 +3,6 @@
 Reads your code on your own machine and names what other code depends on. It sends nothing anywhere.
 Reads TypeScript, JavaScript and Python. Needs Node.js 22.18 or later and git.
 
-## Optional Claude Code plan reminder
-
-The reminder is off by default. It warns before Claude Code uses Edit, Write, MultiEdit or NotebookEdit without an observed Airspace filing. It never grants permission, blocks an edit or files a plan.
-
-1. Use a trusted checkout. Connect the MCP server under the name `airspace`.
-2. Copy the hook entries from `skills/avoid-broken-contracts/reminder.example.json` in the app directory into the target project's `.claude/settings.local.json`. Merge with existing hook arrays. Keep other entries intact.
-3. Replace all three example paths with the absolute path to `cli/plan-reminder.mjs` from the checkout. On Windows use forward slashes, for example `D:/Projects/Airspace/cli/plan-reminder.mjs`. Keep the escaped quotes around the path.
-4. Restart Claude Code and inspect `/hooks`. Try a scratch edit before filing, then file a plan for the work item. The next edit in that session should have no missing-plan warning. A hold still means wait for agreement.
-
-To pause, set `$env:AIRSPACE_REMINDER = '0'` in PowerShell before starting Claude Code. Remove the variable to resume. To uninstall, remove just these three hook entries and restart.
-
-The hook remembers the latest successful filing per session, agent and working directory. A matching successful landing, session end or eight hours clears the reminder state. It stores only hashed identifiers under `~/.cache/airspace/reminders`. An interrupted session can leave a marker behind. Removing the cache restores warnings.
-
-This local check cannot see withdrawals in Jira, filings from other sessions or edits through shell commands. It does not check whether the plan covers a particular file. Use `check-plan` for the current verdict.
-
-## Scanner installation
-
 ```
 npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/airspace-scanner.tgz
 ```
@@ -60,3 +43,18 @@ The report appears on the summary page of the run. It needs no key and does not 
 - It reads names and signatures. It does not see a change in behaviour behind the same signature.
 - It follows relative imports, and Python imports inside the repository. It does not follow path aliases such as `@/`.
 - `rehearse` checks types only in TypeScript. In JavaScript and Python it checks imports, and your tests do the rest.
+
+## Optional Claude Code plan reminder
+
+The reminder is off by default. It warns before Claude Code uses Edit, Write, MultiEdit or NotebookEdit without an observed Airspace filing. It never grants permission, blocks an edit or files a plan.
+
+1. Use a trusted checkout. Connect the MCP server under the name `airspace`.
+2. Copy the hook entries from `skills/avoid-broken-contracts/reminder.example.json` in the app directory into the target project's `.claude/settings.local.json`. Merge with existing hook arrays. Keep other entries intact.
+3. Replace all three example paths with the absolute path to `cli/plan-reminder.mjs` from the checkout. On Windows use forward slashes, for example `D:/Projects/Airspace/cli/plan-reminder.mjs`. Keep the escaped quotes around the path.
+4. Restart Claude Code and inspect `/hooks`. Try a scratch edit before filing, then file a plan for the work item. The next edit in that session should have no missing-plan warning. A hold still means wait for agreement.
+
+To pause, set `$env:AIRSPACE_REMINDER = '0'` in PowerShell before starting Claude Code. Remove the variable to resume. To uninstall, remove just these three hook entries and restart.
+
+The hook remembers the latest successful filing per session, agent and working directory. A matching successful landing, session end or eight hours clears the reminder state. It stores only hashed identifiers under `~/.cache/airspace/reminders`. An interrupted session can leave a marker behind. Removing the cache restores warnings.
+
+This local check cannot see withdrawals in Jira, filings from other sessions or edits through shell commands. It does not check whether the plan covers a particular file. Use `check-plan` for the current verdict.

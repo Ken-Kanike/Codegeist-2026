@@ -78,7 +78,7 @@ Both are an acknowledgement, not a proof. The tests and the merge rehearsal are 
 
 A proposal closes by itself once the change has landed, or once only one side is still active.
 
-**What happened.** Every filing, proposal, decision, landing and refusal is kept as an event, in the same write as the change itself. The page shows them. Agents do not get them, because they do not need them. An event holds no account id, and events of hidden work are left out.
+**What happened.** Every filing, proposal, decision, landing and refusal is kept as an event, in the same write as the change itself. The page shows them. Agents do not get them, because they do not need them. An event holds no account id, and events of hidden work are left out. When code breaks an agreement, the event keeps the agreed and the real shape, so the page can show both.
 
 **Reading what agents write.** `{ a: A; b: B }`, `{ a: A, b: B }` and `{ a: A; b: B; }` are the same shape. A remark behind a contract name, such as `code:src/calc.ts#total (agreed)`, is cut off. Real agents wrote both, and both once led to a wrong answer.
 
