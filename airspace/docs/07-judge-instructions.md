@@ -16,7 +16,9 @@ You need a Jira Cloud site where you are an admin.
    **Landing order** shows which one can land first. At the bottom, it says who waits for a person.
 4. Press **Accept** on the card marked **Agreement needed**. Both become **clear**, because both sides now build against the same new shape. The landing order turns around: `SAMPLE-12` delivers the new shape, so it goes first.
 5. Look at **What happened** at the bottom: the whole story, step by step.
-6. Optional, if your site has Rovo: press **Load sample data** again, then **Ask Rovo why** under `SAMPLE-12`, or **Help me decide** on the card. Rovo explains. Only you can accept.
+6. Optional, if your site has Rovo: press **Load sample data** again, then **Ask Rovo why** under `SAMPLE-12`, **Help me decide** on the card, or **Give me a summary** at the top. You can also open Rovo chat, search for the agent **Airspace Controller**, and ask in your own words. Rovo explains. Only you can accept.
+
+[Everything in Airspace](features.md) explains every button and feature.
 
 Sample data stays inside Airspace. It does not create or change any Jira work item.
 

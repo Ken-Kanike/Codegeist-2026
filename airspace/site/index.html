@@ -18,6 +18,8 @@
   <a class="brand" href="./"><img src="media/logo.svg" alt="" width="36" height="36">Airspace</a>
   <nav aria-label="Main">
     <a href="#how">How it works</a>
+    <a href="#jira">In Jira</a>
+    <a href="#rovo">Rovo and MCP</a>
     <a href="#results">Results</a>
     <a href="#scanner">Scanner</a>
     <a href="https://github.com/Ken-Kanike/Airspace">GitHub</a>
@@ -100,6 +102,87 @@ ok 3 - rejects an empty reason</span>
   </div>
 </section>
 
+<section class="navy" id="agents">
+  <div class="band">
+    <h2>Three agents, one function</h2>
+    <p class="lead">Three Claude Code agents start at the same moment, each with its own work item and its own copy of the code. PLAT-2 changes <code>calculateRefund</code>. PLAT-1 and PLAT-3 want to call it, so Airspace puts them on hold before they write code. When the new function has landed, they adapt and land too.</p>
+    <figure><a href="media/7-three-agents.png"><img src="media/7-three-agents.png" width="1900" height="937" loading="lazy" alt="Terminal with three columns, one for each agent. PLAT-1 and PLAT-3 get a hold, wait, adapt their code and land after PLAT-2. The last line says: All work merged. Tests on the merged code: PASS."></a><figcaption>Replay of a real run, with the waiting time cut. It is run <code>with-7</code> in the <a href="https://github.com/Ken-Kanike/Airspace/blob/main/docs/trial-results.md">list of all runs</a>.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="jira">
+  <h2>What every button does</h2>
+  <p class="lead">People and agents look at the same board. This is the Airspace page in a Jira space.</p>
+  <dl class="what">
+    <div><dt>Load sample data</dt><dd>Adds two sample plans that clash. Try everything without an AI tool. No Jira work item is created or changed.</dd></div>
+    <div><dt>Accept</dt><dd>Sets the new shape that an agent proposed. All affected plans are judged again, and the landing order can turn around.</dd></div>
+    <div><dt>Reject</dt><dd>Refuses the new shape. The plan stays on hold, and its agent can propose another one.</dd></div>
+    <div><dt>Ask Rovo why</dt><dd>On every plan that is on hold. Rovo explains which work is in the way, and how to go on.</dd></div>
+    <div><dt>Help me decide</dt><dd>Next to Accept and Reject. Rovo compares the old and the new shape, and says what follows from each choice.</dd></div>
+    <div><dt>Give me a summary</dt><dd>Rovo sums up the repository: who works on what, what is blocked, and what should land next.</dd></div>
+    <div><dt>Withdraw plan</dt><dd>In the Airspace panel of a work item. Takes a plan off the board when its agent has given up, so nobody waits for it.</dd></div>
+    <div><dt>Refresh</dt><dd>Loads the board again at once. It also refreshes by itself every 15 seconds.</dd></div>
+    <div><dt>Repository list</dt><dd>Appears when more than one repository has plans. The latest activity comes first.</dd></div>
+    <div><dt>Show all</dt><dd>Opens the whole history: every plan, proposal, decision, refusal and landing.</dd></div>
+    <div><dt>Work item key</dt><dd>Opens the work item in Jira. Its Airspace panel shows the verdict and the next step.</dd></div>
+    <div><dt>Connect your agent</dt><dd>A tab with the setup for Claude Code, Codex and Cursor, ready to copy.</dd></div>
+  </dl>
+  <figure><img src="media/8-refused-in-jira.png" width="1540" height="638" loading="lazy" alt="The history in Jira. PLAT-2 tried to land, but the code does not match the agreed shape. Both shapes stand side by side."><figcaption>When code breaks an agreement, it does not land. <strong>What happened</strong> shows the agreed shape next to the real code.</figcaption></figure>
+</section>
+
+<section class="pale" id="rovo">
+  <div class="band">
+    <h2>Rovo explains. Your agents act.</h2>
+    <div class="get">
+      <div>
+        <h3>The Rovo agent: Airspace Controller</h3>
+        <p>It comes with the app. The three Rovo buttons open it with the question already asked. Or open Rovo chat, search for "airspace" in the list of agents, and ask in your own words:</p>
+        <ul class="list">
+          <li>What is in progress in our repository?</li>
+          <li>Why is my work item on hold?</li>
+          <li>Which work items could break each other?</li>
+          <li>In which order should our work land?</li>
+        </ul>
+        <p>It reads the live board, and it can propose a new shape for you. It cannot accept, reject or change a verdict. Only a person accepts.</p>
+      </div>
+      <div>
+        <h3>Five tools for coding agents</h3>
+        <p>Claude Code, Codex and other tools connect through Atlassian's MCP server.</p>
+        <dl class="tools">
+          <div><dt>file-plan</dt><dd>Before coding: what will change, and what the work relies on</dd></div>
+          <div><dt>check-plan</dt><dd>The verdict now, and what has to land first</dd></div>
+          <div><dt>list-plans</dt><dd>All work in progress in a repository, or the repositories that have any</dd></div>
+          <div><dt>propose-agreement</dt><dd>On a hold: the exact new shape</dd></div>
+          <div><dt>finish-plan</dt><dd>Before merging: compares the real code with the promise</dd></div>
+        </dl>
+        <p>A skill tells agents when to use each tool. No tool can accept an agreement.</p>
+      </div>
+    </div>
+    <div class="chats">
+      <figure><img src="media/rovo-find.png" width="412" height="504" loading="lazy" alt="The list of agents in Rovo chat. A search for airspace finds Airspace Controller."><figcaption>Find the agent in Rovo chat</figcaption></figure>
+      <figure><img src="media/rovo-agent.png" width="403" height="603" loading="lazy" alt="The start page of Airspace Controller, with questions such as: In which order should our work land?"><figcaption>Choose a question, or ask your own</figcaption></figure>
+      <figure><img src="media/rovo-why.png" width="416" height="540" loading="lazy" alt="Rovo chat with Airspace Controller. It explains that PLAT-2 is on hold because PLAT-1 relies on calculateRefund, and gives two ways forward."><figcaption><strong>Ask Rovo why</strong>, on a live site</figcaption></figure>
+      <figure><img src="media/rovo-decide.png" width="416" height="530" loading="lazy" alt="Rovo chat with Airspace Controller. It compares the old and the new shape of calculateRefund for an open agreement."><figcaption><strong>Help me decide</strong>, on a live site</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <h2>What else is inside</h2>
+  <dl class="what">
+    <div><dt>Landing order</dt><dd>Airspace sorts all plans at once, and names work that waits in a circle or for a person.</dd></div>
+    <div><dt>Harmless or breaking</dt><dd>It reads both signatures. A new optional parameter gets a caution, not a hold.</dd></div>
+    <div><dt>Right of way</dt><dd>Who declared a contract first keeps it. Exactly one side waits.</dd></div>
+    <div><dt>The same instant</dt><dd>When two agents file at the same moment, they are judged one after the other. They cannot both hear "clear" for a clash.</dd></div>
+    <div><dt>Landed work still counts</dt><dd>For 7 days, Airspace warns a branch that is older than a change it relies on.</dd></div>
+    <div><dt>Nothing blocks forever</dt><dd>A plan expires 8 hours after it was last filed. A person can withdraw it earlier.</dd></div>
+    <div><dt>APIs, tables, events</dt><dd>Plans cover more than functions and types. These three are declared by hand.</dd></div>
+    <div><dt>Merge rehearsal</dt><dd>The scanner merges branches in a throwaway copy, and reports what breaks only in the combination.</dd></div>
+    <div><dt>Plan reminder</dt><dd>Optional, for Claude Code. It warns before an edit when no plan was filed, and never blocks.</dd></div>
+  </dl>
+  <p><a href="https://github.com/Ken-Kanike/Airspace/blob/main/docs/features.md">Every feature and every button, in one list</a></p>
+</section>
+
 <section class="teal" id="results">
   <div class="band">
     <h2>We tried it with real agents</h2>
@@ -142,6 +225,9 @@ ok 3 - rejects an empty reason</span>
       <div class="full">
         <h3>On your machine</h3>
         <div class="cmd"><pre tabindex="0">npm install -g https://github.com/Ken-Kanike/Airspace/releases/latest/download/airspace-scanner.tgz</pre></div>
+        <p>What these files export and rely on, and what this branch really changed:</p>
+        <div class="cmd"><pre tabindex="0">airspace map src/calc.ts</pre></div>
+        <div class="cmd"><pre tabindex="0">airspace diff --base main</pre></div>
         <p>Which code still relies on what this branch changed:</p>
         <div class="cmd"><pre tabindex="0">airspace check --base main</pre></div>
         <p>Really merge two branches in a throwaway copy, and report what breaks only in the combination:</p>

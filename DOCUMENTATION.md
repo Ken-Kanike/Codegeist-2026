@@ -85,7 +85,7 @@ In a Jira space, open **Airspace** in the row of tabs, or under **More**.
 | Landing order | Which work has to land first, work that waits in a circle, and work that waits for a person |
 | Plans | Each work item with its verdict, the reason, what it changes and what it relies on |
 | What happened | The story step by step, newest first. A refused landing shows the agreed and the real shape |
-| Rovo buttons | **Ask Rovo why**, **Help me decide**, **Give me a summary** |
+| Rovo buttons | **Ask Rovo why** explains a hold. **Help me decide** compares both shapes. **Give me a summary** covers the repository |
 | Load sample data | Two sample plans that clash, so anyone can try it without an AI tool |
 | Connect your agent | Setup for Claude Code, Codex and Cursor, and for the scanner |
 
@@ -97,7 +97,9 @@ Shows the verdict, the next step and up to three findings. **Withdraw plan** rem
 
 ### The Rovo agent
 
-**Airspace Controller** answers questions about the board, through the same tools. It explains. It cannot accept, reject or change a verdict.
+**Airspace Controller** answers questions about the board, through the same tools. It explains, and it can propose a shape. It cannot accept, reject or change a verdict. If nobody names a repository, it asks Airspace which ones have work.
+
+Every button and every feature: [everything in Airspace](airspace/docs/features.md).
 
 Details: [frontend guide](airspace/docs/04-frontend-guide.md).
 
@@ -181,7 +183,7 @@ On the developer's machine:  cli/airspace.mjs  reads code, prints contract names
 | `src/` | about 2,500 | App: rules, service, storage, screens |
 | `cli/` | about 600 | Scanner |
 | `demo/` | about 870 | Proof with git, agent runner, replay |
-| `tests/` | about 1,330 | 163 tests |
+| `tests/` | about 1,330 | 165 tests |
 
 - **Platform:** Atlassian Forge, Node.js 24, Forge UI Kit screens, Forge storage.
 - **No lost updates:** each repository is one document with a revision number. A write counts only if nobody else wrote first. Otherwise Airspace loads again and judges again.
@@ -199,7 +201,7 @@ Details: [architecture](airspace/docs/02-architecture.md).
 | Text from other agents is data | It is cleaned, shortened and quoted |
 | Source code stays local | Only names and signatures are sent |
 
-The app asks for three permissions: its own storage, reading Jira work, and reporting stored account IDs to Atlassian. The version released on December 18 does not have the third one yet.
+The app asks for three permissions: its own storage, reading Jira work, and reporting stored account IDs to Atlassian. All three are in the production version since December 20.
 
 **Account IDs.** The app stores the Atlassian account ID of whoever filed a plan or decided an agreement. In the developer console we declared "Yes" for personal data, which means we must report these IDs to Atlassian regularly. A weekly job does that. On December 18 Atlassian refused it with error 401. Since the permission `report:personal-data` was added on December 20, the report works on the development site.
 
@@ -207,7 +209,7 @@ Public privacy page: https://ken-kanike.github.io/Airspace/privacy.html
 
 ## 10. Tests
 
-`npm run verify` checks the types, runs 163 tests and proves the problem with real git merges. [Testing](airspace/docs/05-testing.md) lists what each file covers.
+`npm run verify` checks the types, runs 165 tests and proves the problem with real git merges. [Testing](airspace/docs/05-testing.md) lists what each file covers.
 
 | Checked on the live development version | Result |
 |---|---|
@@ -216,6 +218,8 @@ Public privacy page: https://ken-kanike.github.io/Airspace/privacy.html
 | All five tools from Claude Code | Works |
 | Two sessions file at the same moment | Exactly one on hold, 4 of 4 tries |
 | Landing check refuses a broken promise and lands a kept one | Works |
+| Reject, and both shapes after a refused landing | Works |
+| Weekly report of account IDs to Atlassian | Works since December 20 |
 | Withdraw plan, dark mode, narrow window, keyboard only | Works |
 | Pull request check on GitHub | Failed a bad rename, as it should |
 
@@ -250,7 +254,7 @@ The raw logs are in `Desktop/Codegeist Main/airspace-crew-runs`, outside this re
 
 **Website:** https://ken-kanike.github.io/Airspace/. The source is `airspace/site/`, plain HTML and CSS. It loads nothing from other companies and sets no cookies. Each push to the public repository updates it. `demo.html` is the demo in the browser. It runs the real rules, built by `node site/build-demo.mjs`.
 
-**Video:** 2:11, with captions, made by `python video/make.py`. The words are in `video/script.json`. The pictures come from recorded runs and real screenshots. The script writes into `video/out/`, which git ignores. The current version is a first overview with the voice built into Windows: [video](video/airspace-demo-draft.mp4) and [captions](video/airspace-demo-draft.srt). It will be made again when the app is finished.
+**Video:** with captions, made by `python video/make.py`. The words are in `video/script.json`. The pictures come from recorded runs and real screenshots. The voice comes from Microsoft (`--voice edge`), which gets only the spoken text. The script writes into `video/out/`, which git ignores. So far there is only a first overview from December 18: [video](video/airspace-demo-draft.mp4) and [captions](video/airspace-demo-draft.srt). The final video is made last, when Junaid says so.
 
 Devpost text, pictures, links and the install link for judges: [video and submission](airspace/docs/06-video-and-submission.md).
 
@@ -262,7 +266,7 @@ Devpost text, pictures, links and the install link for judges: [video and submis
 | `Airspace` | [Airspace](https://github.com/Ken-Kanike/Airspace) | Everyone. A copy of `airspace/` |
 | `airspace-crew-runs` | None | Only on Junaid's computer |
 
-**Update the public repository:** commit here, run `node tools/publish.mjs`, read the list of changes, then commit and push in `Airspace`. The script leaves out three work notes. It stops if it finds something private, such as a key, a personal email address, a site name or the install link.
+**Update the public repository:** commit here, run `node tools/publish.mjs`, read the list of changes, then commit and push in `Airspace`. The script leaves out three work notes. It stops if it finds something private, such as a key, a personal email address, a site name or another install link.
 
 **Release the scanner:** raise the version, then push a tag such as `v1.0.1` in the public repository. GitHub tests it, packs it and publishes it.
 
@@ -270,11 +274,11 @@ Devpost text, pictures, links and the install link for judges: [video and submis
 
 | Forge environment | Version | Used by |
 |---|---|---|
-| production | 2.0.0 | Anyone with the install link. Not installed anywhere yet |
-| development | 2.11.0 | Junaid's site |
+| production | 3.1.0 | Anyone with the install link. Not installed anywhere yet |
+| development | 3.2.0 | Junaid's site |
 | dhruv | Own copy | Dhruv's site |
 
-**The install link stays private until 12 to 24 hours before we submit.** Until then, only Dhruv uses it, for his test. It is stored only in this repository. The app ID is public, and Atlassian says an app can also be installed by its ID, so the link is not a lock.
+**The install link is public since December 20**, on the website and in the public README.
 
 **Marketplace:** not before the contest is over. Submitting the app there switches the install link off. Listing also needs a billing account and a partner agreement.
 

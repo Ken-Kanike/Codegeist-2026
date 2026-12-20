@@ -84,6 +84,20 @@ figcaption { margin-top: 12px; color: var(--soft); }
 .cmd button { flex: none; min-height: 50px; padding: 4px 20px 2px; border: 0; background: none; color: var(--teal); font: 700 15px Overpass, "Segoe UI", sans-serif; cursor: pointer; }
 .cmd button:hover { text-decoration: underline; }
 
+.pale { background: #eef2f9; }
+.navy figcaption { color: #c9d3e6; }
+#agents p code, #agents figcaption code { color: var(--teal); }
+#rovo .list { margin-bottom: 20px; }
+.chats { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start; }
+#rovo figure img { border: 1px solid var(--line); background: #fff; }
+.what { margin: 0 0 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.what div { border-top: 4px solid var(--navy); padding-top: 14px; }
+.what dt, .tools dt { font-weight: 700; }
+.what dt { font-size: 20px; }
+.what dd, .tools dd { margin: 4px 0 0; color: var(--soft); }
+.tools { margin: 0 0 20px; }
+.tools div { padding: 12px 0; border-top: 1px solid var(--line); }
+.tools dt { font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace; font-size: 16px; }
 .list { margin: 0; padding: 0; list-style: none; }
 .list li { padding: 14px 0; border-top: 1px solid var(--line); }
 
@@ -99,7 +113,8 @@ figcaption { margin-top: 12px; color: var(--soft); }
 .page li { margin-bottom: 8px; }
 
 @media (max-width: 900px) {
-  .split, .get, .shots { grid-template-columns: minmax(0, 1fr); }
+  .chats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .split, .get, .shots, .what { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 @media (max-width: 680px) {

@@ -16,7 +16,7 @@ Welcome back. Airspace has grown a lot since you built the screens. This guide t
 | [8](#part-8-build-on-it) | Build on it, on your own branch | As long as you like |
 | [9](#part-9-post-the-submission) | Post the submission | Later, when Junaid says so |
 
-Junaid is still building, so some things will change. Testing now still helps: the earlier we find a problem, the easier it is to fix. Part 3 is the most important, because nobody has tested the judges' install link yet.
+The app is finished and released. Part 3 is the most important, because nobody has tested the judges' install link yet.
 
 Keep [DHRUV-REPORT.md](DHRUV-REPORT.md) open and write into it as you go.
 
@@ -24,7 +24,7 @@ Keep [DHRUV-REPORT.md](DHRUV-REPORT.md) open and write into it as you go.
 
 Do these in order. Do not look at the code yet.
 
-- [ ] **Watch the demo video:** [video/airspace-demo-draft.mp4](video/airspace-demo-draft.mp4) (2 minutes). On GitHub, use the download button. It is a first overview with a computer voice. We will make it again at the end.
+- [ ] **Watch the demo video:** [video/airspace-demo-draft.mp4](video/airspace-demo-draft.mp4) (2 minutes). On GitHub, use the download button. It is a first overview. The final video comes last.
 - [ ] **Read the website** like a stranger: https://ken-kanike.github.io/Airspace/
 - [ ] **Read the [public README](https://github.com/Ken-Kanike/Airspace)**. This is what judges see.
 - [ ] **Read the [complete documentation](DOCUMENTATION.md)**, sections 1 to 7. Skim the rest.
@@ -221,7 +221,7 @@ When it is ready, open a pull request and write: what it does, how you tested it
 
 ## Part 9: post the submission
 
-**Not yet.** We are still building, and the video will be made again. Start when Junaid tells you that the video is final.
+Start when Junaid has approved the video, and when part 3 worked.
 
 - [ ] Upload the video to YouTube as **Public**, with the caption file and the [thumbnail](airspace/media/thumbnail.png)
 - [ ] Fill in Devpost with Junaid, from [video and submission](airspace/docs/06-video-and-submission.md)

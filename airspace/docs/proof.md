@@ -35,6 +35,9 @@ Dates show when the team recorded each check. All dates are in December 2026. A 
 | 18 | Run two agents, then three, with a person accepting | Both runs merged cleanly and passed the merged tests. | [Runs with-14 and with-15](trial-results.md) · [Human decision](05-testing.md#checked-on-a-live-site) |
 | 18 | Install version 1.0.0 from a fresh clone and repeat on GitHub Linux | Both passed 148 tests and the merge proof. | [Release checks](05-testing.md#release-checks) |
 | 18 | Install the released scanner and open the website links | All four scanner commands worked and the links opened. | [Release checks](05-testing.md#release-checks) |
+| 20 | Land code that breaks an accepted agreement, then the right code | The first try was refused, with both shapes on the page. Then both plans landed. | [Refused in Jira](../media/8-refused-in-jira.png) · [Record](05-testing.md#checked-on-a-live-site) |
+| 20 | Reject an agreement | The plan stayed on hold. | [Record](05-testing.md#checked-on-a-live-site) |
+| 20 | Report stored account ids to Atlassian | Atlassian accepted the report. | [Record](05-testing.md#checked-on-a-live-site) |
 
 ## Real agent trials
 
@@ -43,7 +46,7 @@ The [run log](trial-results.md) covers December 17–18, 2026. The sample was sm
 | Setup | Finished runs passing merged tests | Unfinished | Evidence |
 |---|---:|---:|---|
 | Without Airspace | 0 of 7 | 1 | [Failing merge](../media/1-without-airspace.png) · [Run log](trial-results.md) |
-| With Airspace | 7 of 8 | 7 | [Agents working](../media/4-agents-with-airspace.png) · [Run log](trial-results.md) |
+| With Airspace | 7 of 8 | 7 | [Two agents](../media/4-agents-with-airspace.png) · [Three agents](../media/7-three-agents.png) · [Run log](trial-results.md) |
 
 **One coordinated merge still failed.** In [with-9](trial-results.md), a caller landed against the old signature before the proposal arrived. The team changed the landing rule. The later run `with-13` passed. The original failure stays in the count.
 
@@ -53,4 +56,4 @@ From the `airspace` app directory, run `npm run proof`. The [proof script](../de
 
 ## Still open
 
-The [live checklist](05-testing.md#checked-on-a-live-site) leaves rejection, hidden work items across two accounts and a fresh production installation unverified. Reading plans from Codex also leaves the full Claude Code and Codex run open.
+The [live checklist](05-testing.md#checked-on-a-live-site) leaves hidden work items across two accounts and a fresh production installation unverified. Reading plans from Codex also leaves the full Claude Code and Codex run open.

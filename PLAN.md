@@ -39,18 +39,19 @@ Junaid decided on December 20: production release yes, but only after everything
 | # | What | Who |
 |---|---|---|
 | B1 | [x] Test everything, look for bugs, loopholes and security problems, and fix them. Done on December 20 | Claude |
-| B2 | Final testing on the development site. Take new pictures of the changed agreement card | Junaid |
+| B2 | [x] Final testing on the development site. Take new pictures of the changed agreement card | Junaid |
+| B3 | [x] Rovo made up repository names when nobody named one. Airspace now tells it the real ones. Found by Junaid | Claude |
 
 ### C. After B, up to the submission
 
 | # | What | Who |
 |---|---|---|
-| C1 | Release to production | Claude |
+| C1 | [x] Release to production | Claude |
 | C2 | Install from the judges' link on a site without Airspace, and follow path 1. **Nobody has done this yet. We do not submit before it works** | Dhruv |
-| C3 | Website: **ask Junaid first, he has changes.** Then add the official install link under "Get Airspace" | Claude |
-| C4 | Public README and judge instructions: the same link, the demo, the new pictures | Claude |
-| C5 | Copy code and documents into the `Airspace` folder next to this one, with `tools/publish.mjs`. Read the list of changes, commit, push, tag the new version | Claude |
-| C6 | Open the website, the demo, the install link, the README and the scanner download, and check that each one works | Claude |
+| C3 | [x] Website: **ask Junaid first, he has changes.** Then add the official install link under "Get Airspace" | Claude |
+| C4 | [x] Public README and judge instructions: the same link, the demo, the new pictures | Claude |
+| C5 | [x] Copy code and documents into the `Airspace` folder next to this one, with `tools/publish.mjs`. Read the list of changes, commit, push, tag the new version | Claude |
+| C6 | [x] Open the website, the demo, the install link, the README and the scanner download, and check that each one works | Claude |
 | C7 | Make the final video, with the better voice and the new pictures | Claude |
 | C8 | Upload the video and fill in Devpost | Dhruv and Junaid |
 | C9 | Open every link in a private window, then submit. Closes Tuesday, December 22, 20:00 UTC | Both |
@@ -253,7 +254,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 
 ## 7. Product checklist
 
-**Built and tested offline (163 tests pass)**
+**Built and tested offline (165 tests pass)**
 
 - [x] Contract names, verdict rules, right of way, agreements, landing check
 - [x] Compatible changes: old calls keep working, so no hold

@@ -4,7 +4,7 @@
 
 ## Automatic
 
-`npm run verify` runs all of these. State on December 20, 2026: 163 tests pass, proof holds.
+`npm run verify` runs all of these. State on December 20, 2026: 165 tests pass, proof holds.
 
 | File | Covers |
 |---|---|
@@ -42,7 +42,23 @@ On December 18, on a real Jira site with the development version:
 - The pull request check fails on GitHub when a function is renamed without its callers, and names the callers.
 - Two and three real agents finished after a person accepted (`with-14` and `with-15` in the [results](trial-results.md)).
 
-Not checked live yet: rows 4 and 8 of the table, two different people, and the production version. Automatic tests cover rows 4 and 8.
+On December 20, on the same site with development version 3.0.0:
+
+| Check | Result |
+|---|---|
+| An agent files two clashing plans through MCP | First **clear**, then **hold** |
+| A person presses **Accept** | Both clear, the landing order turns around |
+| `finish-plan` with code that breaks the agreement | Refused. The page shows the [agreed and the real shape](../media/8-refused-in-jira.png) |
+| `finish-plan` for the work that relies on it, too early | Refused, it has to wait |
+| `finish-plan` with the right code, then for the other work | Both landed |
+| Sample data, then **Reject** | `SAMPLE-12` stays on hold |
+| Dark mode | Readable, also the new picture of a hold |
+| Weekly report of stored account ids | Accepted by Atlassian |
+| Rovo: "What is in progress in our repository?" | **Failed first.** Rovo made up repository names and said that nothing was in progress. Now Airspace names the repositories that have work, also when a name is wrong. Checked live through MCP, not yet again in Rovo chat |
+
+On the same day, a random test made 121,760 calls to the real service code, with 2,691 clashes. Every clash was held, no account id or hidden work item appeared in a reply, and nobody could land the plan of someone else. Before that it found one mistake: the reply to **Accept** and **Reject** could name hidden work. That is fixed and has its own test.
+
+Not checked live yet: row 8 of the table, two different people, and an installation of the production version. Automatic tests cover row 8.
 
 ### Recorded checks
 
@@ -55,6 +71,8 @@ These dates indicate when the team recorded the observations. These are written 
 - December 18, 2026. The team checked the icon and landing order in Jira. The agent runs `with-14` and `with-15` included a human decision.
 
 ### Release checks
+
+On December 20, 2026, for version 1.1.0: 165 tests and the proof passed, and the app was released to production as Forge version 3.1.0. The install page opened. Nobody has installed that version on a site yet.
 
 On December 18, 2026, the team recorded a fresh install, 148 passing tests and a successful proof for version 1.0.0. The same checks passed on GitHub's Linux runner. All four commands worked with the released scanner. The website and its links opened.
 

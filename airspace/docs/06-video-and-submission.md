@@ -6,12 +6,12 @@ Claude prepares everything on this page. Dhruv posts it. Junaid approves it firs
 
 | Item | Where | State |
 |---|---|---|
-| Demo video, about 2:10, with captions | [First overview](../../video/airspace-demo-draft.mp4). `python video/make.py` makes it | Will be made again when the app is finished |
+| Demo video, with captions | [First overview](../../video/airspace-demo-draft.mp4). `python video/make.py --voice edge` makes the final one | Made last, when Junaid says so |
 | Caption file | [Captions](../../video/airspace-demo-draft.srt) | Made together with the video |
 | Thumbnail 1280 x 720 and screenshots 3:2 | `airspace/media/` | Ready |
 | Logo | `airspace/media/logo.png` | Ready |
-| Devpost text | Below | Ready, links missing |
-| Testing instructions | [For judges](07-judge-instructions.md) | Ready, install link missing |
+| Devpost text | Below | Ready, video link missing |
+| Testing instructions | [For judges](07-judge-instructions.md) | Ready |
 
 The [official rules](https://codegeist2026.devpost.com/rules) win over this page.
 
@@ -31,7 +31,9 @@ The words are in `video/script.json`. The pictures come from real material only:
 | Agents side by side, without Airspace | The log of run `without-8` |
 | Agents side by side, with Airspace | The log of run `with-14`, marked as a replay |
 | Git history and test results | `git log` and `npm test` in the merged code of these two runs |
-| Jira and Rovo | Screenshots of the live site, taken by Junaid during run `with-14` |
+| Three agents | Screenshots of the replay of run `with-7` in the terminal |
+| Jira | Screenshots of the live site, taken by Junaid during the final test on December 20 |
+| Rovo | Screenshots of the live site: two from run `with-14`, three with sample data on December 20 |
 | Pull request check | Screenshot of the real run on GitHub, for a break we made on purpose |
 
 `node video/data.mjs <folder of runs>` reads the runs again. `python video/make.py --stills` makes one picture for each sentence, to check it quickly.
@@ -50,7 +52,9 @@ Rules: never stage a result, say when it is a replay, show no email address, tok
 | Install link | [Install Airspace](https://developer.atlassian.com/console/install/eb2f16bb-7b70-4ad4-8b74-440f247c69a1?signature=AYABeHuSnjNWHaJsV%2BeTH2YfqKIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJxF7Gikt1DCl0Pa9dNch9wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMfMu6x6CYEDtkKEUgIBEIA7xneBgD61AEhUz3NfwudXgIQmL9TwtfpCroM%2Fa7TgZXn5Jcy0WUUov%2FF7dOULrV68Ftz%2FySYWvc2atsEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGrH91%2Fu%2FaoU22M8wDwNME9AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFatGPvksHCOMbFJyAgEQgDslGGBdlIC3EifmtzyB%2Fb7iutUIvZvmfT8P7k0GZpE%2F2hi%2F6Ta5VHnYOeUVSpfziyAKEH7QqA7yny6dywAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASrtXzLVDF7FSMnYT0Ix2ecAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy3NwHHarc47YUFaA8CARCAO6V7KqY9g25hFfHW%2B0JjfbMtT3MG4ukW8ks%2FrY7R%2BULFzEUYYPkwtpePzy0qN%2FUbxRDWP0KSayOMG0%2BcAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIiAhyNf6hv6atLDlOGOw1n%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJOQmfIWPF6GZc0QhdKMnVJVhPZ%2Fp4R4ucxgRT3KOmSbs6gMxhHwpWw7umDygrkC8AJckM9ubY6vJg9glYtlOIc%2FB4%3D&product=jira) |
 | Video | Missing. Comes from YouTube |
 
-**The install link stays private until 12 to 24 hours before we submit** (Junaid, December 18). Then it goes on the website and into the public README. `tools/publish.mjs` blocks it until then, so that rule has to change on that day. Until then, only Dhruv uses it, for his test, and it goes only into the Devpost fields that just the judges can see. Check first whether the project page on Devpost would show that field to everyone.
+The install link went public on December 20, on the website and in the public README (Junaid). `tools/publish.mjs` lets through this one link only.
+
+**Pictures for the gallery**, in this order: `2-hold-in-jira`, `7-three-agents`, `3-accepted`, `8-refused-in-jira`, `rovo-agent`, `rovo-sample`, `1-without-airspace`, `5-results`, `6-pull-request-check`, `demo-desktop`.
 
 ## Claims we may use
 
@@ -83,6 +87,16 @@ Use these words or weaker ones. Nothing stronger.
 
 **What it does.** Before coding, an agent files a plan in Airspace: what it will change and what it relies on. Airspace answers clear, caution or hold. On a hold, the agents agree on the new shape, a person accepts it in Jira, and both keep working. Before merging, Airspace compares the real code with the agreement. If they differ, the work does not land, and Jira shows both shapes side by side.
 
+**In Jira.** The Airspace page shows every plan with its verdict, a safe landing order, and the history step by step. People accept or reject a new shape there. **Load sample data** shows a hold without any AI tool. A panel on each work item shows its verdict and the next step, and lets a person withdraw a plan whose agent has given up.
+
+**With Rovo.** The app brings its own Rovo agent, Airspace Controller. Three buttons open it with the question already asked: **Ask Rovo why** explains a hold, **Help me decide** compares both choices, and **Give me a summary** covers the repository. You can also ask in your own words. It explains and can propose a new shape. It cannot accept, reject or change a verdict.
+
+**With coding agents.** Five tools work through Atlassian's MCP server: `file-plan`, `check-plan`, `list-plans`, `propose-agreement` and `finish-plan`. No tool can accept an agreement.
+
+**On your machine.** A scanner maps code, shows what a branch changed, checks who still relies on it, and rehearses merges in a throwaway copy. It also runs on every pull request.
+
+The [full list](https://github.com/Ken-Kanike/Airspace/blob/main/docs/features.md) explains every feature and every button.
+
 Anyone can try the main idea [in the browser](https://ken-kanike.github.io/Airspace/demo.html), without Jira: accept an agreement, land code that breaks it, and repair it. The demo runs the same rules as the app, with simulated code changes.
 
 **How we built it.** Forge, with one `rovo:mcp` module exposing five tools, a Rovo agent, an open `SKILL.md`, UI Kit screens and Forge storage. Verdicts come from fixed, tested rules that read signatures and tell a breaking change from a harmless one. Airspace also works out a safe landing order for all plans. A local scanner for TypeScript, JavaScript and Python checks the finished code, checks pull requests, and rehearses merges in a throwaway copy. No outside servers and no AI keys.
@@ -92,6 +106,7 @@ Anyone can try the main idea [in the browser](https://ken-kanike.github.io/Airsp
 - Our first rules held every signature change, also harmless ones such as a new optional parameter. Now Airspace reads both signatures and holds only what breaks old calls. When it cannot read one, it counts as breaking.
 - Real agents found a gap our tests had missed. In 2 of our first 3 runs with Airspace, one agent landed code for the old shape while the new shape was still waiting for a person. Now work cannot land until that is decided. Later, in run `with-9`, both agents landed and the merged tests failed, because the second one never heard about code that had landed a moment earlier. That run is in our results, and the rule that catches it is in the app. In run `with-13` the same thing happened again, and the rule caught it.
 - Three runs got stuck after a person had accepted. The agents had built exactly the agreed shape, but our check called it broken, because of one semicolon. The agents told us so in their reports. No test of ours had looked at that.
+- We asked our Rovo agent "What is in progress in our repository?" It made up repository names and answered "nothing". Now Airspace tells it which repositories have work, and corrects a wrong name.
 - Two agents can file at the same instant. Each write is accepted only if nobody else wrote first. Otherwise Airspace judges again.
 
 **Accomplishments.** We tested with real Claude Code sessions, each in its own copy of the code. Without Airspace, 0 of 7 finished runs passed all tests after the merge. With Airspace, 7 of 8 did. The sample is small and the tasks were designed to clash, so this is not a general rate. Seven more runs with Airspace did not finish, three of them because of our own mistake, which we fixed. Every run is in the repository, also the bad ones.

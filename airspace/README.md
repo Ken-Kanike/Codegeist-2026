@@ -19,6 +19,7 @@
 <p align="center">
   <a href="https://ken-kanike.github.io/Airspace/">Website</a> ·
   <a href="#get-started">Get started</a> ·
+  <a href="docs/features.md">Features</a> ·
   <a href="#the-scanner">Scanner</a> ·
   <a href="#documentation">Documentation</a> ·
   <a href="https://ken-kanike.github.io/Airspace/privacy.html">Privacy</a> ·
@@ -65,9 +66,42 @@ On a hold, only the later plan waits. The earlier one keeps its right of way.
 
 ![After a person accepts, both plans are clear and the landing order turns around](media/3-accepted.png)
 
+## The Airspace page in Jira
+
+| Button | What it does |
+|---|---|
+| **Load sample data** | Adds two sample plans that clash, so you can try everything without an AI tool |
+| **Accept** | Sets the new shape an agent proposed. All affected plans are judged again |
+| **Reject** | Refuses it. The plan stays on hold, and its agent can propose another shape |
+| **Ask Rovo why** | On every plan that is on hold: Rovo explains what is in the way, and how to go on |
+| **Help me decide** | Rovo compares the old and the new shape, and says what follows from each choice |
+| **Give me a summary** | Rovo sums up who works on what, what is blocked, and what should land next |
+| **Refresh** | Loads the board again at once. It also refreshes by itself every 15 seconds |
+| **Show all** | The whole history: every plan, proposal, decision, refusal and landing |
+| **Withdraw plan** | In the panel of a work item: takes a plan off the board when its agent has given up |
+| **Connect your agent** | The setup for Claude Code, Codex and Cursor, ready to copy |
+
+When code breaks an agreement, it does not land, and the page shows both shapes:
+
+![The agreed shape next to the shape found in the code](media/8-refused-in-jira.png)
+
+## The Rovo agent
+
+**Airspace Controller** comes with the app. The three Rovo buttons open it with the question already asked. You can also find it in Rovo chat and ask in your own words.
+
+| Ask in your own words | Or press **Ask Rovo why** |
+|---|---|
+| ![The start page of Airspace Controller with questions to choose from](media/rovo-agent.png) | ![Rovo explains why a sample work item is on hold, and names two ways forward](media/rovo-sample.png) |
+
+It reads the live board, and it can propose a new shape for you. It cannot accept, reject or change a verdict. Only a person accepts.
+
+**[Everything in Airspace](docs/features.md)** lists every feature: the rules, the five MCP tools, the scanner, the plan reminder and more.
+
 ## Results with real AI agents
 
-Real Claude Code sessions got tasks that clash, each in its own copy of the code.
+Real Claude Code sessions got tasks that clash, each in its own copy of the code. This is a replay of run `with-7`, with three agents:
+
+![Three agents side by side. Two are put on hold, wait, adapt and land. All tests pass after the merge](media/7-three-agents.png)
 
 | | Finished runs | Merged tests passed |
 |---|---|---|
@@ -124,7 +158,7 @@ codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-
 |---|---|
 | `file-plan` | Before coding: what will change, and what the work relies on |
 | `check-plan` | The current verdict, and what has to land first |
-| `list-plans` | All work in progress in a repository |
+| `list-plans` | All work in progress in a repository, or the repositories that have any |
 | `propose-agreement` | On a hold: the exact new shape |
 | `finish-plan` | Before merging: compares the real code with the promise |
 
@@ -186,6 +220,7 @@ forge install
 | File | What is in it |
 |---|---|
 | [Judge instructions](docs/07-judge-instructions.md) | Try it in Jira, with or without an AI agent |
+| [Everything in Airspace](docs/features.md) | Every feature and every button |
 | [Product spec](docs/01-product-spec.md) | What we build and why |
 | [Architecture](docs/02-architecture.md) | How it works inside, every rule, security |
 | [Frontend guide](docs/04-frontend-guide.md) | The screens |

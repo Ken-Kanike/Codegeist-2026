@@ -84,7 +84,7 @@ The sample is small and the tasks were designed to clash, so this is not a gener
 | Public repository | Version 1.0.0. A fresh clone installs and passes its tests |
 | Scanner download | Installed from the public link, and all four commands work |
 | Website | Online |
-| Video | [First overview](video/airspace-demo-draft.mp4) with a computer voice. Made again when the app is finished |
+| Video | [First overview](video/airspace-demo-draft.mp4) from December 18. The final video is made last, when Junaid says so |
 
 The open work is in [Junaid's pending tasks](JUNAID.md) and [What is left](PLAN.md#what-is-left).
 
