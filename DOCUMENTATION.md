@@ -181,7 +181,7 @@ On the developer's machine:  cli/airspace.mjs  reads code, prints contract names
 | `src/` | about 2,500 | App: rules, service, storage, screens |
 | `cli/` | about 600 | Scanner |
 | `demo/` | about 870 | Proof with git, agent runner, replay |
-| `tests/` | about 1,330 | 162 tests |
+| `tests/` | about 1,330 | 163 tests |
 
 - **Platform:** Atlassian Forge, Node.js 24, Forge UI Kit screens, Forge storage.
 - **No lost updates:** each repository is one document with a revision number. A write counts only if nobody else wrote first. Otherwise Airspace loads again and judges again.
@@ -207,7 +207,7 @@ Public privacy page: https://ken-kanike.github.io/Airspace/privacy.html
 
 ## 10. Tests
 
-`npm run verify` checks the types, runs 162 tests and proves the problem with real git merges. [Testing](airspace/docs/05-testing.md) lists what each file covers.
+`npm run verify` checks the types, runs 163 tests and proves the problem with real git merges. [Testing](airspace/docs/05-testing.md) lists what each file covers.
 
 | Checked on the live development version | Result |
 |---|---|

@@ -27,7 +27,7 @@
 
 ## Decisions only you can make
 
-A and C are still open. Nothing of them has been done. B is decided.
+All three are decided. A and C got a yes on December 20: the permission, the release after everything else is finished, and the better voice.
 
 ### A. Permission and release
 

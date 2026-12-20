@@ -15,7 +15,7 @@ If another document disagrees with this page about the goal or the status, this 
 
 State: December 20, 2026. Finished work is in the [complete documentation](DOCUMENTATION.md). Dhruv's pull request 3 was reviewed and tested on December 20.
 
-Claude works through A without asking, then stops once at B. Nothing in production changes before B, and nothing public before C4.
+Claude works through A without asking, then stops once at B. Nothing in production changes before B, and nothing public before C3.
 
 ### A. Claude, alone, in this order
 
@@ -29,17 +29,17 @@ Claude works through A without asking, then stops once at B. Nothing in producti
 | A6 | Jira: show the agreed and the actual shape when a landing is refused | [x] Tests pass, hidden work stays hidden |
 | A7 | Link the demo and the proof page from the README and the judge instructions | [x] Every link works |
 | A8 | Run everything again, push `main`, deploy to the development site | [ ] `npm run verify` passes, Forge accepts it |
-| A9 | Update the Devpost text, the documentation and the video script | [ ] Only claims we may use |
-| A10 | Prepare the release: version, public copy, a new draft of the video | [ ] Only B is missing |
+| A9 | Update the Devpost text, the documentation and the video script | [x] Only claims we may use |
+| A10 | Prepare the release: version, public copy | [x] Waits on the branch `release/1.1.0` |
 
-### B. Once, with Junaid, about 15 minutes
+### B. Final testing, with Junaid
 
-| # | What |
-|---|---|
-| B1 | Look at the Airspace page on the development site. Take new pictures of the changed agreement card |
-| B2 | Yes or no: production release |
-| B3 | Yes or no: the permission `report:personal-data` ([why](JUNAID.md#a-permission-and-release)) |
-| B4 | Yes or no: send the video text to Microsoft for a better voice. Without a yes, the Windows voice stays |
+Junaid decided on December 20: production release yes, but only after everything else is finished. Permission `report:personal-data` yes. Better voice from Microsoft yes. The video and the submission come last.
+
+| # | What | Who |
+|---|---|---|
+| B1 | Test everything, look for bugs, loopholes and security problems, and fix them | Claude |
+| B2 | Final testing on the development site. Take new pictures of the changed agreement card | Junaid |
 
 ### C. After B, up to the submission
 
@@ -47,15 +47,13 @@ Claude works through A without asking, then stops once at B. Nothing in producti
 |---|---|---|
 | C1 | Release to production | Claude |
 | C2 | Install from the judges' link on a site without Airspace, and follow path 1. **Nobody has done this yet. We do not submit before it works** | Dhruv |
-| C3 | Make the final video with the new pictures | Claude |
-| C4 | **Publish everything.** Junaid said yes on December 20, as the last step, once everything else is done. All of C4a to C4e | Claude |
-| C4a | Website: the official install link under "Get Airspace", instead of "find the link in our submission" | Claude |
-| C4b | Public README and judge instructions: the same link, the demo, the new pictures | Claude |
-| C4c | Copy code and documents into the `Airspace` folder next to this one, with `tools/publish.mjs`. Read the list of changes, commit, push | Claude |
-| C4d | Tag the new version, so the scanner download is the new one | Claude |
-| C4e | Open the website, the demo, the install link, the README and the scanner download, and check that each one works | Claude |
-| C5 | Upload the video and fill in Devpost | Dhruv and Junaid |
-| C6 | Open every link in a private window, then submit. Closes Tuesday, December 22, 20:00 UTC | Both |
+| C3 | Website: **ask Junaid first, he has changes.** Then add the official install link under "Get Airspace" | Claude |
+| C4 | Public README and judge instructions: the same link, the demo, the new pictures | Claude |
+| C5 | Copy code and documents into the `Airspace` folder next to this one, with `tools/publish.mjs`. Read the list of changes, commit, push, tag the new version | Claude |
+| C6 | Open the website, the demo, the install link, the README and the scanner download, and check that each one works | Claude |
+| C7 | Make the final video, with the better voice and the new pictures | Claude |
+| C8 | Upload the video and fill in Devpost | Dhruv and Junaid |
+| C9 | Open every link in a private window, then submit. Closes Tuesday, December 22, 20:00 UTC | Both |
 
 **Good to have, only if C is finished:** the two-person check with a hidden work item, Codex against Claude Code, Cursor, Firefox, a real phone.
 
@@ -255,7 +253,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 
 ## 7. Product checklist
 
-**Built and tested offline (162 tests pass)**
+**Built and tested offline (163 tests pass)**
 
 - [x] Contract names, verdict rules, right of way, agreements, landing check
 - [x] Compatible changes: old calls keep working, so no hold
