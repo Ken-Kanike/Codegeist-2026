@@ -28,6 +28,9 @@ export interface PlanReply extends Assessment {
 export type PublicAgreement = Omit<Agreement, 'decidedBy'>;
 const publicAgreement = ({ decidedBy: _, ...rest }: Agreement): PublicAgreement => rest;
 
+/** Repositories described in full when nobody names one. The others are listed by name. */
+const OVERVIEW = 8;
+
 /** One implementation behind the MCP tools, the Rovo agent and the Jira screens. */
 export function createService(store: BoardStore, jira: JiraPort, clock: () => number = Date.now) {
   const reply = async (board: Board, plan: Plan): Promise<PlanReply> => {
@@ -46,6 +49,33 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
     );
   };
 
+  /** Rules explain themselves with keys of other work. Those must not reach someone who cannot see it, also not in an error. */
+  const guarded = async <T>(repo: string, run: () => Promise<T>): Promise<T> => {
+    try {
+      return await run();
+    } catch (error) {
+      if (!(error instanceof AirspaceError)) throw error;
+      throw new AirspaceError(jira.redact(error.message, await jira.hiddenKeys(await store.read(repo))));
+    }
+  };
+
+  /** Asked before anything else, so no answer tells a stranger whether a hidden work item has a plan. */
+  const mustSee = async (repo: string, workItem: string, accountId: string) => {
+    const plan = (await store.read(repo)).plans.find((p) => p.workItem === workItem);
+    if (!plan?.sample && plan?.ownerId !== accountId) await jira.getSummary(workItem);
+  };
+
+  /** Adds the reasons for a verdict, and whether the caller filed the plan. */
+  const explained = async <P extends { workItem: string }>(repo: string, plans: P[], accountId: string) => {
+    const board = prune(await store.read(repo), clock());
+    const hidden = await jira.hiddenKeys(board);
+    return plans.map((p) => {
+      const plan = board.plans.find((other) => other.workItem === p.workItem);
+      const reasons = plan?.status === 'active' ? assess(board, plan, clock()).findings.filter((f) => f.level !== 'clear') : [];
+      return { ...p, filedByYou: plan?.ownerId === accountId, why: jira.redact(reasons.slice(0, 3).map((f) => f.brief), hidden) };
+    });
+  };
+
   return {
     async filePlan(input: Input, accountId: string): Promise<PlanReply> {
       const now = clock();
@@ -62,11 +92,11 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
         throw new AirspaceError('An empty plan protects nobody. List files, changes or reliesOn.');
       }
       const summary = await jira.getSummary(workItem);
-      const { board, plan } = await store.update(repo, (current) => {
+      const { board, plan } = await guarded(repo, () => store.update(repo, (current) => {
         const filed = filePlan(current, { ...draft, summary }, now);
         const next = recordFiled(filed.board, filed.plan, now);
         return { board: next, result: { board: next, plan: filed.plan } };
-      });
+      }));
       return reply(board, plan);
     },
 
@@ -95,27 +125,52 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
     },
 
     /**
-     * For the tools. People say "our repository" without a name, and an AI then makes one up.
-     * So an empty or unknown name is answered with the repositories that really have work.
+     * For the list-plans tool. People say "our repository" without a name, and an AI then makes one up.
+     * So without a name, or with a wrong one, the answer covers the repositories that really have work.
      */
-    async overview(input: Input) {
+    async overview(input: Input, accountId: string) {
       const named = String(input.repo ?? '').trim();
       if (named) {
         const view = await this.listPlans({ repo: named });
-        if (view.plans.length || view.hiddenPlans) return view;
+        if (view.plans.length || view.hiddenPlans) return { ...view, plans: await explained(view.repo, view.plans, accountId) };
       }
-      const names = (await store.list()).slice(0, 20);
-      const boards = await Promise.all(names.map((name) => store.read(name)));
+      const boards = await Promise.all((await store.list()).map(async (repo) => prune(await store.read(repo), clock())));
       // Landed plans are kept for a week, but they are not work in progress.
-      const repositories = names.filter((_, i) => prune(boards[i]!, clock()).plans.some((p) => p.status === 'active'));
-      const only = repositories[0];
-      if (!named && only && repositories.length === 1) return this.listPlans({ repo: only });
+      const busy = boards.filter((board) => board.plans.some((p) => p.status === 'active'));
+      const repositories = await Promise.all(busy.slice(0, OVERVIEW).map(async ({ repo }) => {
+        const view = await this.listPlans({ repo });
+        const active = view.plans.filter((p) => p.status === 'active');
+        return {
+          repo,
+          plans: (await explained(repo, active, accountId)).map(({ workItem, summary, verdict, filedByYou, why }) => ({ workItem, summary, verdict, filedByYou, why })),
+          hiddenPlans: busy.find((board) => board.repo === repo)!.plans.filter((p) => p.status === 'active').length - active.length,
+          waitsForAPerson: view.agreements.filter((a) => a.status === 'proposed').map(({ contract, shape, proposedBy }) => ({ contract, shape, proposedBy })),
+          landingOrder: view.landingOrder,
+        };
+      }));
       return {
         repositories,
-        nextStep: !repositories.length
-          ? 'No repository has work in progress.'
-          : `${named ? 'Nothing is in progress in the repository you named. ' : ''}These repositories have work in progress, the latest first. Call list-plans again with one of these names. Never make up a name.`,
+        ...(busy.length > OVERVIEW ? { moreRepositories: busy.slice(OVERVIEW).map((board) => board.repo) } : {}),
+        nextStep: `${named ? `There are no plans for ${cleanText(named, 100)}. ` : ''}${busy.length ? 'This is all work in progress, the latest repository first. Use only these repository names.' : 'No repository has work in progress.'}`,
       };
+    },
+
+    /** For the check-plan tool. Without a repository, it looks for the work item in all of them. */
+    async findPlan(input: Input): Promise<PlanReply & { repo: string }> {
+      const named = String(input.repo ?? '').trim();
+      if (named) return { repo: normalizeRepo(named), ...(await this.checkPlan(input)) };
+      const workItem = normalizeWorkItem(input.workItem);
+      const found: { repo: string; plan: Plan }[] = [];
+      for (const repo of await store.list()) {
+        const plan = prune(await store.read(repo), clock()).plans.find((p) => p.workItem === workItem);
+        if (plan) found.push({ repo, plan });
+      }
+      if (!found.some(({ plan }) => plan.sample)) await jira.getSummary(workItem);
+      const active = found.filter(({ plan }) => plan.status === 'active');
+      const matches = active.length ? active : found;
+      if (!matches[0]) throw new AirspaceError(`${workItem} has no plan in any repository. An agent files one with file-plan.`);
+      if (matches.length > 1) throw new AirspaceError(`${workItem} has a plan in ${matches.map((m) => m.repo).join(', ')}. Call check-plan again with one of these.`);
+      return { repo: matches[0].repo, ...(await this.checkPlan({ repo: matches[0].repo, workItem })) };
     },
 
     /** For the Jira page: the same, plus what happened. Agents do not need the history, so they do not pay for it. */
@@ -129,7 +184,9 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
     async proposeAgreement(input: Input, accountId: string) {
       const now = clock();
       const workItem = normalizeWorkItem(input.workItem);
-      const { board, agreement } = await store.update(normalizeRepo(input.repo), (current) => {
+      const repo = normalizeRepo(input.repo);
+      await mustSee(repo, workItem, accountId);
+      const { board, agreement } = await guarded(repo, () => store.update(repo, (current) => {
         const proposed = proposeAgreement(
           current,
           {
@@ -145,7 +202,7 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
         const { contract, parties } = proposed.agreement;
         const next = record(proposed.board, { at: now, type: 'proposed', workItem, contract, others: parties.filter((key) => key !== workItem) });
         return { board: next, result: { ...proposed, board: next } };
-      });
+      }));
       return jira.redact(
         {
           agreement: publicAgreement(agreement),
@@ -158,8 +215,10 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
     async finishPlan(input: Input, accountId: string): Promise<LandingReport & { nextStep: string }> {
       const now = clock();
       const workItem = normalizeWorkItem(input.workItem);
+      const repo = normalizeRepo(input.repo);
+      await mustSee(repo, workItem, accountId);
       const sentScan = input.scanned === true || String(input.actualChanges ?? '').trim() !== '';
-      const { board, report } = await store.update(normalizeRepo(input.repo), (current) => {
+      const { board, report } = await guarded(repo, () => store.update(repo, (current) => {
         const finished = finishPlan(
           current,
           { workItem, ownerId: accountId, ...(sentScan ? { actual: parseChanges(input.actualChanges, now) } : {}) },
@@ -167,7 +226,7 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
         );
         const next = recordFinish(finished.board, workItem, finished.report, now);
         return { board: next, result: { ...finished, board: next } };
-      });
+      }));
       const blockedBy = (...kinds: string[]) => report.items.some((i) => i.blocking && kinds.includes(i.result));
       const next = !report.landed
         ? blockedBy('broken', 'missing', 'undeclared')

@@ -57,29 +57,69 @@ describe('service', () => {
     expect(JSON.stringify(list)).not.toContain('SEC-1');
   });
 
-  it('names the real repositories when an agent does not know the name', async () => {
+  it('covers all work when nobody names a repository', async () => {
     const { service } = setup();
-    expect(await service.overview({})).toEqual({ repositories: [], nextStep: 'No repository has work in progress.' });
-    await service.filePlan({ repo, workItem: 'PAY-14', reliesOn: CALC }, 'a');
-    // Only one has work, so that must be the one.
-    expect(await service.overview({ repo: ' ' })).toMatchObject({ repo, plans: [{ workItem: 'PAY-14' }] });
-    await service.filePlan({ repo: 'acme/shop', workItem: 'SHOP-1', reliesOn: CALC }, 'a');
-    expect(await service.overview({})).toMatchObject({ repositories: [repo, 'acme/shop'] });
+    expect(await service.overview({}, 'ana')).toEqual({ repositories: [], nextStep: 'No repository has work in progress.' });
+    await service.filePlan({ repo, workItem: 'PAY-14', reliesOn: CALC }, 'ben');
+    await service.filePlan({ repo, workItem: 'PAY-12', changes: `${CALC} | signature | refund(a) ==> refund(o)` }, 'ana');
+    await service.proposeAgreement({ repo, workItem: 'PAY-12', contract: CALC, shape: 'refund(o)' }, 'ana');
+    await service.filePlan({ repo: 'acme/shop', workItem: 'SHOP-1', reliesOn: CALC }, 'ana');
+    const all = await service.overview({}, 'ana');
+    expect(all).toMatchObject({
+      repositories: [
+        {
+          repo,
+          plans: [
+            { workItem: 'PAY-14', verdict: 'caution', filedByYou: false },
+            { workItem: 'PAY-12', verdict: 'hold', filedByYou: true, why: [expect.stringMatching(/^PAY-14 relies on this today/)] },
+          ],
+          waitsForAPerson: [{ contract: CALC, shape: 'refund(o)', proposedBy: 'PAY-12' }],
+          landingOrder: { undecided: ['PAY-14'] },
+        },
+        { repo: 'acme/shop', plans: [{ workItem: 'SHOP-1', verdict: 'clear', why: [] }] },
+      ],
+    });
     // A made-up name is corrected instead of being answered with "nothing in progress".
-    expect(await service.overview({ repo: 'acme/platform-api' })).toMatchObject({ repositories: [repo, 'acme/shop'], nextStep: expect.stringMatching(/^Nothing is in progress/) });
-    expect(await service.overview({ repo: 'acme/shop' })).toMatchObject({ plans: [{ workItem: 'SHOP-1' }] });
+    const wrong = await service.overview({ repo: 'acme/platform-api' }, 'ana');
+    expect(wrong).toEqual({ ...all, nextStep: expect.stringMatching(/^There are no plans for acme\/platform-api\. This is all/) });
+    // With a right name, the full board and the reasons.
+    expect(await service.overview({ repo }, 'ana')).toMatchObject({ repo, plans: [{ workItem: 'PAY-14' }, { workItem: 'PAY-12', filedByYou: true, why: [expect.any(String)] }] });
     // Landed work is not in progress. Asking for it by name still shows it.
-    await service.finishPlan({ repo: 'acme/shop', workItem: 'SHOP-1', scanned: true }, 'a');
-    expect(await service.overview({})).toMatchObject({ repo });
-    expect(await service.overview({ repo: 'acme/shop' })).toMatchObject({ plans: [{ status: 'landed' }] });
+    await service.finishPlan({ repo: 'acme/shop', workItem: 'SHOP-1', scanned: true }, 'ana');
+    expect(await service.overview({}, 'ana')).toMatchObject({ repositories: [{ repo }] });
+    expect(await service.overview({ repo: 'acme/shop' }, 'ana')).toMatchObject({ plans: [{ status: 'landed' }] });
   });
 
-  it('says that work exists in a repository where all of it is hidden', async () => {
+  it('describes eight repositories and names the rest', async () => {
+    const { service } = setup();
+    for (let i = 1; i <= 10; i++) await service.filePlan({ repo: `acme/r${i}`, workItem: `PAY-${i}`, reliesOn: CALC }, 'a');
+    const all = await service.overview({}, 'a');
+    expect(all).toMatchObject({ moreRepositories: ['acme/r9', 'acme/r10'] });
+    expect('repositories' in all && all.repositories).toHaveLength(8);
+  });
+
+  it('counts hidden work in the overview, but never names it or who filed it', async () => {
     const { service } = setup({ hidden: ['SEC-1'] });
-    await service.filePlan({ repo, workItem: 'SEC-1', reliesOn: CALC }, 'a');
-    const reply = await service.overview({ repo });
-    expect(reply).toMatchObject({ hiddenPlans: 1, plans: [] });
-    expect(JSON.stringify(reply)).not.toContain('SEC-1');
+    await service.filePlan({ repo, workItem: 'SEC-1', reliesOn: CALC }, 'acct-ana');
+    await service.filePlan({ repo, workItem: 'PAY-2', changes: `${CALC} | remove` }, 'acct-ben');
+    for (const reply of [await service.overview({}, 'acct-ben'), await service.overview({ repo }, 'acct-ben'), await service.findPlan({ workItem: 'PAY-2' })]) {
+      expect(JSON.stringify(reply)).toContain('a work item you cannot see relies on this');
+      expect(JSON.stringify(reply)).not.toMatch(/SEC-1|acct-/);
+    }
+    expect(await service.overview({}, 'acct-ben')).toMatchObject({ repositories: [{ hiddenPlans: 1 }] });
+  });
+
+  it('finds a work item without a repository', async () => {
+    const { service } = setup();
+    await expect(service.findPlan({ workItem: 'PAY-1' })).rejects.toThrow('PAY-1 has no plan in any repository');
+    await service.filePlan({ repo, workItem: 'PAY-1', reliesOn: CALC }, 'a');
+    expect(await service.findPlan({ workItem: 'PAY-1' })).toMatchObject({ repo, workItem: 'PAY-1', verdict: 'clear' });
+    expect(await service.findPlan({ workItem: 'PAY-1', repo })).toMatchObject({ repo, workItem: 'PAY-1' });
+    await service.filePlan({ repo: 'acme/shop', workItem: 'PAY-1', reliesOn: CALC }, 'a');
+    await expect(service.findPlan({ workItem: 'PAY-1' })).rejects.toThrow('PAY-1 has a plan in acme/payments, acme/shop');
+    // Only one of them is still active, so that one is meant.
+    await service.finishPlan({ repo, workItem: 'PAY-1', scanned: true }, 'a');
+    expect(await service.findPlan({ workItem: 'PAY-1' })).toMatchObject({ repo: 'acme/shop', status: 'active' });
   });
 
   it('never returns account ids', async () => {

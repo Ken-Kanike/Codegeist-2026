@@ -14,6 +14,13 @@ describe('store', () => {
     expect((await forgeStore.read('a/b')).agreements.map((a) => a.id).sort()).toEqual(['1', '2', '3', '4']);
   });
 
+  it('says so when a board is too big to store, and keeps the old one', async () => {
+    const note = (length: number) => forgeStore.update('a/big', (b) => ({ board: { ...b, agreements: [{ id: 'x', note: 'é'.repeat(length) } as never] }, result: null }));
+    await note(1000);
+    await expect(note(120_000)).rejects.toThrow(/board of this repository is full/);
+    expect((await forgeStore.read('a/big')).agreements[0]?.note).toHaveLength(1000);
+  });
+
   it('lists live repositories from every page, latest first, and leaves out expired ones', async () => {
     const save = (repo: string, at: number) =>
       forgeStore.update(repo, () => ({ board: filePlan(emptyBoard(repo), { workItem: 'A-1', summary: '', ownerId: 'x', files: ['a'], changes: [], reliesOn: [] }, at).board, result: null }));

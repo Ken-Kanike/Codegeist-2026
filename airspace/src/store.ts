@@ -10,6 +10,8 @@ import { AirspaceError, Board } from './core/types';
 const ENTITY = 'board';
 const MAX_ATTEMPTS = 6;
 const MAX_PAGES = 10;
+/** Forge stores at most 240 KB in one value. */
+const MAX_BYTES = 230_000;
 
 interface Stored {
   repo: string;
@@ -54,6 +56,9 @@ export const forgeStore: BoardStore = {
       const { board, rev } = await load(repo);
       const { board: next, result } = change(board);
       const value: Stored = { repo, rev: rev + 1, doc: JSON.stringify(next) };
+      if (new TextEncoder().encode(value.doc).length > MAX_BYTES) {
+        throw new AirspaceError('The board of this repository is full. List fewer files and contracts, or let other plans land first.');
+      }
       try {
         if (rev === 0) {
           await kvs.entity<Stored>(ENTITY).set(keyOf(repo), value, { keyPolicy: 'FAIL_IF_EXISTS' });
