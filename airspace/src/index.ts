@@ -37,7 +37,7 @@ function tool(run: (payload: Payload, accountId: string) => Promise<unknown>) {
 // MCP tools and Rovo agent actions.
 export const filePlan = tool((p, who) => service.filePlan(p, who));
 export const checkPlan = tool((p) => service.checkPlan(p));
-export const listPlans = tool((p) => service.listPlans(p));
+export const listPlans = tool((p) => service.overview(p));
 export const proposeAgreementTool = tool((p, who) => service.proposeAgreement(p, who));
 export const finishPlan = tool((p, who) => service.finishPlan(p, who));
 

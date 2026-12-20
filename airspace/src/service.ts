@@ -94,6 +94,30 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
       return jira.redact({ repo: board.repo, plans, hiddenPlans: board.plans.length - plans.length, agreements: board.agreements.map(publicAgreement), landingOrder: visible }, hidden);
     },
 
+    /**
+     * For the tools. People say "our repository" without a name, and an AI then makes one up.
+     * So an empty or unknown name is answered with the repositories that really have work.
+     */
+    async overview(input: Input) {
+      const named = String(input.repo ?? '').trim();
+      if (named) {
+        const view = await this.listPlans({ repo: named });
+        if (view.plans.length || view.hiddenPlans) return view;
+      }
+      const names = (await store.list()).slice(0, 20);
+      const boards = await Promise.all(names.map((name) => store.read(name)));
+      // Landed plans are kept for a week, but they are not work in progress.
+      const repositories = names.filter((_, i) => prune(boards[i]!, clock()).plans.some((p) => p.status === 'active'));
+      const only = repositories[0];
+      if (!named && only && repositories.length === 1) return this.listPlans({ repo: only });
+      return {
+        repositories,
+        nextStep: !repositories.length
+          ? 'No repository has work in progress.'
+          : `${named ? 'Nothing is in progress in the repository you named. ' : ''}These repositories have work in progress, the latest first. Call list-plans again with one of these names. Never make up a name.`,
+      };
+    },
+
     /** For the Jira page: the same, plus what happened. Agents do not need the history, so they do not pay for it. */
     async board(input: Input) {
       const view = await this.listPlans(input);

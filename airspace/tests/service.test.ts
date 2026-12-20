@@ -57,6 +57,31 @@ describe('service', () => {
     expect(JSON.stringify(list)).not.toContain('SEC-1');
   });
 
+  it('names the real repositories when an agent does not know the name', async () => {
+    const { service } = setup();
+    expect(await service.overview({})).toEqual({ repositories: [], nextStep: 'No repository has work in progress.' });
+    await service.filePlan({ repo, workItem: 'PAY-14', reliesOn: CALC }, 'a');
+    // Only one has work, so that must be the one.
+    expect(await service.overview({ repo: ' ' })).toMatchObject({ repo, plans: [{ workItem: 'PAY-14' }] });
+    await service.filePlan({ repo: 'acme/shop', workItem: 'SHOP-1', reliesOn: CALC }, 'a');
+    expect(await service.overview({})).toMatchObject({ repositories: [repo, 'acme/shop'] });
+    // A made-up name is corrected instead of being answered with "nothing in progress".
+    expect(await service.overview({ repo: 'acme/platform-api' })).toMatchObject({ repositories: [repo, 'acme/shop'], nextStep: expect.stringMatching(/^Nothing is in progress/) });
+    expect(await service.overview({ repo: 'acme/shop' })).toMatchObject({ plans: [{ workItem: 'SHOP-1' }] });
+    // Landed work is not in progress. Asking for it by name still shows it.
+    await service.finishPlan({ repo: 'acme/shop', workItem: 'SHOP-1', scanned: true }, 'a');
+    expect(await service.overview({})).toMatchObject({ repo });
+    expect(await service.overview({ repo: 'acme/shop' })).toMatchObject({ plans: [{ status: 'landed' }] });
+  });
+
+  it('says that work exists in a repository where all of it is hidden', async () => {
+    const { service } = setup({ hidden: ['SEC-1'] });
+    await service.filePlan({ repo, workItem: 'SEC-1', reliesOn: CALC }, 'a');
+    const reply = await service.overview({ repo });
+    expect(reply).toMatchObject({ hiddenPlans: 1, plans: [] });
+    expect(JSON.stringify(reply)).not.toContain('SEC-1');
+  });
+
   it('never returns account ids', async () => {
     const { service, boards } = setup();
     const replies: unknown[] = [];

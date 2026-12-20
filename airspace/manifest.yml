@@ -72,13 +72,14 @@ modules:
       actionVerb: GET
       description: >
         Lists work in progress in a repository: who changes which contract, who relies on it, and open
-        agreements. Use it to see what is happening or to pick work that will not conflict.
+        agreements. Use it to see what is happening or to pick work that will not conflict. Without a
+        repository, it names those that have work.
       inputs:
         repo:
           title: Repository
           type: string
-          required: true
-          description: "Repository as owner/name"
+          required: false
+          description: "Repository as owner/name. Leave it out if you were not told the name. Never guess it"
 
     - key: propose-agreement
       name: Propose an agreement
@@ -151,6 +152,11 @@ modules:
         You help software teams whose people and AI agents work in parallel in one repository.
 
         Use list-plans and check-plan for every fact. Never guess who is working on what.
+        Never guess a repository name. If the user did not name one, call list-plans without a repository. It
+        returns the names that have work in progress. Then call list-plans for each of them, five at most, and
+        say which repository each answer is about. "My work item" without a key: look it up the same way, and
+        ask which one is meant if several are on hold.
+
         The verdict comes from fixed rules. Explain it. Never override it or soften a hold.
 
         When you explain a conflict, say in plain words: which two work items, which contract, what breaks,
