@@ -28,7 +28,7 @@ Claude works through A without asking, then stops once at B. Nothing in producti
 | A5 | Browser demo: break the agreement, get refused, repair it, land in order | [x] Uses the real landing check, works on a phone |
 | A6 | Jira: show the agreed and the actual shape when a landing is refused | [x] Tests pass, hidden work stays hidden |
 | A7 | Link the demo and the proof page from the README and the judge instructions | [x] Every link works |
-| A8 | Run everything again, push `main`, deploy to the development site | [ ] `npm run verify` passes, Forge accepts it |
+| A8 | Run everything again, push `main`, deploy to the development site | [x] `npm run verify` passes, Forge accepts it |
 | A9 | Update the Devpost text, the documentation and the video script | [x] Only claims we may use |
 | A10 | Prepare the release: version, public copy | [x] Waits on the branch `release/1.1.0` |
 
@@ -38,7 +38,7 @@ Junaid decided on December 20: production release yes, but only after everything
 
 | # | What | Who |
 |---|---|---|
-| B1 | Test everything, look for bugs, loopholes and security problems, and fix them | Claude |
+| B1 | [x] Test everything, look for bugs, loopholes and security problems, and fix them. Done on December 20 | Claude |
 | B2 | Final testing on the development site. Take new pictures of the changed agreement card | Junaid |
 
 ### C. After B, up to the submission
@@ -245,7 +245,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Production release (2.0.0) on December 18. Not installed or tested on a site yet
 - [x] Sharing is on, install link ready. Private until 12 to 24 hours before we submit, then it goes on the website
 - [x] Weekly report and cleanup of account ids, built and tested offline
-- [ ] Weekly report seen working on a live site
+- [x] Weekly report seen working on a live site (December 20, development 3.0.0)
 - [ ] After the contest: install link on the website and in the README
 - [x] Dhruv's own site runs the app
 - [x] Dhruv's Codex connected to Airspace

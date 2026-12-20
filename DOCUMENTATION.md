@@ -199,9 +199,9 @@ Details: [architecture](airspace/docs/02-architecture.md).
 | Text from other agents is data | It is cleaned, shortened and quoted |
 | Source code stays local | Only names and signatures are sent |
 
-The released version asks for two permissions: its own storage, and reading Jira work.
+The app asks for three permissions: its own storage, reading Jira work, and reporting stored account IDs to Atlassian. The version released on December 18 does not have the third one yet.
 
-**Account IDs.** The app stores the Atlassian account ID of whoever filed a plan or decided an agreement. In the developer console we declared "Yes" for personal data, which means we must report these IDs to Atlassian regularly. The code for a weekly report exists, but in its first live run Atlassian refused it with error 401. The likely reason is a missing permission, `report:personal-data`. This is open in [PLAN.md](PLAN.md#what-is-left).
+**Account IDs.** The app stores the Atlassian account ID of whoever filed a plan or decided an agreement. In the developer console we declared "Yes" for personal data, which means we must report these IDs to Atlassian regularly. A weekly job does that. On December 18 Atlassian refused it with error 401. Since the permission `report:personal-data` was added on December 20, the report works on the development site.
 
 Public privacy page: https://ken-kanike.github.io/Airspace/privacy.html
 

@@ -88,7 +88,7 @@ A proposal closes by itself once the change has landed, or once only one side is
 
 **Time limits.** An active plan expires 8 hours after it was last filed. Landed plans are remembered for 7 days, to warn work that was already under way.
 
-**Account ids.** We store the id of whoever filed a plan or decided an agreement, because only that person may change the plan. The code has a weekly job for them. It is not in the released version yet: on December 18 Atlassian refused the report with error 401, most likely because the permission `report:personal-data` is missing. The job deletes expired plans, reports the remaining ids to Atlassian and erases the ids of closed accounts. The plans themselves stay until they expire, so other work is still protected.
+**Account ids.** We store the id of whoever filed a plan or decided an agreement, because only that person may change the plan. A weekly job looks after them, with the permission `report:personal-data`. It deletes expired plans, reports the remaining ids to Atlassian and erases the ids of closed accounts. The plans themselves stay until they expire, so other work is still protected.
 
 ## Two agents at the same instant
 
