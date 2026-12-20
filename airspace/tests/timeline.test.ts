@@ -51,6 +51,15 @@ describe('timeline', () => {
     expect(JSON.stringify(view)).not.toContain('SEC-1');
   });
 
+  it('does not name hidden work to the person who decides', async () => {
+    const { service } = setup(['SEC-1']);
+    await service.filePlan({ repo, workItem: 'SEC-1', reliesOn: CALC }, 'a');
+    await service.filePlan({ repo, workItem: 'PAY-12', changes: CHANGE }, 'b');
+    const { agreement } = await service.proposeAgreement({ repo, workItem: 'PAY-12', contract: CALC, shape: 'refund(options: Options): number' }, 'b');
+    const decided = await service.decide({ repo, id: agreement.id, accept: true }, 'c');
+    expect(decided).toMatchObject({ status: 'accepted', parties: ['PAY-12', 'a work item you cannot see'] });
+  });
+
   it('keeps the agreed and the real shape of a broken promise, without naming hidden work', async () => {
     const { service } = setup(['SEC-1']);
     await service.filePlan({ repo, workItem: 'SEC-1', reliesOn: CALC }, 'a');

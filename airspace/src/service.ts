@@ -182,13 +182,15 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
       const real = target.parties.filter((key) => !before.plans.find((p) => p.workItem === key)?.sample);
       const allowed = real.length === 0 || (await Promise.all(real.map((key) => jira.canEdit(key)))).some(Boolean);
       if (!allowed) throw new AirspaceError('You need edit permission on one of the work items to decide this.');
-      return store.update(repo, (current) => {
+      const decided = await store.update(repo, (current) => {
         const now = clock();
         const { board, agreement } = decideAgreement(current, { id, accept: input.accept === true, decidedBy: accountId }, now);
         const { contract, proposedBy, parties } = agreement;
         const event: TimelineEvent = { at: now, type: agreement.status === 'accepted' ? 'accepted' : 'rejected', workItem: proposedBy, contract, others: parties.filter((key) => key !== proposedBy) };
-        return { board: record(board, event), result: publicAgreement(agreement) };
+        const next = record(board, event);
+        return { board: next, result: { board: next, agreement: publicAgreement(agreement) } };
       });
+      return jira.redact(decided.agreement, await jira.hiddenKeys(decided.board));
     },
   };
 }
