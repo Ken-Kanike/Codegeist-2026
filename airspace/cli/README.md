@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: Ken-Kanike/Airspace/cli@v1.0.0
+      - uses: Ken-Kanike/Airspace/cli@v1.1.0
 ```
 
 The report appears on the summary page of the run. It needs no key and does not contact Jira.
