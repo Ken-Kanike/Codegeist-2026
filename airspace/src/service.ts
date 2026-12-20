@@ -142,7 +142,16 @@ export function createService(store: BoardStore, jira: JiraPort, clock: () => nu
         const active = view.plans.filter((p) => p.status === 'active');
         return {
           repo,
-          plans: (await explained(repo, active, accountId)).map(({ workItem, summary, verdict, filedByYou, why }) => ({ workItem, summary, verdict, filedByYou, why })),
+          plans: (await explained(repo, active, accountId)).map(({ workItem, summary, verdict, changes, reliesOn, filedByYou, why }) => ({
+            workItem,
+            summary,
+            verdict,
+            // Said outright, because an AI that has to work out who changes and who relies gets it the wrong way round.
+            changes: changes.map((c) => c.contract),
+            reliesOn: reliesOn.map((r) => r.contract),
+            filedByYou,
+            why,
+          })),
           hiddenPlans: busy.find((board) => board.repo === repo)!.plans.filter((p) => p.status === 'active').length - active.length,
           waitsForAPerson: view.agreements.filter((a) => a.status === 'proposed').map(({ contract, shape, proposedBy }) => ({ contract, shape, proposedBy })),
           landingOrder: view.landingOrder,

@@ -70,8 +70,8 @@ describe('service', () => {
         {
           repo,
           plans: [
-            { workItem: 'PAY-14', verdict: 'caution', filedByYou: false },
-            { workItem: 'PAY-12', verdict: 'hold', filedByYou: true, why: [expect.stringMatching(/^PAY-14 relies on this today/)] },
+            { workItem: 'PAY-14', verdict: 'caution', changes: [], reliesOn: [CALC], filedByYou: false },
+            { workItem: 'PAY-12', verdict: 'hold', changes: [CALC], reliesOn: [], filedByYou: true, why: [expect.stringMatching(/^PAY-14 relies on this today/)] },
           ],
           waitsForAPerson: [{ contract: CALC, shape: 'refund(o)', proposedBy: 'PAY-12' }],
           landingOrder: { undecided: ['PAY-14'] },
