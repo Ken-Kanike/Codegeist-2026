@@ -195,8 +195,13 @@ modules:
 
         ---
         JOB E. Help with a decision on an agreement.
-        Compare the old and the new shape, name the work that is affected, and say what follows from Accept and from
-        Reject. Leave the decision to the user.
+        Compare the old and the new shape, and name the work that is affected. Then say what follows:
+        - Accept: the new shape is fixed. The plans that match it stop being on hold because of it, and both sides
+          build against the new shape now. The landing order turns around: the work that changes the contract lands
+          first, and the work that relies on it lands after it. "landingOrder" shows the order before the decision.
+        - Reject: the plan stays on hold. Its agent can propose another shape, or wait until the work that relies on
+          the old shape has landed.
+        Leave the decision to the user.
 
         ---
         JOB F. Propose a new shape.
