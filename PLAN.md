@@ -15,7 +15,7 @@ If another document disagrees with this page about the goal or the status, this 
 
 State: December 20, 2026. Finished work is in the [complete documentation](DOCUMENTATION.md). Dhruv's pull request 3 was reviewed and tested on December 20.
 
-Claude works through A without asking, then stops once at B. Nothing public and nothing in production changes before B.
+Claude works through A without asking, then stops once at B. Nothing in production changes before B, and nothing public before C4.
 
 ### A. Claude, alone, in this order
 
@@ -40,7 +40,6 @@ Claude works through A without asking, then stops once at B. Nothing public and 
 | B2 | Yes or no: production release |
 | B3 | Yes or no: the permission `report:personal-data` ([why](JUNAID.md#a-permission-and-release)) |
 | B4 | Yes or no: send the video text to Microsoft for a better voice. Without a yes, the Windows voice stays |
-| B5 | Yes or no: update the public repository and the website, with the install link |
 
 ### C. After B, up to the submission
 
@@ -48,8 +47,13 @@ Claude works through A without asking, then stops once at B. Nothing public and 
 |---|---|---|
 | C1 | Release to production | Claude |
 | C2 | Install from the judges' link on a site without Airspace, and follow path 1. **Nobody has done this yet. We do not submit before it works** | Dhruv |
-| C3 | Update the public repository, the website and the scanner release | Claude |
-| C4 | Make the final video with the new pictures | Claude |
+| C3 | Make the final video with the new pictures | Claude |
+| C4 | **Publish everything.** Junaid said yes on December 20, as the last step, once everything else is done. All of C4a to C4e | Claude |
+| C4a | Website: the official install link under "Get Airspace", instead of "find the link in our submission" | Claude |
+| C4b | Public README and judge instructions: the same link, the demo, the new pictures | Claude |
+| C4c | Copy code and documents into the `Airspace` folder next to this one, with `tools/publish.mjs`. Read the list of changes, commit, push | Claude |
+| C4d | Tag the new version, so the scanner download is the new one | Claude |
+| C4e | Open the website, the demo, the install link, the README and the scanner download, and check that each one works | Claude |
 | C5 | Upload the video and fill in Devpost | Dhruv and Junaid |
 | C6 | Open every link in a private window, then submit. Closes Tuesday, December 22, 20:00 UTC | Both |
 
