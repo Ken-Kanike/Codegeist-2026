@@ -97,7 +97,7 @@ Shows the verdict, the next step and up to three findings. **Withdraw plan** rem
 
 ### The Rovo agent
 
-**Airspace Controller** answers questions about the board, through the same tools. It explains, and it can propose a shape. It cannot accept, reject or change a verdict. If nobody names a repository, it asks Airspace which ones have work.
+**Airspace Controller** answers questions about the board, through the same tools. It explains, and it can propose a shape. It cannot accept, reject or change a verdict. If nobody names a repository, it gets all work in progress at once, with the reasons.
 
 Every button and every feature: [everything in Airspace](airspace/docs/features.md).
 
@@ -110,8 +110,8 @@ Any AI client that speaks MCP can use them. Address: `https://mcp.atlassian.com/
 | Tool | When | What comes back |
 |---|---|---|
 | `file-plan` | Before editing code, and again if the plan grows | The verdict, with a brief for each clash |
-| `check-plan` | After a decision, and before finishing | The current verdict, and what has to land first |
-| `list-plans` | To see what others do | All visible plans, agreements and the landing order |
+| `check-plan` | After a decision, and before finishing | The current verdict, the reasons, and what has to land first. It finds the repository by itself |
+| `list-plans` | To see what others do | All visible plans, agreements and the landing order. Without a repository, all of them |
 | `propose-agreement` | On a hold | An open proposal for a person to decide |
 | `finish-plan` | When the work is done, before merging | Landed or not, with the result for each contract |
 
@@ -183,7 +183,7 @@ On the developer's machine:  cli/airspace.mjs  reads code, prints contract names
 | `src/` | about 2,500 | App: rules, service, storage, screens |
 | `cli/` | about 600 | Scanner |
 | `demo/` | about 870 | Proof with git, agent runner, replay |
-| `tests/` | about 1,330 | 165 tests |
+| `tests/` | about 1,330 | 175 tests |
 
 - **Platform:** Atlassian Forge, Node.js 24, Forge UI Kit screens, Forge storage.
 - **No lost updates:** each repository is one document with a revision number. A write counts only if nobody else wrote first. Otherwise Airspace loads again and judges again.
@@ -196,7 +196,7 @@ Details: [architecture](airspace/docs/02-architecture.md).
 | Promise | How it is kept |
 |---|---|
 | Nobody can act as someone else | Identity comes from Forge, never from tool inputs |
-| A hidden work item is never named | Lookups run as the user, and hidden keys are replaced in every reply |
+| A hidden work item is never named | Lookups run as the user, and hidden keys are replaced in every reply and every error |
 | Only a person accepts | Accepting exists only on the Jira page, and needs edit permission |
 | Text from other agents is data | It is cleaned, shortened and quoted |
 | Source code stays local | Only names and signatures are sent |
@@ -209,7 +209,7 @@ Public privacy page: https://ken-kanike.github.io/Airspace/privacy.html
 
 ## 10. Tests
 
-`npm run verify` checks the types, runs 165 tests and proves the problem with real git merges. [Testing](airspace/docs/05-testing.md) lists what each file covers.
+`npm run verify` checks the types, runs 175 tests and proves the problem with real git merges. [Testing](airspace/docs/05-testing.md) lists what each file covers.
 
 | Checked on the live development version | Result |
 |---|---|
@@ -275,7 +275,7 @@ Devpost text, pictures, links and the install link for judges: [video and submis
 | Forge environment | Version | Used by |
 |---|---|---|
 | production | 3.1.0 | Anyone with the install link. Not installed anywhere yet |
-| development | 3.2.0 | Junaid's site |
+| development | 3.5.0 | Junaid's site |
 | dhruv | Own copy | Dhruv's site |
 
 **The install link is public since December 20**, on the website and in the public README.

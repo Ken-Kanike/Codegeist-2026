@@ -78,7 +78,7 @@ Questions to start with:
 
 It reads the live board with `list-plans` and `check-plan`. After you confirm the exact shape, it can also propose an agreement. It cannot accept, reject or change a verdict.
 
-You do not need to name the repository. Airspace tells the agent which repositories have work in progress.
+You do not need to name the repository. The agent gets all work in progress at once, with the reasons, and knows which plans are yours.
 
 ## The five MCP tools
 
@@ -87,8 +87,8 @@ Coding agents connect through Atlassian's own MCP server. A site admin switches 
 | Tool | When | What comes back |
 |---|---|---|
 | `file-plan` | Before editing code, and again if the plan grows | Clear, caution or hold, with a short brief for each clash |
-| `check-plan` | After a decision, and before finishing | The verdict now, and what has to land first |
-| `list-plans` | To see what others do, or to pick work that does not clash | All plans, agreements and the landing order. Without a repository: the repositories that have work |
+| `check-plan` | After a decision, and before finishing | The verdict now, the reasons, and what has to land first. It finds the work item in any repository |
+| `list-plans` | To see what others do, or to pick work that does not clash | All plans, agreements and the landing order. Without a repository: all work in progress in every repository, with the reasons |
 | `propose-agreement` | On a hold | An open proposal with the exact new shape, for a person to decide |
 | `finish-plan` | Before merging | Landed or not, with the result for each contract |
 
@@ -145,7 +145,7 @@ Three Claude Code agents on one function, a replay of run `with-7` with the wait
 
 - Your source code stays on your machine. Only names and signatures are sent.
 - The app runs on Atlassian, with no outside server and no AI key.
-- A work item you cannot see in Jira is never named to you. The page only says how many there are.
+- A work item you cannot see in Jira is never named to you, also not in an error message. The page only says how many there are.
 - Who you are comes from Atlassian, never from what an agent writes.
 - Text from other plans is treated as information, never as instructions.
 - Account ids never appear in a reply. A weekly job reports the stored ones to Atlassian, and erases those of closed accounts.

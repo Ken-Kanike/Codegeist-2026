@@ -247,14 +247,14 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Sharing is on, install link ready. Private until 12 to 24 hours before we submit, then it goes on the website
 - [x] Weekly report and cleanup of account ids, built and tested offline
 - [x] Weekly report seen working on a live site (December 20, development 3.0.0)
-- [ ] After the contest: install link on the website and in the README
+- [x] Install link on the website and in the README (December 20)
 - [x] Dhruv's own site runs the app
 - [x] Dhruv's Codex connected to Airspace
 - [x] Age and country rules checked for both of us ([rules](https://codegeist2026.devpost.com/rules)). Confirmed by Junaid on December 18
 
 ## 7. Product checklist
 
-**Built and tested offline (165 tests pass)**
+**Built and tested offline (175 tests pass)**
 
 - [x] Contract names, verdict rules, right of way, agreements, landing check
 - [x] Compatible changes: old calls keep working, so no hold

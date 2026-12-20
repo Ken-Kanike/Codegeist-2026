@@ -84,6 +84,8 @@ A proposal closes by itself once the change has landed, or once only one side is
 
 **Rovo buttons.** The page opens Rovo chat with our agent and a ready question. Rovo reads the board through the same tools. It explains. It cannot accept, reject or change a verdict.
 
+**When nobody names a repository.** People ask "what is in progress in our repository?", and an AI then makes a name up. So `list-plans` without a repository, or with a wrong one, covers up to 8 repositories with active work: each plan with its verdict, the reasons, what it changes and relies on, and whether the caller filed it. `check-plan` without a repository finds the work item by itself.
+
 **Withdrawing a plan.** If an agent stops for good, its plan would hold others until it expires. A person with edit permission on the work item can withdraw it in the panel. There is no MCP tool for this, so an agent cannot remove a plan that is in its way. A landed plan cannot be withdrawn.
 
 **Time limits.** An active plan expires 8 hours after it was last filed. Landed plans are remembered for 7 days, to warn work that was already under way.
@@ -99,7 +101,7 @@ Each repository has one stored document with a revision number. A write succeeds
 | Risk | Answer |
 |---|---|
 | An agent claims to be someone else | Identity comes from Forge, never from tool inputs |
-| Leaking a restricted work item | Lookups run as the user. Hidden keys are replaced in every reply. If Jira does not answer, we hide |
+| Leaking a restricted work item | Lookups run as the user. Hidden keys are replaced in every reply and every error. Nobody learns whether a hidden work item has a plan. If Jira does not answer, we hide |
 | Instructions hidden in another plan's text | Control characters removed, length capped, quoted in briefs, and the skill and agent are told to treat it as data |
 | An agent approving its own agreement | Accepting is only possible on the Jira page, with edit permission on one of the work items |
 | Someone replacing another person's plan | Only the person who filed a plan can change or finish it. Withdrawing needs edit permission on the work item |

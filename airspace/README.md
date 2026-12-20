@@ -93,7 +93,7 @@ When code breaks an agreement, it does not land, and the page shows both shapes:
 |---|---|
 | ![The start page of Airspace Controller with questions to choose from](media/rovo-agent.png) | ![Rovo explains why a sample work item is on hold, and names two ways forward](media/rovo-sample.png) |
 
-It reads the live board, and it can propose a new shape for you. It cannot accept, reject or change a verdict. Only a person accepts.
+It reads the live board, so you do not need to name a repository. It can propose a new shape for you. It cannot accept, reject or change a verdict. Only a person accepts.
 
 **[Everything in Airspace](docs/features.md)** lists every feature: the rules, the five MCP tools, the scanner, the plan reminder and more.
 
@@ -158,7 +158,7 @@ codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-
 |---|---|
 | `file-plan` | Before coding: what will change, and what the work relies on |
 | `check-plan` | The current verdict, and what has to land first |
-| `list-plans` | All work in progress in a repository, or the repositories that have any |
+| `list-plans` | All work in progress, in one repository or in all of them |
 | `propose-agreement` | On a hold: the exact new shape |
 | `finish-plan` | Before merging: compares the real code with the promise |
 

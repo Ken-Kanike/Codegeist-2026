@@ -4,12 +4,12 @@ Two branches passed their own tests. Git merged them cleanly. The merged report 
 
 ## What changed in Jira
 
-On December 18, 2026, the team loaded the sample plans on a development site. The report depended on the refund function. The partial refund plan changed it. [Live test record](05-testing.md#checked-on-a-live-site)
+On December 20, 2026, Claude Code filed two plans on a development site. PLAT-1 relied on the refund function. PLAT-2 wanted to change it, and proposed the new shape. Then a person pressed **Accept**. [Live test record](05-testing.md#checked-on-a-live-site)
 
 | Before the decision | After a person accepted |
 |---|---|
 | [![Jira shows the refund change on hold](../media/2-hold-in-jira.png)](../media/2-hold-in-jira.png) | [![Jira shows both plans clear after acceptance](../media/3-accepted.png)](../media/3-accepted.png) |
-| SAMPLE-14 had caution. SAMPLE-12 was on hold. The report came first. | Both plans were clear. SAMPLE-12 had to land first so the report could use the new function. |
+| PLAT-1 had caution. PLAT-2 was on hold. PLAT-1 came first. | Both plans were clear. PLAT-2 had to land first, so that PLAT-1 could use the new function. |
 
 ## Live checks
 
@@ -26,7 +26,7 @@ Dates show when the team recorded each check. All dates are in December 2026. A 
 | 17 | File two conflicting plans within a second | Exactly one went on hold in each of four attempts. | [Concurrent filing](05-testing.md#recorded-checks) |
 | 18 | Connect Codex | Codex read plans. | [Connection check](05-testing.md#recorded-checks) |
 | 18 | Try a compatible edit, then break a compatibility promise | The edit received caution. The broken promise blocked landing. | [Compatibility check](05-testing.md#recorded-checks) |
-| 18 | Load sample plans, accept and inspect the history | Both plans cleared, the order reversed and the history showed the decision. | [Before](../media/2-hold-in-jira.png) · [After](../media/3-accepted.png) · [History](05-testing.md#checked-on-a-live-site) |
+| 18 | Load sample plans, accept and inspect the history | Both plans cleared, the order reversed and the history showed the decision. | [History](05-testing.md#checked-on-a-live-site) |
 | 18 | Open Rovo from all three buttons | The agent answered about the selected repository. | [Rovo checks](05-testing.md#checked-on-a-live-site) |
 | 18 | Withdraw a plan from its work item | The plan disappeared. | [Withdrawal](05-testing.md#checked-on-a-live-site) |
 | 18 | Check the icon, dark mode, a narrow window and keyboard navigation | The icon appeared, text remained readable and every button was reachable. | [Icon](05-testing.md#recorded-checks) · [Display and keyboard](05-testing.md#checked-on-a-live-site) |
@@ -37,6 +37,8 @@ Dates show when the team recorded each check. All dates are in December 2026. A 
 | 18 | Install the released scanner and open the website links | All four scanner commands worked and the links opened. | [Release checks](05-testing.md#release-checks) |
 | 20 | Land code that breaks an accepted agreement, then the right code | The first try was refused, with both shapes on the page. Then both plans landed. | [Refused in Jira](../media/8-refused-in-jira.png) · [Record](05-testing.md#checked-on-a-live-site) |
 | 20 | Reject an agreement | The plan stayed on hold. | [Record](05-testing.md#checked-on-a-live-site) |
+| 20 | Ask the Rovo agent "What is in progress in our repository?" | It made up repository names. Fixed the same day, and the new instructions and tools answered 18 questions on the live site. Rovo chat itself is still to be repeated. | [Agent check](05-testing.md#the-rovo-agent) |
+| 20 | Plant 24 mistakes in the code, one at a time | The tests caught 18 at first. After six missing security tests were written, they caught all of them, and one more. | [Security check](05-testing.md#security) |
 | 20 | Report stored account ids to Atlassian | Atlassian accepted the report. | [Record](05-testing.md#checked-on-a-live-site) |
 
 ## Real agent trials
