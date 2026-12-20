@@ -236,6 +236,7 @@ modules:
         function: resolver
       render: native
       title: Airspace
+      icon: resource:icons;airspace.svg
 
   jira:issuePanel:
     - key: airspace-panel
