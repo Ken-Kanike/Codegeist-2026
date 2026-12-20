@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<title>Try Airspace · Two plans, one contract</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo.css">
+<script defer src="rules.js"></script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<main>
+  <a href="./">← Airspace</a>
+  <h1>Can both plans land?</h1>
+  <p>Choose two plans and see how they interact. This demo runs locally in your browser.</p>
+  <noscript>Enable JavaScript to run the Airspace rules.</noscript>
+  <div class="plans">
+    <label>SAMPLE-14 · Reads <output id="readerStatus"></output>
+      <select id="reader" aria-label="Report plan">
+        <option value="report">Monthly refund report</option>
+        <option value="invoice">Monthly invoice report</option>
+      </select>
+    </label>
+    <label>SAMPLE-12 · Changes <output id="writerStatus"></output>
+      <select id="writer" aria-label="Refund plan">
+        <option value="breaking">Require refund options</option>
+        <option value="optional">Add an optional reason</option>
+      </select>
+    </label>
+  </div>
+  <section class="navy">
+    <h2>src/refunds/calc.ts</h2>
+    <code id="before"></code>
+    <code id="after"></code>
+  </section>
+  <section aria-live="polite" aria-atomic="true">
+    <h2 id="headline"></h2>
+    <p id="reason"></p>
+    <strong>Landing order</strong>
+    <div id="order"></div>
+  </section>
+  <button id="accept" hidden>Accept agreement</button>
+  <button id="reset">Reset demo</button>
+</main>
+</body>
+</html>

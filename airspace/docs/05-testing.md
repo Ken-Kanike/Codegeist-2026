@@ -1,5 +1,7 @@
 # Testing
 
+[Proof and evidence](proof.md) collects the dated results, screenshots and limits of these checks.
+
 ## Automatic
 
 `npm run verify` runs all of these. State on December 18, 2026: 151 tests pass, proof holds.
@@ -40,6 +42,20 @@ On December 18, on a real Jira site with the development version:
 - Two and three real agents finished after a person accepted (`with-14` and `with-15` in the [results](trial-results.md)).
 
 Not checked live yet: rows 4 and 8 of the table, two different people, and the production version. Automatic tests cover rows 4 and 8.
+
+### Recorded checks
+
+These dates indicate when the team recorded the observations. These are written records without individual screenshots.
+
+- December 17, 2026. Forge lint reported no issues. Lint and deployment accepted `app.rovo` after registration. Loading sample data and accepting cleared both plans.
+- December 17, 2026. The work item panel appeared in Jira. Rovo explained a hold. Claude Code used `list-plans`, `file-plan`, `check-plan` and `propose-agreement`. The replies checked did not expose account IDs.
+- December 17, 2026. An agent filed a plan during a coding task, stopped on hold and proposed an agreement. In four separate attempts, two sessions filed conflicting plans within a second. Exactly one plan went on hold each time.
+- December 18, 2026. Codex connected and read plans. A compatible change received caution. A change that broke a promise of compatibility could not land.
+- December 18, 2026. The team checked the icon and landing order in Jira. The agent runs `with-14` and `with-15` included a human decision.
+
+### Release checks
+
+On December 18, 2026, the team recorded a fresh install, 148 passing tests and a successful proof for version 1.0.0. The same checks passed on GitHub's Linux runner. All four commands worked with the released scanner. The website and its links opened.
 
 ## By hand, on a live site
 

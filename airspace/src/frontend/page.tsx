@@ -26,6 +26,7 @@ import { ContractList } from './contract-name';
 import { BoardView, call } from './shared';
 import { VerdictBadge } from './verdict-badge';
 import { AgreementCard } from './agreement-card';
+import { HoldPicture, sharedOnHold } from './hold-picture';
 import { LandingOrderView } from './landing-order';
 import { Timeline } from './timeline';
 
@@ -212,6 +213,9 @@ const WorkInProgress = ({ onConnect }: { onConnect: () => void }) => {
           ))}
         </Inline>
       )}
+      {sharedOnHold(activePlans, proposed).map(roles => (
+        <HoldPicture key={roles.contract} {...roles} />
+      ))}
       {proposed.map((a) => (
         <AgreementCard key={a.id} repo={board?.repo ?? ''} agreement={a} plans={board?.plans ?? []} busy={busy} onDecide={(id, accept) => void decide(id, accept)} />
       ))}

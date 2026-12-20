@@ -1,7 +1,8 @@
 import React from 'react';
 import { Box, Button, CodeBlock, Inline, Lozenge, Stack, Text, xcss } from '@forge/react';
 import { AskRovo } from './ask-rovo';
-import { ContractName } from './contract-name';
+import { contractsMatch } from '../core/contracts';
+import { HoldPicture, rolesFor } from './hold-picture';
 import type { Agreement } from '../core/types';
 import { type BoardView, contractLabel } from './shared';
 
@@ -24,36 +25,24 @@ interface AgreementCardProps {
 export function AgreementCard({ repo, agreement, plans, busy, onDecide }: AgreementCardProps) {
   const language = /^code:.*\.[cm]?tsx?#/.test(agreement.contract) ? 'typescript' : 'text';
   const parties = plans.filter((p) => p.status === 'active' && agreement.parties.includes(p.workItem));
-  const changers = parties.filter((p) => p.changes.some((c) => c.contract === agreement.contract));
-  const reliers = parties.filter((p) => p.reliesOn.some((r) => r.contract === agreement.contract));
-  const otherParties = agreement.parties.filter(
+  const roles = rolesFor(agreement.contract, parties);
+  const { changers, reliers } = roles;
+  const otherParties = parties.map(p => p.workItem).filter(
     (key) => !changers.some((p) => p.workItem === key) && !reliers.some((p) => p.workItem === key),
   );
   const beforeShapes = [...new Set(changers
     .flatMap((p) => p.changes)
-    .filter((c) => c.contract === agreement.contract)
+    .filter((c) => contractsMatch(c.contract, agreement.contract))
     .map((c) => c.before)
     .filter((shape): shape is string => Boolean(shape)))];
 
   return (
     <Box padding="space.200" xcss={cardStyles}>
       <Stack space="space.150">
-        <Inline space="space.200" spread="space-between" alignBlock="center" shouldWrap>
-          <Inline space="space.150" alignBlock="center" shouldWrap>
-            <Lozenge appearance="moved">Agreement needed</Lozenge>
-            <ContractName contract={agreement.contract} />
-          </Inline>
-          <Inline space="space.300" shouldWrap>
-            <Stack space="space.050">
-              <Text color="color.text.subtle" size="small">Changes</Text>
-              <Text weight="semibold">{changers.map((p) => p.workItem).join(', ') || 'Not shown'}</Text>
-            </Stack>
-            <Stack space="space.050">
-              <Text color="color.text.subtle" size="small">Relies on</Text>
-              <Text weight="semibold">{reliers.map((p) => p.workItem).join(', ') || 'Not shown'}</Text>
-            </Stack>
-          </Inline>
+        <Inline>
+          <Lozenge appearance="moved">Agreement needed</Lozenge>
         </Inline>
+        <HoldPicture {...roles} />
         {otherParties.length > 0 && <Text>{`Also involved: ${otherParties.join(', ')}`}</Text>}
         <Inline space="space.150" shouldWrap alignBlock="stretch">
           <Box xcss={shapeStyles} padding="space.150" backgroundColor="color.background.danger">
