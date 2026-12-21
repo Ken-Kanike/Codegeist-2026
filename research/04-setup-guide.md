@@ -77,11 +77,11 @@ Then test from both sides:
 
 Work through the [live checks](../airspace/docs/03-build-plan.md) next.
 
-## Add Dhruv
+## Add a teammate
 
 1. GitHub: repository > Settings > Collaborators > Add people.
 2. Forge: [developer console](https://developer.atlassian.com/console/myapps/) > Airspace > Contributors > Add contributors, role **Developer**.
-3. Send him [DHRUV.md](../DHRUV.md).
+3. Point their AI agent to [AGENTS.md](../AGENTS.md).
 
 ## Before sharing with judges
 

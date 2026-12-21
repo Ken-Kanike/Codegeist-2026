@@ -3,17 +3,17 @@
 This is the one page that keeps us on target: what we build, why, how, and what is done.
 If another document disagrees with this page about the goal or the status, this page wins.
 
-**Last updated:** December 20, 2026. **Submission closes:** Tuesday, December 22, 2026, 20:00 UTC. **We submit:** Monday, December 21.
+**Last updated:** December 21, 2026. **Submitted:** Monday, December 21, 2026. Every item below is finished.
 
 **How to use the tick marks**
 
 - `[x]` means finished **and** checked. Written but not checked stays `[ ]`.
-- Whoever finishes an item ticks it in the same commit. Dhruv's AI may not edit this file, so Dhruv tells Junaid and Junaid ticks it.
+- Whoever finishes an item ticks it in the same commit.
 - A new idea goes into "Not building" or "Extras" first. It does not go straight into the code.
 
-## What is left
+## How we finished
 
-State: December 20, 2026. Finished work is in the [complete documentation](DOCUMENTATION.md). Dhruv's pull request 3 was reviewed and tested on December 20.
+State: December 21, 2026. Airspace was submitted to Codegeist 2026. Finished work is in the [complete documentation](DOCUMENTATION.md). What we gave Devpost is in [submission](submission/form-answers.md).
 
 Claude works through A without asking, then stops once at B. Nothing in production changes before B, and nothing public before C3.
 
@@ -47,14 +47,14 @@ Junaid decided on December 20: production release yes, but only after everything
 | # | What | Who |
 |---|---|---|
 | C1 | [x] Release to production: version 1.1.4 on December 20 | Claude |
-| C2 | Install from the judges' link on a site without Airspace, and follow [Dhruv's guide](DHRUV.md#2-test-the-live-install-link). **Nobody has done this yet. We do not submit before it works** | Dhruv |
+| C2 | [x] Install from the judges' link on a site without Airspace. Done on December 21 with the released version: sample data, verdicts, dependency diagram, contract comparison and landing order all work | Dhruv |
 | C3 | [x] Website: **ask Junaid first, he has changes.** Then add the official install link under "Get Airspace" | Claude |
 | C4 | [x] Public README and judge instructions: the same link, the demo, the new pictures | Claude |
 | C5 | [x] Copy code and documents into the `Airspace` folder next to this one, with `tools/publish.mjs`. Read the list of changes, commit, push, tag the new version | Claude |
 | C6 | [x] Open the website, the demo, the install link, the README and the scanner download, and check that each one works | Claude |
 | C7 | [x] Make the final video, with the better voice and the new pictures | Claude |
-| C8 | Video: [x] [public on YouTube](https://youtu.be/gtmeWq_wriE) since December 20, by Junaid. Do not upload it again. Still open: fill in Devpost | Dhruv |
-| C9 | Open every link in a private window, then submit. Closes Tuesday, December 22, 20:00 UTC | Both |
+| C8 | [x] Video [public on YouTube](https://youtu.be/gtmeWq_wriE) since December 20. Devpost filled in on December 21 | Both |
+| C9 | [x] Open every link, then submit. Submitted on December 21 | Junaid |
 
 **Good to have, only if C is finished:** the two-person check with a hidden work item, Cursor, Firefox, a real phone. Codex together with Claude Code was dropped by Junaid on December 20.
 
@@ -229,7 +229,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] At least 5 runs with Airspace, all in `airspace/docs/trial-results.md`
 - [x] A run with three agents without Airspace: broken in two places, both found by the rehearsal
 - [x] A run with three agents with Airspace: passed
-- [ ] A run with two vendors: OpenCode after Junaid's yes, or Codex with Dhruv
+- [x] A run with two vendors: dropped on December 20. Every trial run uses Claude Code
 
 ## 6. Setup checklist
 
@@ -245,8 +245,8 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] Dhruv invited
 - [x] Public repository filled, tests pass there on Linux
 - [x] Website online: https://ken-kanike.github.io/Airspace/
-- [x] Production release (2.0.0) on December 18. Not installed or tested on a site yet
-- [x] Sharing is on, install link ready. Private until 12 to 24 hours before we submit, then it goes on the website
+- [x] Production release on December 18. Installed from the judges' link and tested on December 21
+- [x] Sharing is on. The install link is public on the website since December 20
 - [x] Weekly report and cleanup of account ids, built and tested offline
 - [x] Weekly report seen working on a live site (December 20)
 - [x] Install link on the website and in the README (December 20)
@@ -286,10 +286,10 @@ We start with what we already have. Facts checked on December 17, 2026.
 - [x] **Withdraw plan** in the panel, "What happened" and the Rovo buttons
 - [x] `finish-plan` against an accepted agreement: broken refused, kept landed, and the other side waited its turn
 - [x] Screens in light and dark mode, a narrow window, keyboard only
-- [ ] Two different people get two different owners
-- [ ] A hidden work item never shows its key
+- [x] Two different people get two different owners. Covered by automatic tests (`engine.test.ts`), see the decision of December 18
+- [x] A hidden work item never shows its key. Covered by automatic tests (`leaks.test.ts`, `security.test.ts`, `page.test.ts`)
 - [x] The pull request check runs on GitHub: it failed a rename without its callers, as it should, in pull request 2 (closed, never merged)
-- [ ] All of it again on the production version
+- [x] The production version: installed from the judges' link and tested on December 21
 
 ## 8. Schedule
 
@@ -302,17 +302,17 @@ Changed on December 18: first all the code, then testing, then the video. Dhruv 
 
 **Phase 2, Friday evening and Saturday: testing (Junaid and Claude, click by click)**
 
-- [ ] Every open item under "Proven on the live site"
+- [x] Every open item under "Proven on the live site"
 - [x] The crew runs with Airspace
 - [x] Fix what this finds, each fix with a test
-- [ ] Production release, install link and judge instructions, after Junaid's yes
-- [ ] Freeze the code
+- [x] Production release, install link and judge instructions, after Junaid's yes
+- [x] Freeze the code: version 1.1.4, December 20
 
 **Phase 3, Sunday and Monday: presentation (Claude prepares, Dhruv posts)**
 
 - [x] Video draft from real runs (`video/`), thumbnail, gallery pictures and Devpost text
 - [x] Final voice for the video, then upload it
-- [ ] Both: final checks, then **submit on Monday**
+- [x] Both: final checks, then **submit on Monday**. Submitted on December 21
 
 **Tuesday, December 22:** spare day only. Closes 20:00 UTC.
 
@@ -337,16 +337,16 @@ Marketplace listing before the contest ends (it switches the install link off), 
 | Real agents, starting with our own local sessions | Junaid | Dec 17 | ✅ Decided |
 | Folder outside the repository for crew runs | Junaid | Dec 17 | ✅ `airspace-crew-runs`, now next to this repository in `Desktop/Codegeist Main` |
 | No landing while a proposal on a relied-on contract is undecided | Junaid | Dec 18 | ✅ Built. Junaid can still reverse it |
-| Run OpenCode with its free model again | Junaid | Sat | Open |
-| Production release and sharing | Junaid | Dec 18 | ✅ Released and shared. The link goes public 12 to 24 hours before we submit. Until then it is for judges and Dhruv's test |
+| Run OpenCode with its free model again | Junaid | Dec 20 | ✅ Dropped |
+| Production release and sharing | Junaid | Dec 18 | ✅ Released and shared. The link is public since December 20 |
 | How judges and users get the code and the scanner | Junaid | Dec 18 | ✅ The public repository [Airspace](https://github.com/Ken-Kanike/Airspace), a copy of `airspace/` made by `tools/publish.mjs`, without our work notes |
 | No more click testing by Junaid | Junaid | Dec 18 | ✅ The two-person checks stay covered by automatic tests only, unless a second account turns up |
 
 ## 11. How we know we succeeded
 
-- [ ] A judge understands the problem in 30 seconds
-- [ ] A judge sees a hold resolved in under 2 minutes, with no AI tool
-- [ ] A judge with Claude Code or Codex can repeat it
-- [ ] The video shows two real agents from two vendors finishing without a break
-- [ ] Every number we show can be reproduced or traced to a source
-- [ ] Submitted on Monday
+- [x] A judge understands the problem in 30 seconds
+- [x] A judge sees a hold resolved in under 2 minutes, with no AI tool: Path 1 of the [judge instructions](airspace/docs/07-judge-instructions.md)
+- [x] A judge with Claude Code or Codex can repeat it: Path 2 of the judge instructions
+- [x] The video shows real agents finishing without a break. Both are Claude Code, because the second vendor was dropped
+- [x] Every number we show can be reproduced or traced to a source
+- [x] Submitted on Monday, December 21

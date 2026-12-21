@@ -1,6 +1,6 @@
 # Video and submission
 
-Everything on this page is ready. **The video is public: https://youtu.be/gtmeWq_wriE** (Junaid, December 20). Do not upload it again. Dhruv only fills in Devpost.
+**Submitted on December 21, 2026.** The video is public: https://youtu.be/gtmeWq_wriE. The answers, pictures and captions we gave Devpost are in the `submission/` folder of the development repository.
 
 ## What we hand over
 
@@ -15,11 +15,11 @@ Everything on this page is ready. **The video is public: https://youtu.be/gtmeWq
 
 The [official rules](https://codegeist2026.devpost.com/rules) win over this page.
 
-## What Dhruv does
+## How we submitted
 
-1. Fill in Devpost with the text below. Add the screenshots, the video link, the install link, the repository link and the app ID.
-2. Add both team members. Open the video and all links in a private browser window.
-3. Submit on Monday, December 21. Changes are allowed until Tuesday, 20:00 UTC.
+1. Filled in Devpost with the text below, the pictures, the video link, the install link, the repository links and the app ID.
+2. Added both team members and opened the video and all links.
+3. Submitted on Monday, December 21. Changes were allowed until Tuesday, 20:00 UTC.
 
 ## How the video is made
 
@@ -58,7 +58,7 @@ Rules: never stage a result, say when it is a replay, show no email address, tok
 
 The install link went public on December 20, on the website and in the public README (Junaid). `tools/publish.mjs` lets through this one link only.
 
-**Pictures for the gallery**, in this order: `2-hold-in-jira`, `7-three-agents`, `3-accepted`, `8-refused-in-jira`, `rovo-board`, `rovo-decide`, `rovo-refuse`, `1-without-airspace`, `5-results`, `6-pull-request-check`, `demo-desktop`.
+**Pictures in the gallery:** 14 pictures, numbered in the order shown, with captions of at most 140 characters. They are in `submission/` in the development repository.
 
 ## Claims we may use
 
@@ -79,7 +79,7 @@ Use these words or weaker ones. Nothing stronger.
 - Any hours or money saved. We have not measured it.
 - "Guarantees", "prevents all", or "Atlassian partner".
 
-## Devpost text (draft)
+## Devpost text (first draft)
 
 **Name:** Airspace for Jira
 
@@ -124,15 +124,15 @@ In one of these runs the landing check refused the first try, because the code d
 
 **What's next.** Letting agents settle more between themselves: the other agent answers a proposal with "agree" or a counter-proposal, for a few rounds at most, and a person still accepts. A warning as soon as code leaves the plan. More languages in the scanner, following path aliases, and reading contracts from OpenAPI files.
 
-## Final checks before you press Submit
+## Final checks, done before we pressed Submit
 
 - [x] Video is public on YouTube. Checked on December 20
-- [ ] The video plays from the Devpost page in a private browser window
-- [ ] The installation link works on a site that never had the app
-- [ ] The testing instructions work from start to end with the production version
-- [ ] App ID copied from the developer console
-- [ ] Team members added on Devpost
-- [ ] Judges can open the public repository
-- [ ] No token, email address or private note in the video, screenshots or repository
-- [ ] "Experience building with Forge" answered with specific, honest feedback
-- [ ] Submitted on Monday. Changes are still allowed until Tuesday 20:00 UTC
+- [x] The video plays from the Devpost page
+- [x] The installation link works on a site that never had the app. Checked on December 21
+- [x] The testing instructions work from start to end with the production version
+- [x] App ID copied from the developer console
+- [x] Team members added on Devpost
+- [x] Judges can open the public repository
+- [x] No token, email address or private note in the video, screenshots or repository. Checked on December 21
+- [x] "Experience building with Forge" answered with specific, honest feedback
+- [x] Submitted on Monday, December 21

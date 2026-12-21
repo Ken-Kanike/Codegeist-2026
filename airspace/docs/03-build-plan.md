@@ -19,7 +19,7 @@ Closes Tuesday, December 22, 2026, 20:00 UTC. Build Friday to Sunday, submit Mon
 
 **Done:** setup, live checks 1, 2, 3, 4, 6 and 9, two fixes (no account ids in replies, an honest message when a plan lands without a scan), the text for the "Connect your agent" tab, and a draft of the judge instructions. The development version on Junaid's site has both fixes.
 
-**Dhruv:** invited. His steps are in [DHRUV.md](../../DHRUV.md). **Everything with Codex is his part.** Junaid uses Claude Code only.
+**Dhruv:** invited, with his own step-by-step guide. **Everything with Codex is his part.** Junaid uses Claude Code only.
 
 **Late on December 17, a first try of the agent crew** (two Claude Code sessions, Sonnet, demo code only):
 
@@ -38,7 +38,7 @@ The raw runs are on Junaid's computer in `Desktop/Codegeist Main/airspace-crew-r
 | 2 | Junaid | Optional: in Jira, open Platform Development > Airspace, choose `trial/payments`, press **Accept**. Plans expire after 8 hours, so the card may be gone | No |
 | 3 | Claude and Junaid | Finish the landing check: file again, Junaid accepts, then send one scan that keeps the agreement and one that breaks it. Then fix the problem found above | No |
 | 4 | Claude and Junaid | Prepare live checks 5 and 8: a plan for `PLAT-1`, and a work item in a space that Dhruv cannot open | No |
-| 5 | Junaid and Dhruv | Run live checks 5 and 8 ([steps](../../DHRUV.md#two-checks-that-need-you-as-the-second-person)) | Yes |
+| 5 | Junaid and Dhruv | Run live checks 5 and 8 | Yes |
 | 6 | Junaid and Dhruv | Run the full story once, Claude Code against Codex (dropped on December 20) | Yes |
 | 7 | Both | Real agent trial (task 12), as in the [crew section](../../PLAN.md#5-the-real-multi-agent-system). Junaid starts alone with two Claude Code sessions. The run with Codex needs Dhruv | Only for Codex |
 | 8 | Junaid | Decide how to share the code (task 18). Outside users also need the scanner, which exists only in this private repository. Without it, landing checks stay "not verified" | No |
@@ -75,7 +75,7 @@ The biggest unknown is the live platform, so it comes first. **No new features u
 
 ### Dhruv
 
-[DHRUV.md](../../DHRUV.md) sections 1 to 5, page tasks 1 to 3, logo.
+His guide, sections 1 to 5, page tasks 1 to 3, logo.
 
 ## Saturday, December 19: make it good
 
@@ -103,7 +103,7 @@ The biggest unknown is the live platform, so it comes first. **No new features u
 
 | # | Who | Task |
 |---|---|---|
-| 18 | Junaid | Decide how judges see the code. `research/` has frank notes about rivals, and git history keeps them even after deletion. Simplest: publish a new public repository with only the contents of `airspace/` |
+| 18 | Junaid | Decide how judges see the code. Done: the public repository [Airspace](https://github.com/Ken-Kanike/Airspace) holds the contents of `airspace/`, and this repository goes public after the submission |
 | 19 | Dhruv | The [video](https://youtu.be/gtmeWq_wriE) is public already. Fill in Devpost |
 | 20 | Both | Go through the final checks in [video and submission](06-video-and-submission.md). **Submit** |
 | 21 | Junaid | Post a build write-up in the Atlassian developer community. |
