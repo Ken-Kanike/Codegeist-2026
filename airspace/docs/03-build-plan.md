@@ -121,7 +121,7 @@ Never drop: the live checks, sample data, accept and reject, the landing check, 
 | MCP sign-in fails from outside tools | Check 4 fails | Show Rovo and the Jira page. Report the bug publicly with steps |
 | Agents name the same thing differently | Two plans that should clash do not | Skill says to use the scanner. Same name in another file already gives a caution |
 | Agents ignore the tool | No plan filed | Project instruction file tells them to. Say openly that we guide, not force |
-| A rival adds the same idea | Their repository changes | Our lead is the agreement, the landing check and reproducible proof |
+| A similar tool appears | New tools in the same space | Our focus is the agreement, the landing check and reproducible proof |
 | Forge site not available | `forge site provision` finds none | Retry later, or use a free developer site |
 
 ## AI and cost

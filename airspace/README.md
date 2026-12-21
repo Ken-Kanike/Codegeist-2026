@@ -221,7 +221,7 @@ It also runs on every pull request, as a GitHub Action. [How to set it up](cli/R
 - The landing check trusts the scan an agent sends. It guides honest agents and is not a security control.
 - It covers work on code, not agents that edit the same Jira work item or Confluence page.
 
-Also honest: our live checks used the development build of the same code. [What is tested, and what is still open](docs/proof.md#still-open).
+Also honest: most live checks used the development build of the same code. The released version was installed from the public install link and checked on December 21, 2026. [What is tested, and what is still open](docs/proof.md#still-open).
 
 What we want to build next: [what comes next](FUTURE.md).
 

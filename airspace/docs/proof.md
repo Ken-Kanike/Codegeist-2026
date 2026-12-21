@@ -59,4 +59,4 @@ From the `airspace` app directory, run `npm run proof`. The [proof script](../de
 
 ## Still open
 
-The [live checklist](05-testing.md#checked-on-a-live-site) leaves hidden work items across two accounts and a fresh production installation unverified. Codex connected and read plans. A full run with Claude Code and Codex together was not done.
+The [live checklist](05-testing.md#checked-on-a-live-site) leaves hidden work items across two accounts unverified on a live site. Automatic tests cover them. On December 21, 2026, the released version 1.1.4 was installed from the public install link on a teammate's site, after removing the development build. Sample data, the verdicts, the contract comparison and the landing order worked. Codex connected and read plans. A full run with Claude Code and Codex together was not done.

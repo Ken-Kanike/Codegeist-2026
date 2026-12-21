@@ -169,7 +169,7 @@ npm run verify
 - APIs, tables and events are declared by hand. The scanner reads code only.
 - A change in behaviour behind the same signature gets a caution, because no rule can verify it.
 - The landing check trusts the scan an agent sends. It guides honest agents and is not a security control.
-- Nobody has installed the released version on a fresh Jira site yet. All live checks used the development build of the same code.
+- Most live checks used the development build of the same code. The released version was installed from the public install link and checked on December 21, 2026.
 
 ## Owners
 

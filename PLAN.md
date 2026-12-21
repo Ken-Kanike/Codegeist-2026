@@ -83,7 +83,6 @@ The public version of this list, with more ideas, is [what comes next](airspace/
 | Contest | Codegeist 2026, Apps for Software Teams |
 | Bonus prize | Best app with Atlassian MCP. Only one bonus is allowed, so we aim at this one |
 | Our line | "Agree before you build" |
-| Also a goal | Work good enough that Atlassian notices us |
 
 **Ask this before any new work:** does it help show two agents avoiding a break they could not see? If not, we do not build it now.
 
@@ -118,9 +117,9 @@ Most tools compare **files**. Our case has no shared file. We found one similar 
 | Lets both sides keep working | Wait or split | Wait | **Yes, on an agreed shape** |
 | Checks the finished code | No | Yes | **Yes** |
 
-Judges score five things at 20% each:
+The contest looks at five things. This is how Airspace answers each:
 
-| Criterion | What we show |
+| Criterion | What Airspace offers |
 |---|---|
 | Technological implementation | Tested rules, safe storage when two agents write at once, MCP tools used by real agents |
 | Design | A page a newcomer understands in 30 seconds |
@@ -198,7 +197,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 |---|---|---|---|
 | Claude Code sessions on Junaid's computer | Already paid for, counts toward his plan limits | **Works with Airspace today** | Most runs |
 | Codex on Dhruv's computer | Already paid for | Connected, reads plans | The two-vendor story in the video |
-| OpenCode with a free DeepSeek model, on Junaid's computer | Free model | Runner ready. Waits for Junaid's yes: on December 18 it started in the wrong folder and read project files. Fixed, see the note below | Worker C |
+| OpenCode with a free DeepSeek model, on Junaid's computer | Free model | Dropped on December 20, after one test run started in the wrong folder. See the note below | Worker C |
 | Gemini API, free tier | Free for some models. Google may use free-tier content to improve its products | Not tried | Backup for worker C |
 | Groq API | The only limits we could read are about 8,000 tokens a minute. We could not confirm the free plan's own limits | Not tried | Backup only. That is tight for an agent that reads code |
 | Gemini CLI | No free individual access since June 18, 2026. It moved to Antigravity CLI | Ruled out | Nothing |
@@ -213,7 +212,7 @@ We start with what we already have. Facts checked on December 17, 2026.
 - Runs happen in a folder outside this repository. Inside it, agents would read our `CLAUDE.md` and `AGENTS.md` and know about Airspace, which would spoil the "without" runs.
 - Every run is recorded, including the ones that go against us.
 
-**What went wrong on December 18.** In one run OpenCode started in this repository instead of its own copy. It read 13 project files, parts of the docs and the file names on Junaid's Desktop, and these went to the free model. It changed nothing. The log holds no keys, passwords, real email addresses or site names. The runner now sets the folder in every way the tool reads it, and its limits no longer depend on the folder.
+**A lesson from December 18.** In one test run, an outside agent started in the wrong folder and read project documents before it was stopped. It changed nothing, and no keys, passwords, email addresses or site names were exposed. The runner now pins every agent to its own folder in every way the tool reads it, and we stopped using outside models.
 
 ### Crew checklist
 

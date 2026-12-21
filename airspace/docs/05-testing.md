@@ -101,7 +101,7 @@ On December 20 we read all code that takes input, starts a program or answers a 
 | Secrets in the history of both repositories | None found |
 | Known library warnings | 8, all one problem inside Atlassian's `@forge/react`, in a text editor we do not use |
 
-Not checked live yet: row 8 of the table, two different people, and an installation of the production version. Automatic tests cover row 8.
+Not checked live: row 8 of the table and two different people. Automatic tests cover both. The production version was installed and checked on December 21, 2026.
 
 ### Recorded checks
 
@@ -115,7 +115,7 @@ These dates indicate when the team recorded the observations. These are written 
 
 ### Release checks
 
-On December 20, 2026, for version 1.1.4: 175 tests and the proof passed, and the app was released to production. Nobody has installed the released version on a fresh site yet. The live checks above used the development build. Since then only the logo on the Jira tab has changed.
+On December 20, 2026, for version 1.1.4: 175 tests and the proof passed, and the app was released to production. The live checks above used the development build. Since then only the logo on the Jira tab has changed. On December 21, 2026, the released version 1.1.4 was installed from the public install link on a teammate's site, after removing the development build. Sample data, the verdicts, the contract comparison and the landing order worked.
 
 On December 18, 2026, the team recorded a fresh install, 148 passing tests and a successful proof for version 1.0.0. The same checks passed on GitHub's Linux runner. All four commands worked with the released scanner. The website and its links opened.
 

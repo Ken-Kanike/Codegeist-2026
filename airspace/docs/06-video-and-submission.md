@@ -38,7 +38,7 @@ The words are in `video/script.json`, the scenes in `video/page.html` and `video
 | Number of pairs that can clash | Arithmetic: 2 agents make 1 pair, 5 make 10, 10 make 45 |
 | Plans for later | Drawings, marked "Planned, not built yet". The list is [what comes next](../FUTURE.md) |
 | Music and effects | Calculated by our own script. Nothing is borrowed, so there is no copyright claim to expect |
-| Voice | Microsoft text to speech. It gets only the spoken text |
+| Voice | The Microsoft Edge voice `en-US-AndrewNeural`, through the open-source `edge-tts` package (`python video/make.py --voice edge`). It gets only the spoken text. Without `--voice edge`, the voice built into Windows is used |
 
 `node video/data.mjs <folder of runs>` reads the runs again. `python video/make.py --stills` makes one picture for each sentence, to check it quickly.
 

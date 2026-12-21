@@ -303,7 +303,7 @@ The raw logs of the agent runs stay on Junaid's computer.
 
 | What | Version |
 |---|---|
-| App in production, from the install link | **1.1.4**. Not installed on a fresh site yet |
+| App in production, from the install link | **1.1.4**. Installed from the link and checked on December 21, 2026 |
 | Scanner and GitHub release | **1.1.4** |
 | App in development, on our test site | Same code as 1.1.4 |
 

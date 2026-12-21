@@ -15,7 +15,7 @@ Working names are placeholders and have not been checked for trademarks. Scores 
 | Strength of the demo | 9 | 6 | 7 |
 | **Total out of 50** | **43** | **31** | **35** |
 
-**Recommendation: build number 1.** Number 3 outscores number 2 on paper, but its rival is already well developed, so novelty would hurt us with the judges. If number 1 is rejected, choose 2 for originality or 3 for proven demand.
+**Recommendation: build number 1.** Number 3 scores higher than number 2, but a similar app already exists. If number 1 is rejected, choose 2 for originality or 3 for proven demand.
 
 ---
 
@@ -151,17 +151,15 @@ A support agent tells a customer "the fix ships on Friday". The promise sits in 
 - Several threads ask how to tell customers when linked engineering work changes, such as [this one on released fixes](https://community.atlassian.com/forums/Jira-Service-Management/How-do-you-notify-customers-when-fixes-are-released-or-deployed/qaq-p/2179451) and [this one on automatic messages](https://community.atlassian.com/forums/Jira-Service-Management/How-to-get-automatic-message-to-customer-when-linked-work-will/qaq-p/3030591).
 - Jira Service Management has a built-in rule that comments when a linked work item changes. It does not know that a date was promised.
 
-### The competitor
+### Existing work
 
-[Kept](https://github.com/saisharandomakonda/kept) is a Codegeist 2026 entry that does this. It tracks promises, re-checks linked work when dates, sprints or releases change, and has a Rovo agent that drafts updates. Its README reports 134 tests.
+A similar app already tracks promises and re-checks linked work when dates change. OnRecord would need to be clearly different:
 
-We would need to be clearly different:
-
-| Kept | OnRecord |
+| A promise tracker | OnRecord |
 |---|---|
 | Warns support after engineering changes something | Warns engineers and AI agents **before** they change it |
 | One engineering work item per promise | Many work items per promise |
-| No MCP module listed in its README | MCP tool: "who was promised this work item, and when?" |
+| No tool for coding agents | MCP tool: "who was promised this work item, and when?" |
 
 ### What we build
 
@@ -173,6 +171,6 @@ The buyer is the head of support or customer success at a software company using
 
 ---
 
-## What I need from you
+## Decision
 
-Choose 1, 2 or 3. After that we do the setup guide, create the project folder, and write the build plan.
+Option 1 was chosen on December 17, 2026, and became Airspace.
